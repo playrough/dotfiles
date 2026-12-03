@@ -1,0 +1,25 @@
+[plugin]
+prepend_preloaders = [
+{ mime = "{audio,video,image}/*", run = "mediainfo" },
+{ mime = "application/{subrip,postscript,illustrator,dvb.ait,vnd.adobe.illustrator,eps}", run = "mediainfo" },
+{ url = "*.{ai,eps,ait}", run = "mediainfo" },
+{ mime = "{image}/*", run = "mediainfo --no-metadata" },
+{ mime = "{video}/*", run = "mediainfo --no-preview" },
+]
+
+prepend_previewers = [
+{ mime = "{audio,video,image}/*", run = "mediainfo"},
+{ mime = "application/{subrip,postscript,illustrator,dvb.ait,vnd.adobe.illustrator,eps}", run = "mediainfo" },
+{ url = "*.{ai,eps,ait}", run = "mediainfo" },
+{ mime = "{image}/*", run = "mediainfo --no-metadata" },
+{ mime = "{video}/*", run = "mediainfo --no-preview" },
+]
+[tasks]
+#                = 1024*1024*1024 = 1024MB
+image_alloc      = 1073741824        
+
+[mgr]
+ratio = [1,2,2]
+
+sort_by = "extension"
+sort_dir_first = false

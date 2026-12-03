@@ -1,0 +1,614 @@
+[backdrop]
+enabled = true
+
+[bar.default]
+background_opacity = 0.7499999832361937
+capsule_group = []
+center = [ "clock", "date", "spacer_11" ]
+color = "primary"
+concave_edge_corners = false
+end = [ "custom_button_3", "volume", "spacer_12", "network", "spacer_9", "battery", "spacer_10", "session", "spacer_13" ]
+font_family = "Inter Display"
+margin_ends = "0%"
+padding = 10
+position = "left"
+radius = 0
+radius_bottom_left = 0
+radius_bottom_right = 0
+radius_top_left = 0
+radius_top_right = 0
+scale = 1.0000000074505806
+start = [ "spacer_14", "launcher", "spacer_6", "workspaces", "spacer_7", "notifications" ]
+thickness = 40
+widget_spacing = 5
+
+[calendar]
+
+[control_center]
+hidden_tabs = [ "weather" ]
+sidebar = "full"
+width = 800
+
+    [control_center.calendar]
+    show_events_card = false
+
+[desktop_widgets]
+enabled = false
+schema_version = 2
+widget_order = [ "desktop-widget-0000000000000004", "desktop-widget-0000000000000002", "desktop-widget-0000000000000003" ]
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000001]
+    box_height = 208.0
+    box_width = 1152.0
+    cx = 768.0
+    cy = 864.0
+    output = "eDP-1"
+    placement_height = 864.0
+    placement_width = 1536.0
+    rotation = 0.0
+    type = "audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000001.settings]
+        background = false
+        bands = 32
+        reversed = false
+        show_when_idle = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000002]
+    box_height = 192.0
+    box_width = 256.0
+    cx = 1664.0
+    cy = 860.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
+        background = false
+        background_padding = 20
+        background_radius = 10
+        font_family = "Horta"
+        shadow = false
+
+    [desktop_widgets.widget.desktop-widget-0000000000000003]
+    box_height = 64.0
+    box_width = 256.0
+    cx = 1664.0
+    cy = 940.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
+        background = false
+        font_family = "Horta"
+        format = "{:%a %d %b}"
+        shadow = false
+
+    [desktop_widgets.widget.desktop-widget-0000000000000004]
+    box_height = 176.0
+    box_width = 256.0
+    cx = 1664.0
+    cy = 884.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.0
+    type = "label"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000004.settings]
+        background_opacity = 0.5
+        opacity = 1.0
+        title = ""
+
+[dock]
+shadow = false
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = true
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 660.0
+
+[keybinds]
+down = [ "Ctrl+j" ]
+left = [ "Ctrl+h" ]
+right = [ "Ctrl+l" ]
+up = [ "Ctrl+k" ]
+
+[lockscreen]
+edge_smoothness = 0.2899999935179949
+tint_intensity = 0.2899999935179949
+transition = [ "melt", "pixel", "stripes", "wipe", "zoom" ]
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-widget-0000000000000001",
+    "lockscreen-widget-0000000000000002",
+    "lockscreen-login-box@HDMI-A-1"
+]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 768.0
+    cy = 718.4000244140625
+    output = "HDMI-A-1"
+    placement_height = 864.0
+    placement_width = 1536.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 70.0
+    box_width = 384.0
+    cx = 960.0
+    cy = 604.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.0
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 0.6
+        input_radius = 32.0
+        layout = "compact"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = false
+        show_media = true
+        show_password_reveal = false
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000001]
+    box_height = 128.0
+    box_width = 384.0
+    cx = 960.0
+    cy = 460.0000305175781
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000001.settings]
+        background = false
+        shadow = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
+    box_height = 48.0
+    box_width = 128.0
+    cx = 960.0
+    cy = 540.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
+        background = false
+        shadow = false
+        title = "Edgerunner"
+
+[notification]
+background_opacity = 0.7999999821186066
+border_color = "on_secondary"
+
+[osd]
+background_opacity = 0.7999999821186066
+border_color = "on_secondary"
+offset_y = 30
+orientation = "vertical"
+position = "top_right"
+position_vertical = "center_right"
+
+[plugin_settings."3dprogramin/mullvad"]
+panel_position = "center"
+
+[plugin_settings."noctalia/mpvpaper"]
+picker_placement = "floating"
+picker_position = "center"
+video_directory = "/home/zxcv/Downloads"
+
+[plugin_settings."noctalia/wallhaven"]
+api_key = "QWTIQOrVuo1GazaCAMrTIVwtJ76GQua5"
+browser_placement = "floating"
+browser_position = "center"
+download_dir = "/home/zxcv/Downloads/wallpapers/wallhaven"
+
+[plugin_settings."nzlov/daily-wallpaper"]
+locale = "de-DE"
+panel_placement = "floating"
+panel_position = "center"
+
+[plugins]
+enabled = [ "noctalia/wallhaven", "noctalia/translator" ]
+
+[shell]
+avatar_path = "/home/zxcv/.config/fastfetch/logo/logo-3.png"
+button_borders = false
+card_borders = false
+font_family = "Inter"
+input_borders = false
+polkit_agent = true
+popup_shadows = false
+umbriel_overview_close_on_launch_enabled = true
+umbriel_overview_type_to_launch_enabled = false
+
+    [shell.launcher]
+    categories = false
+    layout = "simple"
+
+    [shell.panel]
+    border_color = "on_secondary"
+    control_center_placement = "floating"
+    control_center_position = "center"
+    open_near_click_control_center = true
+    session_placement = "floating"
+    session_position = "center"
+    shadow = false
+    transparency_mode = "soft"
+    wallpaper_placement = "floating"
+    wallpaper_position = "center"
+
+    [shell.session]
+    grid = true
+    grid_columns = 5
+    show_shortcuts = false
+
+        [[shell.session.actions]]
+        action = "lock"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "l"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "logout"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "o"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "lock_and_suspend"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "u"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "reboot"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "r"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "shutdown"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "s"
+        variant = "destructive"
+
+    [shell.shadow]
+    alpha = 0.4999999888241291
+
+[theme]
+builtin = "Noctalia"
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-tonal-spot"
+
+    [theme.templates]
+    builtin_ids = [ "btop", "cava", "gtk3", "gtk4", "kitty", "umbriel" ]
+    community_ids = [ "opencode", "sonora", "pywalfox", "bat", "fzf", "glow", "herdr", "tuios", "yazi" ]
+    enable_builtin_templates = false
+    enable_community_templates = false
+
+        [theme.templates.user.bat]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/bat.tmTheme"
+        output_path = "$XDG_CONFIG_HOME/bat/themes/noctalia.tmTheme"
+
+        [theme.templates.user.btop]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/btop.theme"
+        output_path = "$XDG_CONFIG_HOME/btop/themes/noctalia.theme"
+        post_hook = "pkill -USR2 btop || true"
+
+        [theme.templates.user.cava]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/cava.ini"
+        output_path = "$XDG_CONFIG_HOME/cava/config"
+        post_hook = "pkill -USR1 cava"
+
+        [theme.templates.user.fzf]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/fzf.sh"
+        output_path = "$XDG_CONFIG_HOME/fzf/themes/noctalia.sh"
+
+        [theme.templates.user.gtk3]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/gtk/gtk3.css"
+        output_path = "$XDG_CONFIG_HOME/gtk-3.0/noctalia.css"
+        post_hook = "$XDG_CONFIG_HOME/noctalia/templates/gtk/apply.sh dark"
+
+        [theme.templates.user.gtk4]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/gtk/gtk4.css"
+        output_path = "$XDG_CONFIG_HOME/gtk-4.0/noctalia.css"
+        post_hook = "$XDG_CONFIG_HOME/noctalia/templates/gtk/apply.sh dark"
+
+        [theme.templates.user.herdr]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/herdr/herdr.toml"
+        output_path = "$XDG_CONFIG_HOME/herdr/noctalia.toml"
+        post_hook = "$XDG_CONFIG_HOME/noctalia/templates/herdr/apply.sh"
+
+        [theme.templates.user.kitty]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/kitty.conf"
+        output_path = "$XDG_CONFIG_HOME/kitty/themes/noctalia.conf"
+        post_hook = "kitty +kitten themes --reload-in=all noctalia"
+
+        [theme.templates.user.lazygit]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/lazygit/lazygit.yml"
+        output_path = "$XDG_CONFIG_HOME/lazygit/themes/noctalia.yml"
+        post_hook = "$XDG_CONFIG_HOME/noctalia/templates/lazygit/apply.sh"
+
+        [theme.templates.user.nvim]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/nvim.json"
+        output_path = "$XDG_CONFIG_HOME/nvim/colors.json"
+        post_hook = "pkill -SIGUSR1 nvim || true"
+
+        [theme.templates.user.opencode]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/opencode.json"
+        output_path = "$XDG_CONFIG_HOME/opencode/themes/noctalia.json"
+
+        [theme.templates.user.pywalfox]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/pywalfox.json"
+        output_path = "$XDG_CACHE_HOME/wal/colors.json"
+        post_hook = "pywalfox update"
+
+        [theme.templates.user.rmpc]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/rmpc.ron"
+        output_path = "$XDG_CONFIG_HOME/rmpc/themes/noctalia.ron"
+
+        [theme.templates.user.sonora]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/sonora.json"
+        output_path = "$XDG_CONFIG_HOME/sonora/themes/noctalia.json"
+
+        [theme.templates.user.tmux]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/tmux.conf"
+        output_path = "$XDG_CONFIG_HOME/tmux/noctalia.conf"
+        post_hook = "tmux source-file ~/.config/tmux/tmux.conf"
+
+        [theme.templates.user.tridactyl]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/tridactyl.css"
+        output_path = "$XDG_CONFIG_HOME/tridactyl/themes/noctalia.css"
+
+        [theme.templates.user.tuios]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/tuios.json"
+        output_path = "$XDG_CONFIG_HOME/tuios/themes/noctalia.json"
+
+        [theme.templates.user.umbriel]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/umbriel.toml"
+        output_path = "$XDG_CONFIG_HOME/umbriel/noctalia.toml"
+
+        [theme.templates.user.yazi]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/yazi.toml"
+        output_path = "$XDG_CONFIG_HOME/yazi/flavors/noctalia.yazi/flavor.toml"
+
+        [theme.templates.user.yazi-syntax]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/yazi.tmTheme"
+        output_path = "$XDG_CONFIG_HOME/yazi/flavors/noctalia.yazi/tmtheme.xml"
+
+[wallpaper]
+directory = "/home/zxcv/Downloads/wallpapers"
+transition = [ "melt", "pixel" ]
+
+    [wallpaper.default]
+    path = "/home/zxcv/Downloads/wallpapers/bing/OHR.SommaroyBridge_JA-JP5698715932_UHD.jpg"
+
+    [wallpaper.last]
+    path = "/home/zxcv/Downloads/wallpapers/bing/OHR.SommaroyBridge_JA-JP5698715932_UHD.jpg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/zxcv/Downloads/wallpapers/bing/OHR.SommaroyBridge_JA-JP5698715932_UHD.jpg"
+
+[widget.audio_visualizer]
+bands = 20
+enabled = false
+scale = 0.8
+show_when_idle = true
+width = 220
+
+[widget.battery]
+display_mode = "graphic"
+scale = 0.6000000000000001
+show_label = false
+
+[widget.clock]
+capsule_fill = "primary"
+color = "on_surface"
+font_scale = 1.0
+
+[widget.cpu]
+glyph = "atom-2-filled"
+label_show_units = false
+visualization = "none"
+
+[widget.custom_button_2]
+anchor = true
+custom_image = "/home/zxcv/.config/noctalia/icons/equalizer.svg"
+custom_image_colorize = true
+scale = 1.4000000000000001
+show_tooltip = false
+type = "custom_button"
+
+    [widget.custom_button_2.actions]
+    scroll_down = "volume-down"
+    scroll_up = "volume-up"
+
+[widget.custom_button_3]
+custom_image = "/home/zxcv/.config/noctalia/icons/equalizer.svg"
+custom_image_colorize = true
+glyph = "crop-1-1"
+scale = 1.2
+type = "custom_button"
+
+    [widget.custom_button_3.actions]
+    scroll_down = "volume-down"
+    scroll_up = "volume-up"
+
+[widget.date]
+capsule_fill = "primary"
+color = "primary"
+font_scale = 1.0
+format = " {:%d %m}"
+scale = 1.0
+
+[widget.launcher]
+custom_image = "/home/zxcv/.config/noctalia/icons/arch-linux.svg"
+custom_image_colorize = true
+glyph = "umbriel"
+scale = 1.0
+
+[widget.network]
+show_label = false
+
+[widget.ram]
+glyph = "chart-donut-filled"
+label_show_units = false
+stat = "ram_pct"
+visualization = "none"
+
+[widget.spacer_10]
+type = "spacer"
+
+[widget.spacer_11]
+length = 200
+type = "spacer"
+
+[widget.spacer_12]
+type = "spacer"
+
+[widget.spacer_13]
+length = 10
+type = "spacer"
+
+[widget.spacer_14]
+length = 10
+type = "spacer"
+
+[widget.spacer_2]
+length = 20
+type = "spacer"
+
+[widget.spacer_3]
+enabled = false
+length = 10
+type = "spacer"
+
+[widget.spacer_4]
+length = 10
+type = "spacer"
+
+[widget.spacer_5]
+length = 10
+type = "spacer"
+
+[widget.spacer_6]
+length = 20
+type = "spacer"
+
+[widget.spacer_7]
+length = 20
+type = "spacer"
+
+[widget.spacer_8]
+length = 10
+type = "spacer"
+
+[widget.spacer_9]
+length = 20
+type = "spacer"
+
+[widget.sysmon]
+enabled = false
+glyph = "disc-filled"
+label_show_units = false
+peek = true
+stat = "disk_used_pct"
+visualization = "none"
+
+[widget.text_2]
+color = "secondary"
+enabled = false
+font_weight = 200
+scale = 0.8
+text = "—"
+type = "text"
+
+[widget.volume]
+capsule = false
+custom_image = "/home/zxcv/.config/noctalia/icons/equalizer.svg"
+custom_image_colorize = false
+font_scale = 1.0
+glyph = "brand-google-podcasts"
+interactive = false
+scale = 1.0
+show_glyph = false
+show_tooltip = false
+
+[widget.workspaces]
+active_pill_size = 3.0
+pill_scale = 0.5
+show_labels = false

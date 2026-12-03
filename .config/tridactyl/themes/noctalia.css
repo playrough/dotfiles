@@ -1,0 +1,253 @@
+:root {
+  --tri-background: #111318;
+  --tri-error: #ffb4ab;
+  --tri-error_container: #93000a;
+  --tri-hover: #ddbce0;
+  --tri-inverse_on_surface: #2e3036;
+  --tri-inverse_primary: #425e91;
+  --tri-inverse_surface: #e2e2e9;
+  --tri-on_background: #e2e2e9;
+  --tri-on_error: #690005;
+  --tri-on_error_container: #ffdad6;
+  --tri-on_hover: #3f2844;
+  --tri-on_primary: #0d2f5f;
+  --tri-on_primary_container: #d7e2ff;
+  --tri-on_primary_fixed: #001b3f;
+  --tri-on_primary_fixed_variant: #294677;
+  --tri-on_secondary: #283041;
+  --tri-on_secondary_container: #dae2f9;
+  --tri-on_secondary_fixed: #131c2c;
+  --tri-on_secondary_fixed_variant: #3e4759;
+  --tri-on_surface: #e2e2e9;
+  --tri-on_surface_variant: #c4c6d0;
+  --tri-on_tertiary: #3f2844;
+  --tri-on_tertiary_container: #fad8fd;
+  --tri-on_tertiary_fixed: #29132e;
+  --tri-on_tertiary_fixed_variant: #573e5b;
+  --tri-outline: #8e9099;
+  --tri-outline_variant: #44474e;
+  --tri-primary: #abc7ff;
+  --tri-primary_container: #294677;
+  --tri-primary_fixed: #d7e2ff;
+  --tri-primary_fixed_dim: #abc7ff;
+  --tri-scrim: #000000;
+  --tri-secondary: #bec6dc;
+  --tri-secondary_container: #3e4759;
+  --tri-secondary_fixed: #dae2f9;
+  --tri-secondary_fixed_dim: #bec6dc;
+  --tri-shadow: #000000;
+  --tri-source_color: #454953;
+  --tri-surface: #111318;
+  --tri-surface_bright: #37393e;
+  --tri-surface_container: #1e2025;
+  --tri-surface_container_high: #282a2f;
+  --tri-surface_container_highest: #33353a;
+  --tri-surface_container_low: #1a1c20;
+  --tri-surface_container_lowest: #0c0e13;
+  --tri-surface_dim: #111318;
+  --tri-surface_tint: #abc7ff;
+  --tri-surface_variant: #44474e;
+  --tri-terminal_background: #111318;
+  --tri-terminal_bright_black: #8e9099;
+  --tri-terminal_bright_blue: #ffc8e3;
+  --tri-terminal_bright_cyan: #badfcc;
+  --tri-terminal_bright_green: #c6d8ff;
+  --tri-terminal_bright_magenta: #afdfec;
+  --tri-terminal_bright_red: #ffcbc5;
+  --tri-terminal_bright_white: #e2e2e9;
+  --tri-terminal_bright_yellow: #e6cff2;
+  --tri-terminal_cursor: #e2e2e9;
+  --tri-terminal_cursor_text: #111318;
+  --tri-terminal_foreground: #e2e2e9;
+  --tri-terminal_normal_black: #44474e;
+  --tri-terminal_normal_blue: #ddbce0;
+  --tri-terminal_normal_cyan: #b2cad2;
+  --tri-terminal_normal_green: #abc7ff;
+  --tri-terminal_normal_magenta: #c4c0ff;
+  --tri-terminal_normal_red: #ffb4ab;
+  --tri-terminal_normal_white: #c4c6d0;
+  --tri-terminal_normal_yellow: #bec6dc;
+  --tri-terminal_selection_bg: #44474e;
+  --tri-terminal_selection_fg: #c4c6d0;
+  --tri-tertiary: #ddbce0;
+  --tri-tertiary_container: #573e5b;
+  --tri-tertiary_fixed: #fad8fd;
+  --tri-tertiary_fixed_dim: #ddbce0;
+  --tri-rgba-primary_container: rgba(25, 43, 73, 0.25);
+  --tri-rgba-tertiary_container: rgba(52, 37, 55, 1);
+}
+
+
+:root {
+  --tridactyl-font-family: "JetBrainsMono Nerd Font", sans-serif;
+  --tridactyl-bg: var(--tri-surface);
+  --tridactyl-fg: var(--tri-on_surface);
+
+  --tridactyl-url-fg: var(--tri-on_secondary_container);
+  --tridactyl-url-bg: var(--tri-secondary_container);
+
+  --tridactyl-status-font-size: 12px;
+  --tridactyl-status-font-family: "JetBrainsMono Nerd Font" !important;
+  --tridactyl-status-font-bg: var(--tri-surface_container);
+  --tridactyl-status-border: 1px solid var(--tri-outline_variant);
+  --tridactyl-status-border-radius: 4px;
+
+  --tridactyl-header-font-size: 16px;
+
+  --tridactyl-of-bg: var(--tri-primary_container);
+  --tridactyl-of-fg: var(--tri-on_primary_container);
+
+  --tridactyl-hintspan-bg: var(--tri-primary_container);
+  --tridactyl-hintspan-fg: var(--tri-on_primary_container);
+  --tridactyl-hintspan-js-background: var(--tri-surface_container_highest);
+
+  --tridactyl-hint-active-bg: var(--tri-rgba-tertiary_container);
+  --tridactyl-hint-active-fg: var(--tri-on_tertiary_container);
+  --tridactyl-hint-active-outline: 1px solid var(--tri-on_tertiary_fixed_variant);
+
+  --tridactyl-hint-bg: var(--tri-rgba-primary_container);
+  --tridactyl-hint-outline: 1px solid var(--tri-inverse_primary);
+
+  --tridactyl-cmdl-font-family:
+    "JetBrainsMono Nerd Font", sans-serif !important;
+  --tridactyl-cmdl-font-size: 1.5rem;
+  --tridactyl-cmplt-option-height: 1.9em;
+
+  --tridactyl-border-radius: 4px;
+}
+
+:root.TridactylOwnNamespace {
+  scrollbar-width: thin;
+}
+
+:root.TridactylOwnNamespace a {
+  color: var(--tri-on_primary_container);
+}
+
+:root.TridactylOwnNamespace code {
+  background-color: var(--tri-surface_container_high);
+  color: var(--tri-primary_fixed);
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+
+:root #command-line-holder {
+  order: 1;
+}
+
+:root #command-line-holder,
+:root #tridactyl-input {
+  background: var(--tri-surface_container) !important;
+  color: var(--tri-on_surface) !important;
+  border-radius: var(--tridactyl-border-radius) !important;
+}
+
+:root #tridactyl-colon::before {
+  content: "";
+}
+
+:root #tridactyl-input {
+  width: 96%;
+  padding: 1rem;
+}
+
+:root #completions {
+  border: none !important;
+  font-family: var(--tridactyl-font-family);
+  font-weight: bold;
+  order: 2;
+  margin-top: 10px;
+  border-radius: var(--tridactyl-border-radius);
+  background: var(--tri-surface_container_low) !important;
+  color: var(--tri-on_surface) !important;
+  overflow: hidden;
+}
+
+:root #completions>div {
+  max-height: calc(20 * var(--tridactyl-cmplt-option-height));
+  min-height: calc(10 * var(--tridactyl-cmplt-option-height));
+}
+
+:root #completions table {
+  table-layout: fixed;
+  padding: 1rem;
+  padding-top: 0;
+}
+
+:root #completions .HistoryCompletionSource table {
+  width: 100%;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+:root #completions .BufferCompletionSource table {
+  width: unset;
+  font-size: unset;
+  border-spacing: unset;
+  table-layout: unset;
+}
+
+:root #completions td.title {
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:root #completions tr .documentation {
+  color: var(--tri-on_surface_variant);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:root #completions tr.focused .documentation {
+  color: var(--tri-on_primary_container);
+  white-space: nowrap;
+  overflow: auto;
+  text-overflow: ellipsis;
+}
+
+:root #completions .sectionHeader {
+  background: transparent;
+  color: var(--tri-outline);
+  padding: 1rem 1rem 0.4rem !important;
+}
+
+:root #cmdline_iframe {
+  position: fixed !important;
+  bottom: unset;
+  top: 25% !important;
+  left: 10% !important;
+  z-index: 2147483647 !important;
+  width: 80% !important;
+  filter: none !important;
+  color-scheme: only light;
+  /* Prevent Firefox from adding a white background on dark-mode sites */
+}
+
+:root .TridactylStatusIndicator {
+  position: fixed !important;
+  bottom: 10px !important;
+  right: 10px !important;
+  padding: 5px 10px !important;
+  background: var(--tri-surface_container) !important;
+  color: var(--tri-on_surface) !important;
+  border: 1px solid var(--tri-surface_container_highest) !important;
+  border-radius: 8px;
+}
+
+#completions table tr td.container,
+#completions table tr td.icon,
+#completions table tr td.privatewindow {
+  width: 2.5%;
+}
+
+#completions img {
+  height: 1.5em;
+  width: 1.5em;
+}
+
+.TridactylSetting span {
+  background: var(--tri-primary_container);
+}

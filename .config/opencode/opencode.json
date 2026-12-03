@@ -1,0 +1,6 @@
+{
+  "agents": {
+    "plan": { "color": "#abc7ff" },
+    "build": { "color": "#ffb4ab" }
+  }
+}

@@ -8,7 +8,7 @@ require("blink.cmp").setup({
   keymap = {
     preset = "default",
     ["<Tab>"] = { "accept", "fallback" },
-    ["<C-s>"] = { "show" },
+    ["<C-l>"] = { "show" },
     ["<C-j>"] = { "select_next", "fallback" },
     ["<C-k>"] = { "select_prev", "fallback" },
   },

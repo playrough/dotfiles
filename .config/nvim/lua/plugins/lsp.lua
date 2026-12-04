@@ -28,6 +28,8 @@ require("mason-tool-installer").setup({
 
     -- Treesitter bootstrap (needed to build parsers)
     "tree-sitter-cli",
+
+    "qmlls",
   },
 })
 
@@ -64,4 +66,9 @@ vim.lsp.config("clangd", {
     "--fallback-style=llvm",
     "--query-driver=/usr/bin/gcc,/usr/bin/g++",
   },
+})
+
+vim.lsp.config("qmlls", {
+  cmd = { "qmlls6" },
+  root_markers = { ".qmlls.ini", "shell.qml", ".git" },
 })

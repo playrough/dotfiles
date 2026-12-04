@@ -7,7 +7,7 @@
   "animations": true,
   "session": {
     "scrollbar": false,
-    "sidebar": "auto"
+    "sidebar": "hide"
   },
   "prompt": {
     "editor": true,

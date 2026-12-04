@@ -43,6 +43,8 @@ local ensure_installed = {
   "cmake",
   "python",
   "regex",
+
+  "qmljs",
 }
 
 local function install_parsers()

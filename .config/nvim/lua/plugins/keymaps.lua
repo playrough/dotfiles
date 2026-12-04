@@ -91,6 +91,6 @@ vim.keymap.set("n", "<leader>hd", function()
   require("gitsigns").diffthis()
 end, { desc = "Diff this" })
 
-vim.keymap.set("n", "<leader>gd", function()
+vim.keymap.set("n", "<leader>tm", function()
   pcall(require("mini.diff").toggle_overlay, 0)
 end, { desc = "Toggle MiniDiff overlay" })

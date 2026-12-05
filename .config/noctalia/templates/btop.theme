@@ -7,16 +7,16 @@ theme[hi_fg]="{{colors.secondary.default.hex}}"
 theme[selected_bg]="{{colors.primary.default.hex}}"
 theme[selected_fg]="{{colors.on_primary.default.hex}}"
 
-theme[inactive_fg]="{{colors.on_secondary.default.hex}}"
+theme[inactive_fg]="{{colors.outline_variant.default.hex}}"
 
 theme[proc_misc]="{{colors.tertiary.default.hex}}"
 
-theme[cpu_box]="{{colors.outline_variant.default.hex}}"
-theme[mem_box]="{{colors.outline_variant.default.hex}}"
-theme[net_box]="{{colors.outline_variant.default.hex}}"
-theme[proc_box]="{{colors.outline_variant.default.hex}}"
+theme[cpu_box]="{{colors.outline.default.hex}}"
+theme[mem_box]="{{colors.outline.default.hex}}"
+theme[net_box]="{{colors.outline.default.hex}}"
+theme[proc_box]="{{colors.outline.default.hex}}"
 
-theme[div_line]="{{colors.outline_variant.default.hex}}"
+theme[div_line]="{{colors.outline.default.hex}}"
 
 theme[temp_start]="{{colors.secondary.default.hex}}"
 theme[temp_mid]="{{colors.primary.default.hex}}"

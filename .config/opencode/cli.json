@@ -6,7 +6,7 @@
   },
   "animations": true,
   "session": {
-    "scrollbar": false,
+    "scrollbar": true,
     "sidebar": "hide"
   },
   "prompt": {

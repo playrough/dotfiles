@@ -112,7 +112,7 @@ alias op="opencode"
 # =========================================================
 # Tmux
 # =========================================================
-alias ill="tmux new -s illusion"
+alias il="tmux new -s illusion"
 alias ail="tmux attach -t illusion"
 alias kil="tmux kill-session -t illusion"
 

@@ -22,7 +22,7 @@ vim.opt.conceallevel = 2
 vim.opt.concealcursor = ""
 vim.opt.synmaxcol = 300
 vim.opt.winborder = "rounded"
-vim.opt.fillchars = { eob = " ", msgsep = "—" }
+vim.opt.fillchars = { eob = " ", msgsep = "─" }
 
 -- Indentation
 vim.opt.tabstop = 2

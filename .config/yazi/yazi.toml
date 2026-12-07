@@ -29,6 +29,13 @@ sort_dir_first = false
 feh = [
   { run = 'feh -B "#000000" --scale-down %s', orphan = true, desc = "Open image with feh", for = "unix" },
 ]
+zathura = [{ run = 'zathura %s', orphan = true, desc = "Zathura", for = "unix" }]
 
 [open]
-prepend_rules = [{ mime = "image/*", use = ["feh", "open"] }]
+prepend_rules = [
+  { mime = "image/*", use = [
+    "feh",
+    "open",
+  ] },
+  { mime = "application/pdf", use = "zathura" },
+]

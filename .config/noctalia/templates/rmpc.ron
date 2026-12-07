@@ -14,7 +14,7 @@
     preview_metadata_group_style: (fg: "{{ colors.primary.default.hex }}", modifiers: "Bold"),
     highlighted_item_style: (fg: "{{ colors.primary.default.hex }}", bg: "{{ colors.surface_container.default.hex }}", modifiers: "Bold"),
     current_item_style: (fg: "{{ colors.on_primary.default.hex }}", bg: "{{ colors.primary.default.hex }}", modifiers: "Bold"),
-    borders_style: (fg: "{{ colors.outline.default.hex }}"),
+    borders_style: (fg: "{{ colors.primary.default.hex }}"),
     highlight_border_style: (fg: "{{ colors.primary.default.hex }}"),
     symbols: (
         song: "S",
@@ -36,7 +36,7 @@
     progress_bar: (
         symbols: ["■", "■", "■", "■", "■"],
 
-        track_style: (fg: "{{ colors.outline_variant.default.hex }}"),
+        track_style: (fg: "{{ colors.surface_container.default.hex }}"),
         elapsed_style: (fg: "{{ colors.primary.default.hex }}"),
         thumb_style: (fg: "{{ colors.primary.default.hex }}"),
         use_track_when_empty: true,

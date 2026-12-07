@@ -387,6 +387,11 @@ default_floating_size = { width = 0.7, height = 0.7 }
 default_floating = true
 attach_to_parent = false
 
+# Feh image viewer
+[[window_rule]]
+match.app_id = "^feh$"
+default_floating = true
+
 # ==============================================================================
 # Layer Rules
 # ==============================================================================

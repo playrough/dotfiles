@@ -2,9 +2,9 @@
 enabled = true
 
 [bar.default]
-background_opacity = 0.7499999832361937
+background_opacity = 0.3999999910593033
 capsule_group = []
-center = [ "clock", "date", "spacer_11" ]
+center = [ "spacer_15", "clock", "date", "spacer_11" ]
 color = "primary"
 concave_edge_corners = false
 end = [ "custom_button_3", "volume", "spacer_12", "network", "spacer_9", "battery", "spacer_10", "session", "spacer_13" ]
@@ -31,6 +31,9 @@ width = 800
 
     [control_center.calendar]
     show_events_card = false
+
+    [control_center.media]
+    show_visualizer = false
 
 [desktop_widgets]
 enabled = false
@@ -245,11 +248,13 @@ widget_order = [
         title = "Edgerunner"
 
 [notification]
-background_opacity = 0.7999999821186066
+background_opacity = 0.3999999910593033
+border = false
 border_color = "on_secondary"
 
 [osd]
-background_opacity = 0.7999999821186066
+background_opacity = 0.3999999910593033
+border = false
 border_color = "on_secondary"
 offset_y = 30
 orientation = "vertical"
@@ -268,7 +273,7 @@ video_directory = "/home/zxcv/Downloads"
 api_key = "QWTIQOrVuo1GazaCAMrTIVwtJ76GQua5"
 browser_placement = "floating"
 browser_position = "center"
-download_dir = "/home/zxcv/Downloads/wallpapers/wallhaven"
+download_dir = "/home/zxcv/Downloads/wallpapers"
 
 [plugin_settings."nzlov/daily-wallpaper"]
 locale = "de-DE"
@@ -283,9 +288,11 @@ avatar_path = "/home/zxcv/.config/fastfetch/logo/logo-3.png"
 button_borders = false
 card_borders = false
 font_family = "Inter"
-input_borders = false
+input_borders = true
 polkit_agent = true
+popup_borders = false
 popup_shadows = false
+settings_window_translucent = true
 umbriel_overview_close_on_launch_enabled = true
 umbriel_overview_type_to_launch_enabled = false
 
@@ -295,13 +302,14 @@ umbriel_overview_type_to_launch_enabled = false
 
     [shell.panel]
     border_color = "on_secondary"
+    borders = false
     control_center_placement = "floating"
     control_center_position = "center"
     open_near_click_control_center = true
     session_placement = "floating"
     session_position = "center"
     shadow = false
-    transparency_mode = "soft"
+    transparency_mode = "glass"
     wallpaper_placement = "floating"
     wallpaper_position = "center"
 
@@ -363,6 +371,7 @@ wallpaper_scheme = "m3-tonal-spot"
         [theme.templates.user.bat]
         input_path = "$XDG_CONFIG_HOME/noctalia/templates/bat.tmTheme"
         output_path = "$XDG_CONFIG_HOME/bat/themes/noctalia.tmTheme"
+        post_hook = "bat cache --build"
 
         [theme.templates.user.btop]
         input_path = "$XDG_CONFIG_HOME/noctalia/templates/btop.theme"
@@ -412,6 +421,10 @@ wallpaper_scheme = "m3-tonal-spot"
         input_path = "$XDG_CONFIG_HOME/noctalia/templates/opencode.json"
         output_path = "$XDG_CONFIG_HOME/opencode/themes/noctalia.json"
 
+        [theme.templates.user.opencode-rail]
+        input_path = "$XDG_CONFIG_HOME/noctalia/templates/opencode-rail.json"
+        output_path = "$XDG_CONFIG_HOME/opencode/opencode.json"
+
         [theme.templates.user.pywalfox]
         input_path = "$XDG_CONFIG_HOME/noctalia/templates/pywalfox.json"
         output_path = "$XDG_CACHE_HOME/wal/colors.json"
@@ -455,13 +468,13 @@ directory = "/home/zxcv/Downloads/wallpapers"
 transition = [ "melt", "pixel" ]
 
     [wallpaper.default]
-    path = "/home/zxcv/Downloads/wallpapers/bing/OHR.SommaroyBridge_JA-JP5698715932_UHD.jpg"
+    path = "/home/zxcv/Downloads/wallpapers/1401619.jpg"
 
     [wallpaper.last]
-    path = "/home/zxcv/Downloads/wallpapers/bing/OHR.SommaroyBridge_JA-JP5698715932_UHD.jpg"
+    path = "/home/zxcv/Downloads/wallpapers/1401619.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/zxcv/Downloads/wallpapers/bing/OHR.SommaroyBridge_JA-JP5698715932_UHD.jpg"
+    path = "/home/zxcv/Downloads/wallpapers/1401619.jpg"
 
 [widget.audio_visualizer]
 bands = 20
@@ -546,6 +559,10 @@ type = "spacer"
 
 [widget.spacer_14]
 length = 10
+type = "spacer"
+
+[widget.spacer_15]
+length = 100
 type = "spacer"
 
 [widget.spacer_2]

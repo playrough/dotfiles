@@ -23,3 +23,12 @@ ratio = [1, 2, 2]
 
 sort_by = "extension"
 sort_dir_first = false
+
+
+[opener]
+feh = [
+  { run = 'feh -B "#000000" --scale-down %s', orphan = true, desc = "Open image with feh", for = "unix" },
+]
+
+[open]
+prepend_rules = [{ mime = "image/*", use = ["feh", "open"] }]

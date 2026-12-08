@@ -4,7 +4,7 @@ gui:
       - "{{colors.primary.default.hex}}"
       - bold
     inactiveBorderColor:
-      - "{{colors.outline_variant.default.hex}}"
+      - "{{colors.outline.default.hex}}"
     searchingActiveBorderColor:
       - "{{colors.tertiary.default.hex}}"
       - bold

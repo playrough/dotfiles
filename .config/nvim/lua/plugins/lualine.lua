@@ -7,6 +7,15 @@ local function get_filename()
   local path = vim.api.nvim_buf_get_name(0)
   local name = (path == "" and "Empty") or path:match("([^/\\]+)[/\\]*$")
 
+  local status_icon = ""
+  if vim.bo.readonly then
+    status_icon = " 󰈡"
+  elseif vim.bo.modified then
+    status_icon = " "
+  elseif path ~= "" then
+    status_icon = " ✓"
+  end
+
   if name == "Empty" then
     return default_icon .. " " .. name
   end
@@ -21,7 +30,7 @@ local function get_filename()
     end
   end
 
-  return default_icon .. " " .. name
+  return default_icon .. " " .. name .. status_icon
 end
 
 local function get_lsp_client()

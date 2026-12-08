@@ -47,7 +47,7 @@
     "background": {
       "base": "{{colors.surface.default.hex}}",
       "raised": {
-        "base": "{{colors.surface_container_lowest.default.hex | lighten 5}}",
+        "base": "{{colors.surface_container.default.hex | lighten 1}}",
         "high": "{{colors.surface_container.default.hex}}",
         "max": "{{colors.surface_variant.default.hex}}"
       },

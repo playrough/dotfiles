@@ -93,6 +93,11 @@ post_hook = "$XDG_CONFIG_HOME/noctalia/templates/lazygit/apply.sh"
 input_path = "$XDG_CONFIG_HOME/noctalia/templates/rmpc.ron"
 output_path = "$XDG_CONFIG_HOME/rmpc/themes/noctalia.ron"
 
+[theme.templates.user.rmpc-art]
+input_path = "$XDG_CONFIG_HOME/noctalia/templates/rmpc-default-art.svg"
+output_path = "$XDG_CONFIG_HOME/rmpc/themes/noctalia-default-art.svg"
+post_hook = "rsvg-convert -w 512 -h 512 \"$XDG_CONFIG_HOME/rmpc/themes/noctalia-default-art.svg\" -o \"$XDG_CONFIG_HOME/rmpc/themes/noctalia-default-art.png\""
+
 [theme.templates.user.zathura]
 input_path = "$XDG_CONFIG_HOME/noctalia/templates/zathura"
 output_path = "$XDG_CONFIG_HOME/zathura/zathurarc"

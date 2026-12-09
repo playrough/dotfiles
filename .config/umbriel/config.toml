@@ -166,8 +166,13 @@ s/^opacity = 0\.8$/opacity = 1.0/' \
 "XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
 
 # Brightness
-"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
-"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+# "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+# "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# Shell Brightness
+"XF86MonBrightnessUp" = { action = "spawn brightnessctl set 5%+", allow_when_locked = true, repeat = true }
+"XF86MonBrightnessDown" = { action = "spawn brightnessctl set 5%-", allow_when_locked = true, repeat = true }
+
 
 # Sonora
 "Mod+Ctrl+P" = "spawn sonora toggle"

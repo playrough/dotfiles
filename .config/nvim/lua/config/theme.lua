@@ -36,22 +36,22 @@ local function apply_highlights(colors)
 
   local groups = {
     -- tiny-cmdline
-    TinyCmdlineBorder = { fg = colors.outline_variant },
+    TinyCmdlineBorder = { fg = colors.outline },
     TinyCmdlineNormal = { fg = colors.on_surface, bg = bg },
 
     -- blink.cmp
     BlinkCmpMenu = { fg = colors.on_surface },
-    BlinkCmpMenuBorder = { fg = colors.outline_variant },
+    BlinkCmpMenuBorder = { fg = colors.outline },
     BlinkCmpMenuSelection = { fg = colors.primary, bg = colors.surface_container_low },
-    BlinkCmpScrollBarThumb = { bg = colors.outline_variant },
+    BlinkCmpScrollBarThumb = { bg = colors.outline },
     BlinkCmpGhostText = { fg = colors.outline_variant },
     BlinkCmpDoc = { fg = colors.on_surface },
-    BlinkCmpDocBorder = { fg = colors.outline_variant },
-    BlinkCmpDocSeparator = { fg = colors.outline_variant },
+    BlinkCmpDocBorder = { fg = colors.outline },
+    BlinkCmpDocSeparator = { fg = colors.outline },
 
     -- floating windows
     NormalFloat = { fg = colors.on_surface },
-    FloatBorder = { fg = colors.on_secondary },
+    FloatBorder = { fg = colors.outline },
     FloatTitle = { fg = colors.on_primary, bold = true },
 
     -- number
@@ -62,14 +62,14 @@ local function apply_highlights(colors)
     ["@comment"] = { link = "Comment" },
 
     -- message separator
-    MsgSeparator = { fg = colors.outline_variant, bg = bg },
+    MsgSeparator = { fg = colors.outline, bg = bg },
 
     -- telescope
-    TelescopeBorder = { fg = colors.outline_variant },
+    TelescopeBorder = { fg = colors.outline },
     TelescopeSelection = { bg = colors.surface_container_low },
 
     -- mini.files
-    MiniFilesBorder = { fg = colors.outline_variant },
+    MiniFilesBorder = { fg = colors.outline },
     MiniFilesNormal = { fg = colors.primary },
     MiniFilesTitle = { fg = colors.primary },
     MiniFilesTitleFocused = { fg = colors.tertiary },

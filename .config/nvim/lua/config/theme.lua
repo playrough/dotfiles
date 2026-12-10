@@ -62,7 +62,7 @@ local function apply_highlights(colors)
     ["@comment"] = { link = "Comment" },
 
     -- message separator
-    MsgSeparator = { fg = colors.outline, bg = bg },
+    MsgSeparator = { fg = colors.outline_variant, bg = bg },
 
     -- telescope
     TelescopeBorder = { fg = colors.outline },

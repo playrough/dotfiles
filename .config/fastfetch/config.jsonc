@@ -7,16 +7,13 @@
     "padding": {
       "left": 4,
       "right": 6,
-      "top": 2
+      "top": 1
     }
   },
   "display": {
     "separator": " "
   },
   "modules": [
-    {
-      "type": "custom"
-    },
     {
       "type": "custom"
     },

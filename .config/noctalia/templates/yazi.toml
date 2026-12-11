@@ -57,14 +57,14 @@ perm_sep = { fg = "{{colors.primary_fixed.default.hex | set_lightness: 80.0 }}" 
 
 [mode]
 
-normal_main = { bg = "{{colors.primary.default.hex}}", fg = "{{colors.background.default.hex}}", bold = true }
-normal_alt = { bg = "{{colors.surface_container.default.hex}}", fg = "{{colors.primary.default.hex}}" }
+normal_main = { bg = "{{colors.background.default.hex}}", fg = "{{colors.primary.default.hex}}", bold = true }
+normal_alt = { bg = "{{colors.background.default.hex}}", fg = "{{colors.on_surface_variant.default.hex}}" }
 
-select_main = { bg = "{{colors.secondary.default.hex}}", fg = "{{colors.on_secondary.default.hex}}", bold = true }
-select_alt = { bg = "{{colors.surface_container.default.hex}}", fg = "{{colors.secondary.default.hex}}" }
+select_main = { bg = "{{colors.background.default.hex}}", fg = "{{colors.secondary.default.hex}}", bold = true }
+select_alt = { bg = "{{colors.background.default.hex}}", fg = "{{colors.on_surface_variant.default.hex}}" }
 
-unset_main = { bg = "{{colors.tertiary.default.hex}}", fg = "{{colors.on_tertiary.default.hex}}", bold = true }
-unset_alt = { bg = "{{colors.surface_container.default.hex}}", fg = "{{colors.tertiary.default.hex}}" }
+unset_main = { bg = "{{colors.background.default.hex}}", fg = "{{colors.tertiary.default.hex}}", bold = true }
+unset_alt = { bg = "{{colors.background.default.hex}}", fg = "{{colors.on_surface_variant.default.hex}}" }
 
 # : ]]]
 

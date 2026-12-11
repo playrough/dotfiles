@@ -26,3 +26,21 @@ end
 function Rails:redraw()
 	return {}
 end
+
+function Status:mode()
+	local mode
+	if self._tab.mode.is_select then
+		mode = "󰒅 SELECT" -- icon + text for select mode
+	elseif self._tab.mode.is_unset then
+		mode = "󰒆 UNSET" -- icon + text for unset mode
+	else
+		mode = "󰇥 NORMAL" -- icon + text for normal mode
+	end
+
+	local style = self:style()
+	return ui.Line({
+		ui.Span(th.status.sep_left.open):fg(style.main:bg()):bg(App.bg()),
+		ui.Span(" " .. mode .. " "):style(style.main),
+		ui.Span(th.status.sep_left.close):fg(style.main:bg()):bg(style.alt:bg()),
+	})
+end

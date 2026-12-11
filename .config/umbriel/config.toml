@@ -353,11 +353,6 @@ blur_ignore_alpha = 0
 match.is_focused = false
 opacity = 0.75
 
-# Kitty full extent
-[[window_rule]]
-match.title = "^kitty"
-default_maximize = true
-
 # Noctalia settings
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"

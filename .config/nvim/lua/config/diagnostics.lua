@@ -1,10 +1,10 @@
 -- Diagnostic UI: virtual text, signs, underline, float.
 
 local diagnostic_signs = {
-  Error = "󰅚 ",
-  Warn = "󰗖 ",
-  Hint = " ",
-  Info = "󰋽 ",
+  Error = "",
+  Warn = "",
+  Hint = "",
+  Info = "",
 }
 
 vim.diagnostic.config({

@@ -142,10 +142,10 @@ require("lualine").setup({
     },
     lualine_c = {
       { "branch", icon = " " },
-      { "diff", symbols = { added = " ", modified = " ", removed = " " } },
+      { "diff", symbols = { added = " ", modified = " ", removed = " " } },
     },
     lualine_x = {
-      { "diagnostics", symbols = { error = " ", warn = " ", info = " ", hint = " " } },
+      { "diagnostics", symbols = { error = " ", warn = " ", info = " ", hint = "󰌵 " } },
       get_lsp_client,
     },
     lualine_y = {

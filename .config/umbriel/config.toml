@@ -120,6 +120,9 @@ tap = true
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 "Mod+Shift+Slash" = { action = "cheatsheet-open", repeat = false }
 
+"Mod+E" = { action = "spawn kitty --class yazi-float yazi", repeat = false }
+
+
 # ------------------------------------------------------------------------------
 # Noctalia Controls
 # ------------------------------------------------------------------------------
@@ -391,6 +394,13 @@ attach_to_parent = false
 [[window_rule]]
 match.app_id = "^feh$"
 default_floating = true
+
+# Yazi floating
+[[window_rule]]
+match.app_id = "^yazi-float$"
+default_floating = true
+default_floating_size_px = { width = 760, height = 360 }
+default_position = { x = 0, y = 0, anchor = "center" }
 
 # ==============================================================================
 # Layer Rules

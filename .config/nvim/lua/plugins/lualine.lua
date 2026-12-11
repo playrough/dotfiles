@@ -22,11 +22,15 @@ local function build_theme()
   local bg = c.background or "#111418"
   local primary = c.primary or "#a0cafd"
   local tertiary = c.tertiary or "#d7bee4"
-  local magent = c.magent or "#b9c3ff"
-  local red = c.red or "#ffb4ab"
   local secondary = c.secondary or "#bbc7db"
-  local cyan = c.cyan or "#b1cbcf"
   local on_surface_variant = c.on_surface_variant or "#c3c6cf"
+
+  local red = c.red or "#ffb4ab"
+  local blue = c.blue or "#e0bbde"
+  local cyan = c.cyan or "#b1cbcf"
+  -- local magent = c.magent or "#b9c3ff"
+  -- local yellow = c.yellow or "#c0c6dc"
+  -- local green = c.green or "#b0c6ff"
 
   local base = {
     b = { fg = on_surface_variant, bg = bg }, -- filename / macro
@@ -44,9 +48,9 @@ local function build_theme()
 
   return {
     normal = with_mode(primary),
-    insert = with_mode(tertiary),
-    visual = with_mode(magent),
-    replace = with_mode(red),
+    insert = with_mode(blue),
+    visual = with_mode(red),
+    replace = with_mode(tertiary),
     command = with_mode(secondary),
     terminal = with_mode(cyan),
     inactive = {

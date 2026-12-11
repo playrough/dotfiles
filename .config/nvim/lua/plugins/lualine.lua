@@ -1,36 +1,104 @@
 -- lualine: statusline with matugen theme
 
 -- Helpers
-local function get_filename()
-  local default_icon = "󰈚"
 
-  local path = vim.api.nvim_buf_get_name(0)
-  local name = (path == "" and "Empty") or path:match("([^/\\]+)[/\\]*$")
+local colors_path = vim.fn.stdpath("config") .. "/colors.json"
 
-  local status_icon = ""
-  if vim.bo.readonly then
-    status_icon = " 󰈡"
-  elseif vim.bo.modified then
-    status_icon = " "
-  elseif path ~= "" then
-    status_icon = " ✓"
+local function load_colors()
+  local f = io.open(colors_path, "r")
+  if not f then
+    return {}
+  end
+  local ok, colors = pcall(vim.json.decode, f:read("*a"))
+  f:close()
+  if not ok or type(colors) ~= "table" then
+    return {}
+  end
+  return colors
+end
+
+local function build_theme()
+  local c = load_colors()
+  local bg = c.background or "#111418"
+  local primary = c.primary or "#a0cafd"
+  local tertiary = c.tertiary or "#d7bee4"
+  local magent = c.magent or "#b9c3ff"
+  local red = c.red or "#ffb4ab"
+  local secondary = c.secondary or "#bbc7db"
+  local cyan = c.cyan or "#b1cbcf"
+  local on_surface_variant = c.on_surface_variant or "#c3c6cf"
+
+  local base = {
+    b = { fg = on_surface_variant, bg = bg }, -- filename / macro
+    c = { fg = on_surface_variant, bg = bg }, -- branch / diff
+    x = { fg = on_surface_variant, bg = bg }, -- diagnostics / LSP
+    y = { fg = on_surface_variant, bg = bg }, -- cwd
+    z = { fg = primary, bg = bg }, -- progress
+  }
+
+  local function with_mode(fg)
+    return vim.tbl_extend("force", base, {
+      a = { fg = fg, bg = bg, gui = "bold" }, -- MODE
+    })
   end
 
-  if name == "Empty" then
-    return default_icon .. " " .. name
-  end
+  return {
+    normal = with_mode(primary),
+    insert = with_mode(tertiary),
+    visual = with_mode(magent),
+    replace = with_mode(red),
+    command = with_mode(secondary),
+    terminal = with_mode(cyan),
+    inactive = {
+      a = { fg = on_surface_variant, bg = bg },
+      b = { fg = on_surface_variant, bg = bg },
+      c = { fg = on_surface_variant, bg = bg },
+    },
+  }
+end
 
+local function get_icon()
+  local name = vim.fn.expand("%:t")
   local ok, devicons = pcall(require, "nvim-web-devicons")
-
   if ok then
     local icon = devicons.get_icon(name)
-
     if icon then
-      default_icon = icon
+      return icon
     end
   end
+  return "󰈚"
+end
 
-  return default_icon .. " " .. name .. status_icon
+local function icon_color()
+  return { fg = load_colors().primary or "#a0cafd" }
+end
+
+local function get_filename()
+  local path = vim.api.nvim_buf_get_name(0)
+  return (path == "" and "Empty") or path:match("([^/\\]+)[/\\]*$")
+end
+
+local function get_status_icon()
+  if vim.bo.readonly then
+    return "󰈡"
+  elseif vim.bo.modified then
+    return ""
+  elseif vim.api.nvim_buf_get_name(0) ~= "" then
+    return "✓"
+  end
+  return ""
+end
+
+local function status_icon_color()
+  local c = load_colors()
+  if vim.bo.readonly then
+    return { fg = c.red or "#ffb4ab" }
+  elseif vim.bo.modified then
+    return { fg = c.tertiary or "#d7bee4" }
+  elseif vim.api.nvim_buf_get_name(0) ~= "" then
+    return { fg = c.primary or "#a0cafd" }
+  end
+  return { fg = c.on_surface_variant or "#c3c6cf" }
 end
 
 local function get_lsp_client()
@@ -51,7 +119,8 @@ require("lualine").setup({
   options = {
     disabled_filetypes = { statusline = { "snacks_dashboard" } },
     icons_enabled = true,
-    theme = require("matugen").lualine(),
+    -- theme = require("matugen").lualine(),
+    theme = build_theme(),
     component_separators = { left = "", right = "" },
     section_separators = { left = " ", right = " " },
     always_divide_middle = true,
@@ -59,11 +128,13 @@ require("lualine").setup({
   },
   sections = {
     lualine_a = {
-      { "mode", icon = "", separator = { left = "", right = "" }, padding = { left = 1, right = 1 } },
+      { "mode", icon = "", separator = { left = "", right = "" }, padding = { left = 0, right = 1 } },
     },
     lualine_b = {
       "macro_recording",
+      { get_icon, color = icon_color, padding = { left = 1, right = 0 } },
       { get_filename, padding = { left = 1, right = 1 } },
+      { get_status_icon, color = status_icon_color, padding = { left = 0, right = 1 } },
     },
     lualine_c = {
       { "branch", icon = " " },
@@ -77,7 +148,7 @@ require("lualine").setup({
       { get_cwd, padding = { left = 1, right = 1 } },
     },
     lualine_z = {
-      { "progress", separator = { left = "", right = "" }, padding = { left = 1, right = 1 } },
+      { "progress", icon = "", separator = { left = "", right = "" }, padding = { left = 1, right = 0 } },
     },
   },
   inactive_sections = {
@@ -93,7 +164,11 @@ require("lualine").setup({
 -- Reload theme when matugen reloads colors.
 vim.api.nvim_create_autocmd("User", {
   pattern = "MatugenReloaded",
+  -- callback = function()
+  --   require("lualine").setup({ options = { theme = require("matugen").lualine() } })
+  -- end,
+
   callback = function()
-    require("lualine").setup({ options = { theme = require("matugen").lualine() } })
+    require("lualine").setup({ options = { theme = build_theme() } })
   end,
 })

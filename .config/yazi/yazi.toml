@@ -39,3 +39,6 @@ prepend_rules = [
   ] },
   { mime = "application/pdf", use = "zathura" },
 ]
+
+[preview]
+image_delay = 100 # max allowed; avoids rendering every intermediate image while holding j/k

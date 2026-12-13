@@ -115,3 +115,6 @@ fastfetch() {
     command clear
     command fastfetch "$@"
 }
+
+alias q="exit"
+alias c="clear"

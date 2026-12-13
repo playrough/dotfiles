@@ -19,7 +19,8 @@ end
 
 local function build_theme()
   local c = load_colors()
-  local bg = c.background or "#111418"
+  -- local bg = c.background or "#111418"
+  local bg = "none"
   local primary = c.primary or "#a0cafd"
   local tertiary = c.tertiary or "#d7bee4"
   local secondary = c.secondary or "#bbc7db"

@@ -35,6 +35,17 @@ local function apply_highlights(colors)
   local bg = colors.background or colors.surface
 
   local groups = {
+
+    -- transparent background
+    Normal = { bg = "NONE" },
+    NormalNC = { bg = "NONE" },
+    SignColumn = { bg = "NONE" },
+    EndOfBuffer = { bg = "NONE" },
+    MsgArea = { bg = "NONE" },
+    FoldColumn = { bg = "NONE" },
+    StatusLine = { bg = "NONE" },
+    StatusLineNC = { bg = "NONE" },
+
     -- tiny-cmdline
     TinyCmdlineBorder = { fg = colors.outline },
     TinyCmdlineNormal = { fg = colors.on_surface, bg = bg },

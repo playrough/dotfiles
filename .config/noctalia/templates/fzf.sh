@@ -1,6 +1,6 @@
 fzf_theme_opts="\
 --color=bg+:{{colors.surface_container_low.default.hex}}
---color=bg:{{colors.surface.default.hex}}
+--color=bg:-1
 --color=spinner:{{colors.tertiary.default.hex}}
 --color=fg:{{colors.on_surface_variant.default.hex}}
 --color=fg+:{{colors.on_surface_variant.default.hex}}
@@ -14,7 +14,7 @@ fzf_theme_opts="\
 --color=selected-bg:{{colors.primary.default.hex}}
 --color=border:{{colors.primary.default.hex}}
 --color=label:{{colors.on_surface.default.hex}}
---color=gutter:{{colors.surface_container_low.default.hex | lighten 2}}"
+--gutter=' '"
 
 export FZF_DEFAULT_OPTS="${FZF_DEFAULT_OPTS:+$FZF_DEFAULT_OPTS
 }$fzf_theme_opts"

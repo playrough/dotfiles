@@ -8,7 +8,7 @@ export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 
 # UI
 export _FZF_BASE_OPTS="
---height=20%
+--height=10
 --layout=default
 --info=inline
 --border=rounded

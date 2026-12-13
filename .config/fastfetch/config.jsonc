@@ -14,17 +14,13 @@
     "separator": " "
   },
   "modules": [
-    {
-      "type": "custom"
-    },
-    {
-      "type": "custom"
-    },
+    "break",
+    "break",
     {
       "type": "title",
-      "key": "{#32} ",
-      "format": "Zxcv"
+      "format": "zxcv@arc01"
     },
+    "break",
     {
       "type": "OS",
       "key": "{#32} ",
@@ -58,8 +54,6 @@
       "type": "custom",
       "format": "{#38} {#37} {#36} {#35} {#34} {#33} {#32} {#31} "
     },
-    {
-      "type": "custom"
-    }
+    "break"
   ]
 }

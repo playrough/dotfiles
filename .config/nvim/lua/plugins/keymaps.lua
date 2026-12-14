@@ -42,6 +42,9 @@ vim.keymap.set("n", "<leader>e", function()
   end, 30)
 end, { desc = "Toggle MiniFiles" })
 
+-- Oil
+vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
+
 -- Telescope -----------------------------------------------------------------
 vim.keymap.set("n", "<leader>sf", "<cmd>Telescope find_files<cr>", { silent = true, desc = "Find files" })
 vim.keymap.set(

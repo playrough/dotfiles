@@ -45,4 +45,5 @@ return {
   -- mini
   "https://github.com/echasnovski/mini.nvim",
   "https://github.com/nvim-mini/mini.files",
+  "https://github.com/stevearc/oil.nvim",
 }

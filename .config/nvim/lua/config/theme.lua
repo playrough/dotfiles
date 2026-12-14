@@ -46,6 +46,9 @@ local function apply_highlights(colors)
     StatusLine = { bg = "NONE" },
     StatusLineNC = { bg = "NONE" },
 
+    -- Visual
+    vim.api.nvim_set_hl(0, "Visual", { bg = colors.surface_variant, fg = colors.on_surface }),
+
     -- tiny-cmdline
     TinyCmdlineBorder = { fg = colors.outline },
     TinyCmdlineNormal = { fg = colors.on_surface, bg = bg },

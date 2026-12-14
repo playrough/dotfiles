@@ -28,7 +28,7 @@ local BACKGROUND_KEYS = { "bg", "base0", "base1", "base2", "bg_alt", "sidebar_bg
 local function surface_colors()
   local colors = read_colors() or {}
   local bg = colors.background or colors.surface
-  local cursorline = colors.surface_container_low or colors.surface_container or bg
+  local cursorline = colors.surface_variant or colors.surface_container or bg
   local surface_container = colors.surface_container or colors.surface_container_low
 
   return { bg = bg, cursorline = cursorline, surface_container = surface_container }

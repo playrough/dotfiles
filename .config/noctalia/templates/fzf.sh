@@ -11,7 +11,7 @@ fzf_theme_opts="\
 --color=marker:{{colors.on_surface_variant.default.hex}}
 --color=prompt:{{colors.primary.default.hex}}
 --color=hl+:{{colors.error.default.hex}}
---color=selected-bg:{{colors.primary.default.hex}}
+--color=selected-bg:{{colors.surface_variant.default.hex}}
 --color=border:{{colors.primary.default.hex}}
 --color=label:{{colors.on_surface.default.hex}}"
 

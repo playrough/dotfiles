@@ -90,8 +90,8 @@ music() {
       selected=$(
         rmpc queue |
           jq -r '.[] | "\(.metadata.pos)\t\(.metadata.title) — \(.metadata.artist)"' |
-          awk -F '\t' '{printf "\033[1;32m%-4s\033[0m %s\n", $1, $2}' |
-          fzf --ansi --prompt="Music > "
+          awk -F '\t' '{printf "\033[1;32m%-3s\033[0m %s\n", $1, $2}' |
+          fzf --ansi
         )
 
         [[ -n "$selected" ]] && rmpc play "$(awk '{print $1}' <<< "$selected" | sed 's/\x1b\[[0-9;]*m//g')"

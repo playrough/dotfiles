@@ -6,15 +6,22 @@ export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 
 # UI
 export _FZF_BASE_OPTS="
---height=20
 --layout=default
---info=inline
---border=rounded
---highlight-line
---scrollbar='▌'
---gutter=' '
+--height=20
 --padding=0
 --margin=0
+
+--border=rounded
+--highlight-line
+--info='inline: '
+
+--prompt='∷ '
+--pointer='┃'
+--marker=' '
+--gutter=' '
+--scrollbar='┃'
+--separator=''
+--ellipsis='…'
 "
 
 # Preview

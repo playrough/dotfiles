@@ -5,7 +5,7 @@
     address: "/tmp/mpd_socket",
     password: None,
     theme: Some("noctalia"),
-    cache_dir: Some("/tmp/rmpc/cache"),
+    cache_dir: Some("~/Music"),
     on_song_change: None,
     volume_step: 5,
     max_fps: 30,
@@ -90,6 +90,7 @@
             "<C-u>":      Update,
             "<C-U>":      Rescan,
             "R":          AddRandom,
+            "<C-x>":      ExternalCommand(command: ["sh", "-c", "printf '%s\\n' \"$SELECTED_SONGS\" | while IFS= read -r f; do [ -n \"$f\" ] && rm -f \"$HOME/Music/$f\"; done && rmpc update"]),
         },
         navigation: {
             "<C-c>":      Close,

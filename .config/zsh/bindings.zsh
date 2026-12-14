@@ -18,7 +18,7 @@ zvm_after_init() {
    if zle -l | grep -q fzf-history-widget; then
      bindkey -M viins '^R' _fzf_history_dynamic
      bindkey -M viins '^T' _fzf_file_dynamic
-     bindkey -M viins '^F' _fzf_file_no_hidden
+     bindkey -M viins '^F' _fzf_dir_dynamic
    fi
    
    # Ctrl+\ -> toggle autosuggestions (useful for screen recordings)

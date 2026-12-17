@@ -22,12 +22,12 @@ vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Half page up (centered)" })
 
 -- Horizontal scroll
 vim.keymap.set("n", "zl", function()
-  vim.cmd("normal! " .. (vim.v.count1 * 25) .. "zl")
-end, { desc = "Scroll right 25 columns" })
+  vim.cmd("normal! " .. (vim.v.count1 * 40) .. "zl")
+end, { desc = "Scroll right 40 columns" })
 
 vim.keymap.set("n", "zh", function()
-  vim.cmd("normal! " .. (vim.v.count1 * 25) .. "zh")
-end, { desc = "Scroll left 25 columns" })
+  vim.cmd("normal! " .. (vim.v.count1 * 40) .. "zh")
+end, { desc = "Scroll left 40 columns" })
 
 -- Windows ------------------------------------------------------------------
 vim.keymap.set("n", "<leader>sv", ":vsplit<CR>", { desc = "Split window vertically" })

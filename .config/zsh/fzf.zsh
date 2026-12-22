@@ -33,7 +33,7 @@ export FZF_CTRL_R_OPTS="--no-preview"
 
 # Theme
 _reload_fzf_theme() {
-  local theme="$HOME/.config/fzf/themes/noctalia.sh"
+  local theme="$HOME/.config/fzf/themes/matugen.sh"
   export FZF_DEFAULT_OPTS="$_FZF_BASE_OPTS"
   [[ -f "$theme" ]] && source "$theme"
 }

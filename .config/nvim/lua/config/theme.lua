@@ -89,11 +89,11 @@ local function apply_highlights(colors)
     MiniFilesTitleFocused = { fg = colors.tertiary },
     MiniFilesCursorLine = { bg = colors.surface_container_low },
 
-    -- message
-    WarningMsg = { fg = colors.cyan },
-    MoreMsg = { fg = colors.blue },
-    OkMsg = { fg = colors.green },
-    ErrorMsg = { fg = colors.error },
+    -- -- message
+    -- WarningMsg = { fg = colors.cyan },
+    -- MoreMsg = { fg = colors.blue },
+    -- OkMsg = { fg = colors.green },
+    -- ErrorMsg = { fg = colors.error },
 
     -- mini.diff
     MiniDiffSignAdd = { fg = "#a6d189" },

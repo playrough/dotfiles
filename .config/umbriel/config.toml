@@ -6,7 +6,7 @@
 files = []
 
 [include.optional]
-files = ["opacity.toml", "kitty-center.toml", "noctalia.toml"]
+files = ["opacity.toml", "kitty-center.toml", "matugen.toml"]
 
 # ==============================================================================
 # General

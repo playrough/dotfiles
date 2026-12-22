@@ -156,25 +156,35 @@ s/^opacity = 0\.75$/opacity = 1.0/' \
 # Media, Volume & Brightness
 # ------------------------------------------------------------------------------
 
-# Volume
-"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
-"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
-"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
-"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+# # Volume
+# "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+# "XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+# "XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+# "XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+#
+# # Media
+# "XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+# "XF86AudioStop" = { action = "spawn noctalia msg media stop", allow_when_locked = true, repeat = false }
+# "XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+# "XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+#
+# # Brightness
+# # "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+# # "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+#
+# # Shell Brightness
+# "XF86MonBrightnessUp" = { action = "spawn brightnessctl set 5%+", allow_when_locked = true, repeat = true }
+# "XF86MonBrightnessDown" = { action = "spawn brightnessctl set 5%-", allow_when_locked = true, repeat = true }
 
-# Media
-"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
-"XF86AudioStop" = { action = "spawn noctalia msg media stop", allow_when_locked = true, repeat = false }
-"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
-"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
-
-# Brightness
-# "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
-# "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
-
-# Shell Brightness
-"XF86MonBrightnessUp" = { action = "spawn brightnessctl set 5%+", allow_when_locked = true, repeat = true }
-"XF86MonBrightnessDown" = { action = "spawn brightnessctl set 5%-", allow_when_locked = true, repeat = true }
+"XF86AudioRaiseVolume" = "spawn wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"
+"XF86AudioLowerVolume" = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+"XF86AudioMute" = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+"XF86AudioMicMute" = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+"XF86AudioPlay" = "spawn playerctl play-pause"
+"XF86AudioNext" = "spawn playerctl next"
+"XF86AudioPrev" = "spawn playerctl previous"
+"XF86MonBrightnessUp" = "spawn brightnessctl set +5%"
+"XF86MonBrightnessDown" = "spawn brightnessctl set 5%-"
 
 
 # Sonora
@@ -419,6 +429,47 @@ blur_optimized = false
 match.namespace = "^noctalia-desktop-widget-label-0000000000000004$"
 blur = true
 blur_ignore_alpha = 0.4
+
+[[layer_rule]]
+match.namespace = "^nshell-.*-panel$"
+blur = true
+blur_ignore_alpha = 0.05
+
+[[layer_rule]]
+match.namespace = "^nshell-bar$"
+blur = true
+blur_ignore_alpha = 0.05
+
+[[layer_rule]]
+match.namespace = "^nshell-notifications$"
+blur = true
+blur_ignore_alpha = 0.05
+
+[[layer_rule]]
+match.namespace = "^nshell-osd$"
+blur = true
+blur_ignore_alpha = 0.05
+
+[[layer_rule]]
+match.namespace = "^nshell-tooltip$"
+blur = true
+blur_ignore_alpha = 0.05
+
+
+# - nshell-bar
+# - nshell-notification-panel
+# - nshell-network-panel
+# - nshell-bluetooth-panel
+# - nshell-audio-panel
+# - nshell-power-panel
+# - nshell-battery-panel
+# - nshell-brightness-panel
+# - nshell-dashboard-panel
+# - nshell-launcher-panel
+# - nshell-wallpaper-panel
+# - nshell-notifications (toast)
+# - nshell-osd
+# - nshell-tooltip
 
 
 # ==============================================================================

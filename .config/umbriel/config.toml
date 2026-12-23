@@ -86,7 +86,7 @@ mod_right_double_click = "maximize"
 [input.keyboard]
 repeat_rate = 25
 repeat_delay = 300
-numlock_toggle = true
+numlock_toggle = false
 
 [input.cursor]
 theme = "Breeze_Light"
@@ -366,6 +366,12 @@ blur_ignore_alpha = 0
 match.is_focused = false
 opacity = 0.75
 
+# Zathura
+[[window_rule]]
+match.app_id = "^org\\.pwmt\\.zathura$"
+blur = true
+blur_client_requests = false
+
 # Noctalia settings
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
@@ -454,22 +460,6 @@ blur_ignore_alpha = 0.05
 match.namespace = "^nshell-tooltip$"
 blur = true
 blur_ignore_alpha = 0.05
-
-
-# - nshell-bar
-# - nshell-notification-panel
-# - nshell-network-panel
-# - nshell-bluetooth-panel
-# - nshell-audio-panel
-# - nshell-power-panel
-# - nshell-battery-panel
-# - nshell-brightness-panel
-# - nshell-dashboard-panel
-# - nshell-launcher-panel
-# - nshell-wallpaper-panel
-# - nshell-notifications (toast)
-# - nshell-osd
-# - nshell-tooltip
 
 
 # ==============================================================================

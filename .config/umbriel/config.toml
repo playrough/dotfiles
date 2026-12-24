@@ -28,8 +28,8 @@ WLR_NO_HARDWARE_CURSORS = "1"
 MOZ_ENABLE_WAYLAND = "1"
 
 [events]
-lid_close = "umbriel msg output-disable eDP-1"
-lid_open = "umbriel msg output-enable eDP-1"
+lid_close = "umbriel msg output-disable edp-1"
+lid_open = "umbriel msg output-enable edp-1"
 
 # ==============================================================================
 # Outputs
@@ -52,7 +52,7 @@ min_workspaces = 3
 # ==============================================================================
 
 [appearance]
-border_width = 0
+border_width = 1
 outer_border_width = 0
 corner_radius = 6
 drag_opacity = 0.85

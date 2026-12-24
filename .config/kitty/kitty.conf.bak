@@ -1,0 +1,26 @@
+window_padding_width 10 12
+confirm_os_window_close 0
+scrollbar scrolled
+
+box_drawing_scale 0.5, 0.5, 1.2, 1.5
+progress_bar hidden
+
+allow_remote_control yes
+copy_on_select yes
+auto_reload_config 0.1
+
+cursor_shape block
+cursor_trail_start_threshold 0
+cursor_trail 1
+
+font_family      family='JetBrainsMono Nerd Font' features='calt zero cv04 cv14 cv16 cv18 cv19 cv20'
+bold_font        auto
+italic_font      auto
+bold_italic_font auto
+
+font_size        13.0
+
+# BEGIN_KITTY_THEME
+# Noctalia
+include current-theme.conf
+# END_KITTY_THEME

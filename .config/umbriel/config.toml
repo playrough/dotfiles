@@ -13,7 +13,7 @@ files = ["opacity.toml", "kitty-center.toml", "matugen.toml"]
 # ==============================================================================
 
 [general]
-autostart = ["noctalia"]
+autostart = ["/home/zxcv/Projects/nshell/scripts/start-shell.sh"]
 xwayland_native_resolution = true
 show_cheatsheet = false
 honor_restored_maximize = false
@@ -108,14 +108,16 @@ tap = true
 # Applications & Session
 # ------------------------------------------------------------------------------
 
-"Mod+D" = "spawn noctalia msg panel-toggle launcher"
+"Mod+D" = "spawn qs -p /home/zxcv/Projects/nshell ipc call nshell panelToggle launcher"
 "Mod+Return" = { action = "spawn kitty", repeat = false }
 
-"Mod+W" = "spawn noctalia msg panel-toggle wallpaper"
-"Mod+Shift+W" = "spawn noctalia msg panel-toggle noctalia/wallhaven:browser"
+"Mod+W" = "spawn qs -p /home/zxcv/Projects/nshell ipc call nshell panelToggle wallpaper"
+"Mod+Shift+W" = "spawn qs -p /home/zxcv/Projects/nshell ipc call nshell panelToggle network"
+"Mod+Shift+N" = "spawn qs -p /home/zxcv/Projects/nshell ipc call nshell panelToggle notifications"
+"Mod+Shift+B" = "spawn qs -p /home/zxcv/Projects/nshell ipc call nshell panelToggle bluetooth"
 
 "Mod+Q" = { action = "window-close", repeat = false }
-"Mod+Escape" = "spawn noctalia msg panel-toggle session"
+"Mod+Escape" = "spawn qs -p /home/zxcv/Projects/nshell ipc call nshell panelToggle session"
 
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 "Mod+Shift+Slash" = { action = "cheatsheet-open", repeat = false }
@@ -127,20 +129,20 @@ tap = true
 # Noctalia Controls
 # ------------------------------------------------------------------------------
 
-# Control center & settings
-"Mod+S" = "spawn noctalia msg panel-toggle control-center"
-"Mod+Shift+S" = "spawn noctalia msg settings-toggle"
+# Control center
+"Mod+S" = "spawn qs -p /home/zxcv/Projects/nshell ipc call nshell panelToggle dashboard"
+# "Mod+Shift+S" = "spawn noctalia msg settings-toggle"  # no nshell settings UI
 
 # Window switcher
-"Alt+Tab" = "spawn noctalia msg window-switcher hold"
+"Alt+Tab" = "spawn umbriel msg window-switcher-hold"
 
-# Screenshot & annotation
-"Print" = "spawn noctalia msg screenshot-fullscreen"
-"Ctrl+Print" = "spawn noctalia msg screenshot-region"
-"Mod+Print" = "spawn noctalia msg screenshot-window"
+# Screenshot
+"Print" = "spawn /home/zxcv/Projects/nshell/scripts/screenshot.sh output"
+"Ctrl+Print" = "spawn /home/zxcv/Projects/nshell/scripts/screenshot.sh region"
+"Mod+Print" = "spawn /home/zxcv/Projects/nshell/scripts/screenshot.sh window"
 
-"Mod+Shift+A" = "spawn noctalia msg screenshot-annotate"
-"Mod+Ctrl+A" = "spawn noctalia msg annotate"
+# "Mod+Shift+A" = "spawn noctalia msg screenshot-annotate"  # no native annotation
+# "Mod+Ctrl+A" = "spawn noctalia msg annotate"  # no native annotation
 
 # Opacity toggle
 "Mod+O" = '''spawn sed -i \
@@ -150,7 +152,7 @@ s/^opacity = 0\.75$/opacity = 1.0/' \
              "$HOME/.config/umbriel/opacity.toml"'''
 
 # Display power
-"Mod+Shift+I" = "spawn noctalia msg dpms-off"
+"Mod+Shift+I" = "spawn umbriel msg dpms-off"
 
 # ------------------------------------------------------------------------------
 # Media, Volume & Brightness

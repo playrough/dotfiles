@@ -1,0 +1,6 @@
+{
+  "agents": {
+    "plan": { "color": "{{colors.primary.default.hex}}" },
+    "build": { "color": "{{colors.error.default.hex}}" }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "primary": "#ffb77d",
+  "accentText": "#4d2600",
+  "secondary": "#e3c0a6",
+  "tertiary": "#c5cb96",
+  "error": "#ffb4ab",
+  "background": "#131313",
+  "surface": "#131313",
+  "surfaceContainerLow": "#1b1b1b",
+  "surfaceContainer": "#1f1f1f",
+  "surfaceContainerHigh": "#2a2a2a",
+  "surfaceBright": "#393939",
+  "textPrimary": "#e2e2e2",
+  "textMuted": "#c6c6c6",
+  "outline": "#919191",
+  "outlineVariant": "#474747"
+}

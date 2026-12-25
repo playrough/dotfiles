@@ -1,0 +1,100 @@
+[config]
+version_check = false
+
+# Used when an image has no usable source color.
+fallback_color = "#c8bfff"
+
+caching = false
+
+# No [config.wallpaper] block: awww owns the wallpaper, matugen only generates
+# the palette. Omitting the block also avoids matugen's required `command` key.
+
+[templates.shell]
+input_path = "templates/shell.json"
+output_path = "../theme/colors.json"
+
+[templates.nvim]
+input_path = "templates/nvim.json"
+output_path = "~/.config/nvim/colors.json"
+post_hook = "pkill -SIGUSR1 nvim || true"
+
+[templates.btop]
+input_path = "templates/btop.theme"
+output_path = "~/.config/btop/themes/matugen.theme"
+post_hook = "pkill -USR2 btop || true"
+
+[templates.fzf]
+input_path = "templates/fzf.sh"
+output_path = "~/.config/fzf/themes/matugen.sh"
+
+[templates.kitty]
+input_path = "templates/kitty.conf"
+output_path = "~/.config/kitty/themes/matugen.conf"
+post_hook = "kitty +kitten themes --reload-in=all matugen"
+
+[templates.tridactyl]
+input_path = "templates/tridactyl.css"
+output_path = "~/.config/tridactyl/themes/matugen.css"
+
+[templates.gtk3]
+input_path = "templates/gtk/gtk.css"
+output_path = "~/.config/gtk-3.0/matugen.css"
+post_hook = "~/.config/quickshell/matugen/templates/gtk/apply.sh dark"
+
+[templates.gtk4]
+input_path = "templates/gtk/gtk.css"
+output_path = "~/.config/gtk-4.0/matugen.css"
+post_hook = "~/.config/quickshell/matugen/templates/gtk/apply.sh dark"
+
+[templates.cava]
+input_path = "templates/cava.ini"
+output_path = "~/.config/cava/config"
+post_hook = 'pkill -USR1 cava'
+
+[templates.pywalfox]
+input_path = "templates/pywalfox.json"
+output_path = "~/.cache/wal/colors.json"
+post_hook = "pywalfox update"
+
+[templates.yazi]
+input_path = "templates/yazi.toml"
+output_path = '~/.config/yazi/theme.toml'
+
+[templates.opencode]
+input_path = "templates/opencode.json"
+output_path = "~/.config/opencode/themes/matugen.json"
+
+[templates.opencode-rail]
+input_path = "templates/opencode-rail.json"
+output_path = "~/.config/opencode/opencode.json"
+
+[templates.umbriel]
+input_path = "templates/umbriel.toml"
+output_path = "~/.config/umbriel/matugen.toml"
+
+[templates.bat]
+input_path = "templates/bat.tmTheme"
+output_path = "~/.config/bat/themes/matugen.tmTheme"
+post_hook = "bat cache --build"
+
+[templates.tmux]
+input_path = "templates/tmux.conf"
+output_path = "~/.config/tmux/matugen.conf"
+post_hook = "tmux source-file ~/.config/tmux/tmux.conf"
+
+[templates.lazygit]
+input_path = "templates/lazygit/lazygit.yml"
+output_path = "~/.config/lazygit/config.yml"
+
+[templates.rmpc]
+input_path = "templates/rmpc.ron"
+output_path = "~/.config/rmpc/themes/matugen.ron"
+
+[templates.rmpc-art]
+input_path = "templates/rmpc-default-art.svg"
+output_path = "~/.config/rmpc/themes/matugen-default-art.svg"
+post_hook = "rsvg-convert -w 512 -h 512 \"~/.config/rmpc/themes/matugen-default-art.svg\" -o \"~/.config/rmpc/themes/matugen-default-art.png\""
+
+[templates.zathura]
+input_path = "templates/zathura"
+output_path = "~/.config/zathura/zathurarc"

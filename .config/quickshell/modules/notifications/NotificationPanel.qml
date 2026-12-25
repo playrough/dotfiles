@@ -347,16 +347,26 @@ PanelWindow {
                             width: listCol.width
                             height: entryContent.implicitHeight + 18
                             radius: 8
-                            color: entry.critical ? (entry.unread ? Qt.alpha(Theme.urgent, 0.10) : Qt.alpha(Theme.urgent, 0.05)) : (entry.selected ? Qt.alpha(Theme.accent, 0.10) : (entry.unread ? Qt.alpha(Theme.accent, 0.055) : Qt.alpha(Theme.surface, 0.5)))
+                            color: "transparent"
                             border.width: 1
-                            border.color: entry.critical ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, entry.selected ? 0.85 : 0.5) : (entry.selected ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.75) : (entryHover.hovered ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.45) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16)))
+                            border.color: entry.critical ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, entry.selected ? 0.8 : 0.5) : (entry.selected ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.8) : (entryHover.hovered ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.4) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)))
 
                             Rectangle {
+                                id: baseLayer
                                 anchors.fill: parent
                                 anchors.margins: entry.border.width
                                 radius: entry.radius - entry.border.width
-                                color: entry.critical ? Qt.alpha(Theme.urgent, 0.10) : Qt.alpha(Theme.accent, 0.10)
-                                opacity: entry.selected ? 1 : (entryHover.hovered ? 1 : 0)
+                                color: entry.critical ? (entry.unread ? Qt.alpha(Theme.urgent, 0.10) : Qt.alpha(Theme.urgent, 0.05)) : (entry.selected ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.12) : (entry.unread ? Qt.alpha(Theme.accent, 0.055) : Qt.alpha(Theme.surface, 0.5)))
+                                opacity: entry.critical ? 1 : 1 - hoverLayer.opacity
+                            }
+
+                            Rectangle {
+                                id: hoverLayer
+                                anchors.fill: parent
+                                anchors.margins: entry.border.width
+                                radius: entry.radius - entry.border.width
+                                color: entry.critical ? Qt.alpha(Theme.urgent, 0.10) : (entry.unread ? Qt.alpha(Theme.accent, 0.10) : Qt.alpha(Theme.surfaceHigh, 0.5))
+                                opacity: entry.critical ? (entry.selected || entryHover.hovered ? 1 : 0) : (entryHover.hovered && !entry.selected ? 1 : 0)
 
                                 Behavior on opacity {
                                     NumberAnimation {

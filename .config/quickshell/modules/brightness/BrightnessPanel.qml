@@ -132,6 +132,8 @@ PanelWindow {
         border.width: 1
         border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35)
         opacity: win.reveal
+        scale: win.centered ? 0.985 + 0.015 * win.reveal : 1
+        transformOrigin: Item.Center
         focus: win.open
         clip: true
 

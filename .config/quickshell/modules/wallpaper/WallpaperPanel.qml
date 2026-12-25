@@ -706,7 +706,7 @@ PanelWindow {
 
         color: Qt.alpha(Theme.bg, .5)
         border.width: 1
-        border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35)
+        border.color: Qt.alpha(Theme.accent, 0.35)
         opacity: win.reveal
         focus: win.open
         clip: true
@@ -776,9 +776,9 @@ PanelWindow {
                         width: statusRow.implicitWidth + 16
                         height: 22
                         radius: 11
-                        color: Wallpaper.error !== "" ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.12) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.10)
+                        color: Wallpaper.error !== "" ? Qt.alpha(Theme.urgent, 0.12) : Qt.alpha(Theme.accent, 0.10)
                         border.width: 1
-                        border.color: Wallpaper.error !== "" ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.45) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.28)
+                        border.color: Wallpaper.error !== "" ? Qt.alpha(Theme.urgent, 0.45) : Qt.alpha(Theme.accent, 0.28)
 
                         Row {
                             id: statusRow
@@ -835,7 +835,7 @@ PanelWindow {
                         radius: 6
                         color: Qt.alpha(Theme.surface, .4)
                         border.width: 1
-                        border.color: searchInput.activeFocus ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.55) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.2)
+                        border.color: searchInput.activeFocus ? Qt.alpha(Theme.accent, 0.55) : Qt.alpha(Theme.accent, 0.2)
 
                         Behavior on border.color {
                             ColorAnimation {
@@ -859,7 +859,7 @@ PanelWindow {
                             anchors.verticalCenter: searchInput.verticalCenter
                             visible: searchInput.text.length === 0
                             text: "Filter wallpapers…"
-                            color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.65)
+                            color: Qt.alpha(Theme.subtext, 0.65)
                             font.family: Theme.mono
                             font.pixelSize: 11
                             elide: Text.ElideRight
@@ -957,7 +957,7 @@ PanelWindow {
             Rectangle {
                 width: parent.width
                 height: 1
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                color: Qt.alpha(Theme.accent, 0.18)
             }
 
             // ── hero preview ────────────────────────────────────────
@@ -969,7 +969,7 @@ PanelWindow {
                 color: Qt.alpha(Theme.surface, .5)
                 border.width: 1
                 readonly property bool sectionFocused: win.navigationMode && win.focusSection === "current"
-                border.color: sectionFocused ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.55) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.2)
+                border.color: sectionFocused ? Qt.alpha(Theme.accent, 0.55) : Qt.alpha(Theme.accent, 0.2)
 
                 Behavior on border.color {
                     ColorAnimation {
@@ -989,7 +989,7 @@ PanelWindow {
                     radius: 8
                     color: Theme.bg
                     // border.width: 1
-                    // border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.25)
+                    // border.color: Qt.alpha(Theme.accent, 0.25)
 
                     WallpaperPreview {
                         id: preview
@@ -1009,7 +1009,7 @@ PanelWindow {
                             }
                             GradientStop {
                                 position: 1.0
-                                color: Qt.rgba(0, 0, 0, 0.5)
+                                color: Qt.alpha("#000000", 0.5)
                             }
                         }
                     }
@@ -1017,7 +1017,7 @@ PanelWindow {
                     Rectangle {
                         anchors.fill: parent
                         visible: win.selectedApplying
-                        color: Qt.rgba(0, 0, 0, 0.46)
+                        color: Qt.alpha("#000000", 0.46)
 
                         Column {
                             anchors.centerIn: parent
@@ -1093,9 +1093,9 @@ PanelWindow {
                             width: currentPillContent.implicitWidth + 14
                             height: 20
                             radius: 5
-                            color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16)
+                            color: Qt.alpha(Theme.accent, 0.16)
                             border.width: 1
-                            border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.5)
+                            border.color: Qt.alpha(Theme.accent, 0.5)
 
                             Row {
                                 id: currentPillContent
@@ -1152,7 +1152,7 @@ PanelWindow {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: "· matugen"
-                                color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.55)
+                                color: Qt.alpha(Theme.subtext, 0.55)
                                 font.family: Theme.mono
                                 font.pixelSize: 10
                                 renderType: Text.NativeRendering
@@ -1174,7 +1174,7 @@ PanelWindow {
                                     radius: 6
                                     color: swatch.modelData.color
                                     border.width: 1
-                                    border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.3)
+                                    border.color: Qt.alpha(Theme.accent, 0.3)
 
                                     Behavior on color {
                                         ColorAnimation {
@@ -1197,9 +1197,9 @@ PanelWindow {
                             height: 32
                             radius: 7
                             readonly property bool focused: win.navigationMode && win.focusSection === "current" && win.currentButton === 0
-                            color: !win.selectedApplying && (applyMouse.containsMouse || focused) ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.26) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16)
+                            color: !win.selectedApplying && (applyMouse.containsMouse || focused) ? Qt.alpha(Theme.accent, 0.26) : Qt.alpha(Theme.accent, 0.16)
                             border.width: 1
-                            border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, focused ? 0.8 : (win.selectedApplying ? 0.25 : 0.5))
+                            border.color: Qt.alpha(Theme.accent, focused ? 0.8 : (win.selectedApplying ? 0.25 : 0.5))
                             opacity: win.selectedApplying ? 0.65 : 1
 
                             Behavior on color {
@@ -1264,7 +1264,7 @@ PanelWindow {
                             readonly property bool focused: win.navigationMode && win.focusSection === "current" && win.currentButton === 1
                             color: (randomMouse.containsMouse || focused) ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.bg, .5)
                             border.width: 1
-                            border.color: (randomMouse.containsMouse || focused) ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.6) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.2)
+                            border.color: (randomMouse.containsMouse || focused) ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, 0.2)
 
                             Behavior on color {
                                 ColorAnimation {
@@ -1306,7 +1306,7 @@ PanelWindow {
                     Text {
                         width: parent.width
                         text: win.statusLine
-                        color: Wallpaper.error !== "" ? Theme.urgent : (win.selectedApplying ? Theme.accent : Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.8))
+                        color: Wallpaper.error !== "" ? Theme.urgent : (win.selectedApplying ? Theme.accent : Qt.alpha(Theme.subtext, 0.8))
                         font.family: Theme.mono
                         font.pixelSize: 10
                         elide: Text.ElideRight
@@ -1325,7 +1325,7 @@ PanelWindow {
                 color: Qt.alpha(Theme.surface, .5)
                 border.width: 1
                 readonly property bool sectionFocused: win.navigationMode && win.focusSection === "source"
-                border.color: sectionFocused ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.55) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.2)
+                border.color: sectionFocused ? Qt.alpha(Theme.accent, 0.55) : Qt.alpha(Theme.accent, 0.2)
                 z: win.schemeMenuOpen ? 20 : 0
 
                 Behavior on border.color {
@@ -1366,7 +1366,7 @@ PanelWindow {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: "· click to apply"
-                                color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.55)
+                                color: Qt.alpha(Theme.subtext, 0.55)
                                 font.family: Theme.mono
                                 font.pixelSize: 10
                                 renderType: Text.NativeRendering
@@ -1411,9 +1411,9 @@ PanelWindow {
                                 width: Math.min(128, Math.max(48, Math.floor((sourceRow.width - sourceRow.spacing * Math.max(0, win.selectedSourceColors.length - 1)) / Math.max(1, win.selectedSourceColors.length))))
                                 height: 38
                                 radius: 8
-                                color: sourceSwatch.selected ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16) : (sourceSwatch.hovered ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.bg, .5))
+                                color: sourceSwatch.selected ? Qt.alpha(Theme.accent, 0.16) : (sourceSwatch.hovered ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.bg, .5))
                                 border.width: sourceSwatch.selected ? 2 : 1
-                                border.color: sourceSwatch.selected ? Theme.accent : (sourceSwatch.hovered ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.5) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18))
+                                border.color: sourceSwatch.selected ? Theme.accent : (sourceSwatch.hovered ? Qt.alpha(Theme.accent, 0.5) : Qt.alpha(Theme.accent, 0.18))
                                 scale: sourceSwatch.hovered ? 1.03 : 1.0
 
                                 Behavior on color {
@@ -1446,7 +1446,7 @@ PanelWindow {
                                         radius: 6
                                         color: sourceSwatch.hex
                                         border.width: 1
-                                        border.color: Qt.rgba(Theme.bg.r, Theme.bg.g, Theme.bg.b, 0.35)
+                                        border.color: Qt.alpha(Theme.bg, 0.35)
 
                                         IconText {
                                             anchors.centerIn: parent
@@ -1510,7 +1510,7 @@ PanelWindow {
                                 radius: 8
                                 color: Theme.bg
                                 border.width: 1
-                                border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.12)
+                                border.color: Qt.alpha(Theme.accent, 0.12)
                                 opacity: 0.35
 
                                 SequentialAnimation on opacity {
@@ -1541,7 +1541,7 @@ PanelWindow {
                         verticalAlignment: Text.AlignVCenter
                         visible: !win.sourceLoading && win.selectedSourceColors.length === 0
                         text: win.selectedPath.length > 0 ? "No source colors extracted for this image" : "Select a wallpaper to inspect its source colors"
-                        color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.7)
+                        color: Qt.alpha(Theme.subtext, 0.7)
                         font.family: Theme.mono
                         font.pixelSize: 11
                         renderType: Text.NativeRendering
@@ -1578,7 +1578,7 @@ PanelWindow {
                             readonly property bool focused: win.navigationMode && win.focusSection === "scheme"
                             color: win.schemeMenuOpen || schemeMouse.containsMouse || focused ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.bg, .5)
                             border.width: 1
-                            border.color: focused || win.schemeMenuOpen ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.55) : (schemeMouse.containsMouse ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.2))
+                            border.color: focused || win.schemeMenuOpen ? Qt.alpha(Theme.accent, 0.55) : (schemeMouse.containsMouse ? Qt.alpha(Theme.accent, 0.35) : Qt.alpha(Theme.accent, 0.2))
 
                             Behavior on color {
                                 ColorAnimation {
@@ -1640,7 +1640,7 @@ PanelWindow {
                             radius: 8
                             color: Qt.alpha(Theme.bg, .94)
                             border.width: 1
-                            border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.32)
+                            border.color: Qt.alpha(Theme.accent, 0.32)
 
                             Grid {
                                 id: schemeGrid
@@ -1666,9 +1666,9 @@ PanelWindow {
                                         width: (schemeGrid.width - schemeGrid.spacing) / 2
                                         height: 24
                                         radius: 5
-                                        color: schemeItem.selected ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16) : (schemeItem.hovered ? Qt.alpha(Theme.surfaceHigh, .5) : "transparent")
+                                        color: schemeItem.selected ? Qt.alpha(Theme.accent, 0.16) : (schemeItem.hovered ? Qt.alpha(Theme.surfaceHigh, .5) : "transparent")
                                         border.width: schemeItem.selected || schemeItem.focused ? 1 : 0
-                                        border.color: schemeItem.focused ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.85) : (schemeItem.selected ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.45) : "transparent")
+                                        border.color: schemeItem.focused ? Qt.alpha(Theme.accent, 0.85) : (schemeItem.selected ? Qt.alpha(Theme.accent, 0.45) : "transparent")
 
                                         Text {
                                             anchors.left: parent.left
@@ -1703,7 +1703,7 @@ PanelWindow {
             Rectangle {
                 width: parent.width
                 height: 1
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                color: Qt.alpha(Theme.accent, 0.18)
             }
 
             // ── library section ────────────────────────────────────
@@ -1714,7 +1714,7 @@ PanelWindow {
                 color: "transparent"
                 // border.width: 1
                 readonly property bool sectionFocused: win.navigationMode && win.focusSection === "library"
-                // border.color: sectionFocused ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.55) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.2)
+                // border.color: sectionFocused ? Qt.alpha(Theme.accent, 0.55) : Qt.alpha(Theme.accent, 0.2)
 
                 Behavior on border.color {
                     ColorAnimation {
@@ -1750,7 +1750,7 @@ PanelWindow {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             text: "click to select · double-click to apply"
-                            color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.55)
+                            color: Qt.alpha(Theme.subtext, 0.55)
                             font.family: Theme.mono
                             font.pixelSize: 10
                             renderType: Text.NativeRendering
@@ -1761,7 +1761,7 @@ PanelWindow {
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
                         text: win.resultCount === Wallpaper.wallpapers.length ? (Wallpaper.wallpapers.length + (Wallpaper.wallpapers.length === 1 ? " wallpaper" : " wallpapers")) : (win.resultCount + " of " + Wallpaper.wallpapers.length + " wallpapers")
-                        color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.7)
+                        color: Qt.alpha(Theme.subtext, 0.7)
                         font.family: Theme.mono
                         font.pixelSize: 10
                         renderType: Text.NativeRendering
@@ -1927,7 +1927,7 @@ PanelWindow {
                                     anchors.centerIn: parent
                                     visible: thumbImage.status !== Image.Ready
                                     text: "image"
-                                    color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.35)
+                                    color: Qt.alpha(Theme.subtext, 0.35)
                                     font.family: Theme.material
                                     font.pixelSize: 26
                                     renderType: Text.QtRendering
@@ -1948,7 +1948,7 @@ PanelWindow {
                                         }
                                         GradientStop {
                                             position: 1.0
-                                            color: Qt.rgba(0, 0, 0, 0.82)
+                                            color: Qt.alpha("#000000", 0.82)
                                         }
                                     }
                                 }
@@ -1976,7 +1976,7 @@ PanelWindow {
                                 radius: 8
                                 color: "transparent"
                                 border.width: wallCell.selected ? 2 : 1
-                                border.color: wallCell.selected ? Theme.accent : (wallCell.hovered ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.55) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14))
+                                border.color: wallCell.selected ? Theme.accent : (wallCell.hovered ? Qt.alpha(Theme.accent, 0.55) : Qt.alpha(Theme.accent, 0.14))
 
                                 Behavior on border.color {
                                     ColorAnimation {
@@ -1996,7 +1996,7 @@ PanelWindow {
                                 visible: wallCell.current
                                 color: Theme.accent
                                 border.width: 1
-                                border.color: Qt.rgba(Theme.bg.r, Theme.bg.g, Theme.bg.b, 0.35)
+                                border.color: Qt.alpha(Theme.bg, 0.35)
 
                                 IconText {
                                     anchors.centerIn: parent
@@ -2015,9 +2015,9 @@ PanelWindow {
                                 height: 21
                                 radius: 10.5
                                 visible: wallCell.applyingThis
-                                color: Qt.rgba(Theme.bg.r, Theme.bg.g, Theme.bg.b, 0.78)
+                                color: Qt.alpha(Theme.bg, 0.78)
                                 border.width: 1
-                                border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.65)
+                                border.color: Qt.alpha(Theme.accent, 0.65)
 
                                 IconText {
                                     anchors.centerIn: parent
@@ -2051,7 +2051,7 @@ PanelWindow {
                         visible: wallGrid.contentHeight > wallGrid.height + 1
                         width: 3
                         radius: 1.5
-                        color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.45)
+                        color: Qt.alpha(Theme.accent, 0.45)
                         height: Math.max(24, wallGrid.height * wallGrid.height / Math.max(1, wallGrid.contentHeight))
                         x: parent.width - 5
                         y: (wallGrid.height - height) * Math.max(0, Math.min(1, wallGrid.contentY / Math.max(1, wallGrid.contentHeight - wallGrid.height)))
@@ -2066,7 +2066,7 @@ PanelWindow {
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: Wallpaper.ready ? "image_not_supported" : "hourglass_top"
-                            color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.55)
+                            color: Qt.alpha(Theme.subtext, 0.55)
                             font.family: Theme.material
                             font.pixelSize: 30
                             renderType: Text.QtRendering
@@ -2088,7 +2088,7 @@ PanelWindow {
                             anchors.horizontalCenter: parent.horizontalCenter
                             visible: Wallpaper.ready && win.query.length === 0
                             text: "Add images to ~/Downloads/wallpapers"
-                            color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.65)
+                            color: Qt.alpha(Theme.subtext, 0.65)
                             font.family: Theme.mono
                             font.pixelSize: 10
                             renderType: Text.NativeRendering
@@ -2159,7 +2159,7 @@ PanelWindow {
                                 radius: 4
                                 color: Theme.surface
                                 border.width: 1
-                                border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                                border.color: Qt.alpha(Theme.accent, 0.18)
 
                                 Text {
                                     id: keyText
@@ -2175,7 +2175,7 @@ PanelWindow {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: modelData.label
-                                color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.75)
+                                color: Qt.alpha(Theme.subtext, 0.75)
                                 font.family: Theme.mono
                                 font.pixelSize: 10
                                 renderType: Text.NativeRendering
@@ -2188,7 +2188,7 @@ PanelWindow {
                 //     anchors.right: parent.right
                 //     anchors.verticalCenter: parent.verticalCenter
                 //     text: "awww random · matugen palette"
-                //     color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.6)
+                //     color: Qt.alpha(Theme.subtext, 0.6)
                 //     font.family: Theme.mono
                 //     font.pixelSize: 10
                 //     renderType: Text.NativeRendering

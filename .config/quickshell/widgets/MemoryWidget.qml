@@ -34,7 +34,7 @@ BarWidget {
 
                 ctx.beginPath();
                 ctx.arc(cx, cy, r, 0, Math.PI * 2);
-                ctx.strokeStyle = Qt.rgba(contentColor.r, contentColor.g, contentColor.b, 0.18);
+                ctx.strokeStyle = Qt.alpha(contentColor, 0.18);
                 ctx.stroke();
 
                 if (ratio > 0) {

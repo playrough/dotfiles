@@ -38,7 +38,7 @@ PanelWindow {
         radius: height / 2.4
         color: Qt.alpha(Theme.bg, .5)
         border.width: 1
-        border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35)
+        border.color: Qt.alpha(Theme.accent, 0.35)
         opacity: window.reveal
         scale: 0.96 + 0.04 * window.reveal
         transformOrigin: Item.Center

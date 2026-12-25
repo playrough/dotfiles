@@ -130,7 +130,7 @@ PanelWindow {
 
         color: Qt.alpha(Theme.bg, .5)
         border.width: 1
-        border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35)
+        border.color: Qt.alpha(Theme.accent, 0.35)
         opacity: win.reveal
         focus: win.open
         clip: true
@@ -205,7 +205,7 @@ PanelWindow {
             Rectangle {
                 width: parent.width
                 height: 1
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                color: Qt.alpha(Theme.accent, 0.18)
             }
 
             // ── status ──────────────────────────────────────────────
@@ -219,7 +219,7 @@ PanelWindow {
                     anchors.leftMargin: 2
                     text: Brightness.icon
                     font.pixelSize: 22
-                    color: Brightness.available ? Theme.accent : Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.7)
+                    color: Brightness.available ? Theme.accent : Qt.alpha(Theme.subtext, 0.7)
                 }
 
                 Column {
@@ -274,7 +274,7 @@ PanelWindow {
                     radius: 4
                     color: Qt.alpha(Theme.accent, .14)
                     border.width: 1
-                    border.color: win.focusTarget === "slider" ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.65) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)
+                    border.color: win.focusTarget === "slider" ? Qt.alpha(Theme.accent, 0.65) : Qt.alpha(Theme.accent, 0.14)
 
                     Rectangle {
                         width: parent.width * Brightness.percent / 100
@@ -311,7 +311,7 @@ PanelWindow {
             Rectangle {
                 width: parent.width
                 height: 1
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                color: Qt.alpha(Theme.accent, 0.18)
             }
 
             // ── step buttons ────────────────────────────────────────
@@ -327,7 +327,7 @@ PanelWindow {
                     radius: 6
                     color: (downArea.containsMouse || downButton.focused) && Brightness.available ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5)
                     border.width: 1
-                    border.color: (downButton.focused || downArea.containsMouse || Brightness.available) && Brightness.available ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, downButton.focused ? 0.8 : 0.35) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)
+                    border.color: (downButton.focused || downArea.containsMouse || Brightness.available) && Brightness.available ? Qt.alpha(Theme.accent, downButton.focused ? 0.8 : 0.35) : Qt.alpha(Theme.accent, 0.14)
                     opacity: Brightness.available ? 1 : 0.45
 
                     Behavior on color {
@@ -363,7 +363,7 @@ PanelWindow {
                     radius: 6
                     color: (upArea.containsMouse || upButton.focused) && Brightness.available ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5)
                     border.width: 1
-                    border.color: (upButton.focused || upArea.containsMouse || Brightness.available) && Brightness.available ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, upButton.focused ? 0.8 : 0.35) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)
+                    border.color: (upButton.focused || upArea.containsMouse || Brightness.available) && Brightness.available ? Qt.alpha(Theme.accent, upButton.focused ? 0.8 : 0.35) : Qt.alpha(Theme.accent, 0.14)
                     opacity: Brightness.available ? 1 : 0.45
 
                     Behavior on color {
@@ -399,7 +399,7 @@ PanelWindow {
                 topPadding: 2
                 bottomPadding: 2
                 text: "No backlight device found"
-                color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.65)
+                color: Qt.alpha(Theme.subtext, 0.65)
                 font.family: Theme.mono
                 font.pixelSize: 11
                 renderType: Text.NativeRendering

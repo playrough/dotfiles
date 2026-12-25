@@ -273,7 +273,7 @@ Item {
             Rectangle {
                 width: parent.width
                 height: 1
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                color: Qt.alpha(Theme.accent, 0.18)
             }
 
             Text {

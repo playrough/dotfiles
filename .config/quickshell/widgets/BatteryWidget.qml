@@ -59,9 +59,9 @@ Item {
         anchors.topMargin: 1
         anchors.bottomMargin: 1
         radius: 7
-        color: batteryMouse.containsMouse ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14) : "transparent"
+        color: batteryMouse.containsMouse ? Qt.alpha(Theme.accent, 0.14) : "transparent"
         border.width: 1
-        border.color: batteryMouse.containsMouse ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35) : "transparent"
+        border.color: batteryMouse.containsMouse ? Qt.alpha(Theme.accent, 0.35) : "transparent"
 
         Behavior on color {
             ColorAnimation {
@@ -140,7 +140,7 @@ Item {
 
                     radius: 1.2
 
-                    color: Qt.rgba(rootMod.battColor.r, rootMod.battColor.g, rootMod.battColor.b, 0.28)
+                    color: Qt.alpha(rootMod.battColor, 0.28)
                 }
 
                 // Battery fill
@@ -178,7 +178,7 @@ Item {
                         width: 6
                         radius: parent.radius
 
-                        color: Qt.rgba(Theme.text.r, Theme.text.g, Theme.text.b, .4)
+                        color: Qt.alpha(Theme.text, .4)
 
                         property real pos: 0
 

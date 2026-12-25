@@ -22,7 +22,7 @@ BarWidget {
         visible: root.kind === "ethernet"
         text: "lan"
         font.pixelSize: 18
-        color: root.connected ? root.contentColor : Qt.rgba(root.contentColor.r, root.contentColor.g, root.contentColor.b, 0.55)
+        color: root.connected ? root.contentColor : Qt.alpha(root.contentColor, 0.55)
 
         Behavior on color {
             ColorAnimation {

@@ -357,7 +357,7 @@ PanelWindow {
 
         color: Qt.alpha(Theme.bg, .5)
         border.width: 1
-        border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35)
+        border.color: Qt.alpha(Theme.accent, 0.35)
         opacity: win.reveal
         focus: win.open
         clip: true
@@ -432,7 +432,7 @@ PanelWindow {
             Rectangle {
                 width: parent.width
                 height: 1
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                color: Qt.alpha(Theme.accent, 0.18)
             }
 
             // ── output ──────────────────────────────────────────────
@@ -464,7 +464,7 @@ PanelWindow {
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.top: parent.top
                     text: Audio.muted ? "Muted" : Audio.volume + "%"
-                    color: Audio.muted ? Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.65) : Theme.accent
+                    color: Audio.muted ? Qt.alpha(Theme.subtext, 0.65) : Theme.accent
                     font.family: Theme.mono
                     font.pixelSize: 12
                     font.weight: Font.Medium
@@ -486,7 +486,7 @@ PanelWindow {
                     radius: 4
                     color: Qt.alpha(Theme.accent, .14)
                     border.width: 1
-                    border.color: win.focusSection === "output" && win.focusControl === "slider" ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.65) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)
+                    border.color: win.focusSection === "output" && win.focusControl === "slider" ? Qt.alpha(Theme.accent, 0.65) : Qt.alpha(Theme.accent, 0.14)
 
                     Rectangle {
                         width: parent.width * volSlider.shownPct / 100
@@ -524,9 +524,9 @@ PanelWindow {
                 width: parent.width
                 height: 28
                 radius: 6
-                color: Audio.muted ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14) : ((muteArea.containsMouse || muteButton.focused) ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5))
+                color: Audio.muted ? Qt.alpha(Theme.accent, 0.14) : ((muteArea.containsMouse || muteButton.focused) ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5))
                 border.width: 1
-                border.color: muteButton.focused ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.8) : ((muteArea.containsMouse || Audio.muted) ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.45) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14))
+                border.color: muteButton.focused ? Qt.alpha(Theme.accent, 0.8) : ((muteArea.containsMouse || Audio.muted) ? Qt.alpha(Theme.accent, 0.45) : Qt.alpha(Theme.accent, 0.14))
 
                 Behavior on color {
                     ColorAnimation {
@@ -596,9 +596,9 @@ PanelWindow {
                             width: outputCol.width
                             height: 26
                             radius: 6
-                            color: devTile.isDef ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14) : (devTile.hovered ? Theme.surfaceHigh : Theme.surface)
+                            color: devTile.isDef ? Qt.alpha(Theme.accent, 0.14) : (devTile.hovered ? Theme.surfaceHigh : Theme.surface)
                             border.width: 1
-                            border.color: devTile.focused ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.8) : ((devTile.isDef || devTile.hovered) ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.45) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14))
+                            border.color: devTile.focused ? Qt.alpha(Theme.accent, 0.8) : ((devTile.isDef || devTile.hovered) ? Qt.alpha(Theme.accent, 0.45) : Qt.alpha(Theme.accent, 0.14))
 
                             Behavior on color {
                                 ColorAnimation {
@@ -650,7 +650,7 @@ PanelWindow {
                 width: parent.width
                 height: 1
                 visible: win.appGroups.length > 0
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                color: Qt.alpha(Theme.accent, 0.18)
             }
 
             Text {
@@ -736,7 +736,7 @@ PanelWindow {
                                 visible: appRow.focused
                                 color: Qt.alpha(Theme.accent, 0.10)
                                 border.width: 1
-                                border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.55)
+                                border.color: Qt.alpha(Theme.accent, 0.55)
                             }
 
                             Item {
@@ -751,7 +751,7 @@ PanelWindow {
                                     anchors.horizontalCenter: parent.horizontalCenter
                                     text: appRow.appMuted ? "volume_off" : "volume_up"
                                     font.pixelSize: 15
-                                    color: appRow.appMuted ? Qt.rgba(Theme.text.r, Theme.text.g, Theme.text.b, 0.4) : Theme.accent
+                                    color: appRow.appMuted ? Qt.alpha(Theme.text, 0.4) : Theme.accent
                                 }
 
                                 MouseArea {
@@ -810,7 +810,7 @@ PanelWindow {
                                     width: parent.width * appRow.nodeVol / 100
                                     height: parent.height
                                     radius: parent.radius
-                                    color: appRow.appMuted ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.4) : Theme.accent
+                                    color: appRow.appMuted ? Qt.alpha(Theme.accent, 0.4) : Theme.accent
                                 }
 
                                 MouseArea {
@@ -839,7 +839,7 @@ PanelWindow {
             Rectangle {
                 width: parent.width
                 height: 1
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                color: Qt.alpha(Theme.accent, 0.18)
             }
 
             Text {
@@ -884,9 +884,9 @@ PanelWindow {
                             width: inputCol.width
                             height: 26
                             radius: 6
-                            color: inTile.isDef ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14) : (inTile.hovered ? Theme.surfaceHigh : Theme.surface)
+                            color: inTile.isDef ? Qt.alpha(Theme.accent, 0.14) : (inTile.hovered ? Theme.surfaceHigh : Theme.surface)
                             border.width: 1
-                            border.color: inTile.focused ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.8) : ((inTile.isDef || inTile.hovered) ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.45) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14))
+                            border.color: inTile.focused ? Qt.alpha(Theme.accent, 0.8) : ((inTile.isDef || inTile.hovered) ? Qt.alpha(Theme.accent, 0.45) : Qt.alpha(Theme.accent, 0.14))
 
                             Behavior on color {
                                 ColorAnimation {
@@ -952,7 +952,7 @@ PanelWindow {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     text: Audio.micMuted ? "Muted" : "Active"
-                    color: Audio.micMuted ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.55) : Qt.rgba(Theme.text.r, Theme.text.g, Theme.text.b, 0.7)
+                    color: Audio.micMuted ? Qt.alpha(Theme.accent, 0.55) : Qt.alpha(Theme.text, 0.7)
                     font.family: Theme.mono
                     font.pixelSize: 11
                     renderType: Text.NativeRendering
@@ -972,7 +972,7 @@ PanelWindow {
                     radius: 4
                     color: Qt.alpha(Theme.accent, .14)
                     border.width: 1
-                    border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)
+                    border.color: Qt.alpha(Theme.accent, 0.14)
 
                     Rectangle {
                         anchors.left: parent.left
@@ -980,7 +980,7 @@ PanelWindow {
                         anchors.bottom: parent.bottom
                         width: parent.width * win.micLevel
                         radius: parent.radius
-                        color: Audio.micMuted ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.25) : Theme.accent
+                        color: Audio.micMuted ? Qt.alpha(Theme.accent, 0.25) : Theme.accent
                     }
                 }
             }
@@ -1005,7 +1005,7 @@ PanelWindow {
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.top: parent.top
                     text: Audio.micMuted ? "Muted" : Audio.micVolume + "%"
-                    color: Audio.micMuted ? Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.65) : Theme.accent
+                    color: Audio.micMuted ? Qt.alpha(Theme.subtext, 0.65) : Theme.accent
                     font.family: Theme.mono
                     font.pixelSize: 12
                     font.weight: Font.Medium
@@ -1021,7 +1021,7 @@ PanelWindow {
                     radius: 4
                     color: Qt.alpha(Theme.accent, .14)
                     border.width: 1
-                    border.color: win.focusSection === "input" && win.focusControl === "slider" ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.65) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)
+                    border.color: win.focusSection === "input" && win.focusControl === "slider" ? Qt.alpha(Theme.accent, 0.65) : Qt.alpha(Theme.accent, 0.14)
 
                     Rectangle {
                         width: parent.width * micSlider.shownPct / 100
@@ -1060,9 +1060,9 @@ PanelWindow {
                 height: 28
                 radius: 6
                 visible: Audio.source !== null
-                color: Audio.micMuted ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14) : ((micMuteArea.containsMouse || micMuteButton.focused) ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5))
+                color: Audio.micMuted ? Qt.alpha(Theme.accent, 0.14) : ((micMuteArea.containsMouse || micMuteButton.focused) ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5))
                 border.width: 1
-                border.color: micMuteButton.focused ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.8) : ((micMuteArea.containsMouse || Audio.micMuted) ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.45) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14))
+                border.color: micMuteButton.focused ? Qt.alpha(Theme.accent, 0.8) : ((micMuteArea.containsMouse || Audio.micMuted) ? Qt.alpha(Theme.accent, 0.45) : Qt.alpha(Theme.accent, 0.14))
 
                 Behavior on color {
                     ColorAnimation {
@@ -1095,7 +1095,7 @@ PanelWindow {
                 topPadding: 4
                 bottomPadding: 4
                 text: "No audio output available"
-                color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.65)
+                color: Qt.alpha(Theme.subtext, 0.65)
                 font.family: Theme.mono
                 font.pixelSize: 11
                 renderType: Text.NativeRendering

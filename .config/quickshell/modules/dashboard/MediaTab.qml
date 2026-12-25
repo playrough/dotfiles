@@ -189,7 +189,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             color: Qt.alpha(Theme.surface, .5)
             border.width: 1
-            border.color: root.playing ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.5) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16)
+            border.color: root.playing ? Qt.alpha(Theme.accent, 0.5) : Qt.alpha(Theme.accent, 0.16)
             clip: true
 
             Behavior on border.color {
@@ -215,7 +215,7 @@ Item {
                 text: "music_note"
                 font.pixelSize: 52
                 fill: 0
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.45)
+                color: Qt.alpha(Theme.accent, 0.45)
             }
 
             // Playback state, over the artwork.
@@ -227,9 +227,9 @@ Item {
                 width: stateRow.implicitWidth + 14
                 height: 20
                 radius: 5
-                color: Qt.rgba(Theme.bg.r, Theme.bg.g, Theme.bg.b, 0.78)
+                color: Qt.alpha(Theme.bg, 0.78)
                 border.width: 1
-                border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35)
+                border.color: Qt.alpha(Theme.accent, 0.35)
 
                 Row {
                     id: stateRow
@@ -299,7 +299,7 @@ Item {
             Rectangle {
                 width: parent.width
                 height: 1
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                color: Qt.alpha(Theme.accent, 0.18)
             }
 
             Column {
@@ -331,7 +331,7 @@ Item {
                     width: parent.width
                     visible: root.trackAlbum.length > 0
                     text: root.trackAlbum
-                    color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.75)
+                    color: Qt.alpha(Theme.subtext, 0.75)
                     font.family: Theme.mono
                     font.pixelSize: 11
                     elide: Text.ElideRight
@@ -342,7 +342,7 @@ Item {
                     width: parent.width
                     visible: !root.active
                     text: "MPD · Spotify · Firefox · any MPRIS player"
-                    color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.65)
+                    color: Qt.alpha(Theme.subtext, 0.65)
                     font.family: Theme.mono
                     font.pixelSize: 10
                     elide: Text.ElideRight
@@ -364,7 +364,7 @@ Item {
                     anchors.topMargin: 4
                     height: 4
                     radius: 2
-                    color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.22)
+                    color: Qt.alpha(Theme.subtext, 0.22)
 
                     Rectangle {
                         width: seekTrack.width * root.progress
@@ -457,9 +457,9 @@ Item {
                         width: 34
                         height: 34
                         radius: 8
-                        color: !shuffleButton.usable ? Qt.alpha(Theme.surface, .5) : (shuffleArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : (shuffleButton.on ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16) : Qt.alpha(Theme.surface, .5)))
+                        color: !shuffleButton.usable ? Qt.alpha(Theme.surface, .5) : (shuffleArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : (shuffleButton.on ? Qt.alpha(Theme.accent, 0.16) : Qt.alpha(Theme.surface, .5)))
                         border.width: 1
-                        border.color: !shuffleButton.usable ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.10) : (shuffleArea.containsMouse ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.6) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, shuffleButton.on ? 0.5 : 0.16))
+                        border.color: !shuffleButton.usable ? Qt.alpha(Theme.accent, 0.10) : (shuffleArea.containsMouse ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, shuffleButton.on ? 0.5 : 0.16))
 
                         Behavior on color {
                             ColorAnimation {
@@ -472,7 +472,7 @@ Item {
                             text: "shuffle"
                             font.pixelSize: 16
                             fill: shuffleButton.on ? 1 : 0
-                            color: !shuffleButton.usable ? Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.35) : (shuffleButton.on ? Theme.accent : Theme.text)
+                            color: !shuffleButton.usable ? Qt.alpha(Theme.subtext, 0.35) : (shuffleButton.on ? Theme.accent : Theme.text)
                         }
 
                         MouseArea {
@@ -497,7 +497,7 @@ Item {
                         radius: 8
                         color: !prevButton.usable ? Qt.alpha(Theme.surface, .5) : (prevArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5))
                         border.width: 1
-                        border.color: !prevButton.usable ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.10) : (prevArea.containsMouse ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.6) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16))
+                        border.color: !prevButton.usable ? Qt.alpha(Theme.accent, 0.10) : (prevArea.containsMouse ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, 0.16))
 
                         Behavior on color {
                             ColorAnimation {
@@ -510,7 +510,7 @@ Item {
                             text: "skip_previous"
                             font.pixelSize: 17
                             fill: 0
-                            color: prevButton.usable ? Theme.text : Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.35)
+                            color: prevButton.usable ? Theme.text : Qt.alpha(Theme.subtext, 0.35)
                         }
 
                         MouseArea {
@@ -534,7 +534,7 @@ Item {
                         radius: 8
                         color: !playButton.usable ? Qt.alpha(Theme.surface, .5) : (playArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, 0.5) : Qt.alpha(Theme.accent, 0.16))
                         border.width: 1
-                        border.color: !playButton.usable ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.10) : (playArea.containsMouse ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.6) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.45))
+                        border.color: !playButton.usable ? Qt.alpha(Theme.accent, 0.10) : (playArea.containsMouse ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, 0.45))
 
                         Behavior on color {
                             ColorAnimation {
@@ -547,7 +547,7 @@ Item {
                             text: root.playing ? "pause" : "play_arrow"
                             font.pixelSize: 22
                             fill: 0
-                            color: playButton.usable ? Theme.accent : Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.35)
+                            color: playButton.usable ? Theme.accent : Qt.alpha(Theme.subtext, 0.35)
                         }
 
                         MouseArea {
@@ -572,7 +572,7 @@ Item {
                         radius: 8
                         color: !nextButton.usable ? Qt.alpha(Theme.surface, .5) : (nextArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5))
                         border.width: 1
-                        border.color: !nextButton.usable ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.10) : (nextArea.containsMouse ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.6) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16))
+                        border.color: !nextButton.usable ? Qt.alpha(Theme.accent, 0.10) : (nextArea.containsMouse ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, 0.16))
 
                         Behavior on color {
                             ColorAnimation {
@@ -585,7 +585,7 @@ Item {
                             text: "skip_next"
                             font.pixelSize: 17
                             fill: 0
-                            color: nextButton.usable ? Theme.text : Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.35)
+                            color: nextButton.usable ? Theme.text : Qt.alpha(Theme.subtext, 0.35)
                         }
 
                         MouseArea {
@@ -610,9 +610,9 @@ Item {
                         width: 34
                         height: 34
                         radius: 8
-                        color: !loopButton.usable ? Qt.alpha(Theme.surface, .5) : (loopArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : (loopButton.on ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16) : Qt.alpha(Theme.surface, .5)))
+                        color: !loopButton.usable ? Qt.alpha(Theme.surface, .5) : (loopArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : (loopButton.on ? Qt.alpha(Theme.accent, 0.16) : Qt.alpha(Theme.surface, .5)))
                         border.width: 1
-                        border.color: !loopButton.usable ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.10) : (loopArea.containsMouse ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.6) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, loopButton.on ? 0.5 : 0.16))
+                        border.color: !loopButton.usable ? Qt.alpha(Theme.accent, 0.10) : (loopArea.containsMouse ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, loopButton.on ? 0.5 : 0.16))
 
                         Behavior on color {
                             ColorAnimation {
@@ -625,7 +625,7 @@ Item {
                             text: loopButton.mode === "track" ? "repeat_one" : "repeat"
                             font.pixelSize: 16
                             fill: loopButton.on ? 1 : 0
-                            color: !loopButton.usable ? Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.35) : (loopButton.on ? Theme.accent : Theme.text)
+                            color: !loopButton.usable ? Qt.alpha(Theme.subtext, 0.35) : (loopButton.on ? Theme.accent : Theme.text)
                         }
 
                         MouseArea {
@@ -651,7 +651,7 @@ Item {
         anchors.top: layout.bottom
         anchors.topMargin: 12
         height: 1
-        color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+        color: Qt.alpha(Theme.accent, 0.18)
     }
 
     Column {
@@ -688,7 +688,7 @@ Item {
                     width: 6
                     height: 6
                     radius: 3
-                    color: root.playing ? Theme.accent : Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.45)
+                    color: root.playing ? Theme.accent : Qt.alpha(Theme.subtext, 0.45)
 
                     Behavior on color {
                         ColorAnimation {

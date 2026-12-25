@@ -647,7 +647,7 @@ PanelWindow {
 
         color: Qt.alpha(Theme.bg, .5)
         border.width: 1
-        border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35)
+        border.color: Qt.alpha(Theme.accent, 0.35)
         opacity: win.reveal
         focus: win.open
         clip: true
@@ -724,7 +724,7 @@ PanelWindow {
             Rectangle {
                 width: parent.width
                 height: 1
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                color: Qt.alpha(Theme.accent, 0.18)
             }
 
             // ── current status ──────────────────────────────────────
@@ -745,7 +745,7 @@ PanelWindow {
                         anchors.centerIn: parent
                         text: "lan"
                         font.pixelSize: 22
-                        color: Network.connected ? Theme.accent : Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.7)
+                        color: Network.connected ? Theme.accent : Qt.alpha(Theme.subtext, 0.7)
                     }
 
                     WifiIcon {
@@ -860,7 +860,7 @@ PanelWindow {
                 width: parent.width
                 height: 1
                 visible: Network.hasWifi
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                color: Qt.alpha(Theme.accent, 0.18)
             }
 
             // ── Wi-Fi radio toggle ──────────────────────────────────
@@ -898,9 +898,9 @@ PanelWindow {
                     width: 40
                     height: 20
                     radius: 10
-                    color: Network.wifiEnabled ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.22) : Theme.surface
+                    color: Network.wifiEnabled ? Qt.alpha(Theme.accent, 0.22) : Theme.surface
                     border.width: 1
-                    border.color: Network.wifiEnabled ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.7) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.15)
+                    border.color: Network.wifiEnabled ? Qt.alpha(Theme.accent, 0.7) : Qt.alpha(Theme.accent, 0.15)
                     opacity: Network.wifiHardwareEnabled ? 1 : 0.45
 
                     Behavior on color {
@@ -949,7 +949,7 @@ PanelWindow {
                 topPadding: 4
                 bottomPadding: 4
                 text: !Network.hasWifi ? "No Wi-Fi adapter" : (!Network.wifiHardwareEnabled ? "Wi-Fi unavailable" : "Wi-Fi is off")
-                color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.65)
+                color: Qt.alpha(Theme.subtext, 0.65)
                 font.family: Theme.mono
                 font.pixelSize: 11
                 renderType: Text.NativeRendering
@@ -969,9 +969,9 @@ PanelWindow {
                         width: (parent.width - 4) / 2
                         height: parent.height
                         radius: 6
-                        color: !win.savedOnly ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16) : (availableTabArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5))
+                        color: !win.savedOnly ? Qt.alpha(Theme.accent, 0.16) : (availableTabArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5))
                         border.width: 1
-                        border.color: !win.savedOnly ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.5) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)
+                        border.color: !win.savedOnly ? Qt.alpha(Theme.accent, 0.5) : Qt.alpha(Theme.accent, 0.14)
 
                         Text {
                             anchors.centerIn: parent
@@ -1000,9 +1000,9 @@ PanelWindow {
                         width: (parent.width - 4) / 2
                         height: parent.height
                         radius: 6
-                        color: win.savedOnly ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16) : (savedTabArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5))
+                        color: win.savedOnly ? Qt.alpha(Theme.accent, 0.16) : (savedTabArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5))
                         border.width: 1
-                        border.color: win.savedOnly ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.5) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)
+                        border.color: win.savedOnly ? Qt.alpha(Theme.accent, 0.5) : Qt.alpha(Theme.accent, 0.14)
 
                         Text {
                             anchors.centerIn: parent
@@ -1075,7 +1075,7 @@ PanelWindow {
                 radius: 8
                 color: Qt.alpha(Theme.surface, 0.42)
                 border.width: 1
-                border.color: win.passwordError !== "" ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.7) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35)
+                border.color: win.passwordError !== "" ? Qt.alpha(Theme.urgent, 0.7) : Qt.alpha(Theme.accent, 0.35)
 
                 Column {
                     id: passwordCol
@@ -1101,7 +1101,7 @@ PanelWindow {
                         radius: 6
                         color: Qt.alpha(Theme.bg, .42)
                         border.width: 1
-                        border.color: passwordInput.activeFocus ? Theme.accent : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.2)
+                        border.color: passwordInput.activeFocus ? Theme.accent : Qt.alpha(Theme.accent, 0.2)
 
                         TextInput {
                             id: passwordInput
@@ -1140,7 +1140,7 @@ PanelWindow {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: passwordInput.text === "" && !passwordInput.activeFocus
                             text: "Enter password"
-                            color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.6)
+                            color: Qt.alpha(Theme.subtext, 0.6)
                             font.family: Theme.mono
                             font.pixelSize: 11
                             renderType: Text.NativeRendering
@@ -1156,9 +1156,9 @@ PanelWindow {
                             width: (parent.width - 6) / 2
                             height: parent.height
                             radius: 6
-                            color: connectPasswordArea.enabled && connectPasswordArea.containsMouse ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.26) : (connectPasswordArea.enabled ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16) : Qt.alpha(Theme.surfaceHigh, .5))
+                            color: connectPasswordArea.enabled && connectPasswordArea.containsMouse ? Qt.alpha(Theme.accent, 0.26) : (connectPasswordArea.enabled ? Qt.alpha(Theme.accent, 0.16) : Qt.alpha(Theme.surfaceHigh, .5))
                             border.width: 1
-                            border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, connectPasswordArea.enabled ? 0.45 : 0.12)
+                            border.color: Qt.alpha(Theme.accent, connectPasswordArea.enabled ? 0.45 : 0.12)
                             opacity: connectPasswordArea.enabled ? 1 : 0.55
 
                             Text {
@@ -1186,7 +1186,7 @@ PanelWindow {
                             radius: 6
                             color: cancelPasswordArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5)
                             border.width: 1
-                            border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.2)
+                            border.color: Qt.alpha(Theme.accent, 0.2)
 
                             Text {
                                 anchors.centerIn: parent
@@ -1268,9 +1268,9 @@ PanelWindow {
                             height: header.height + (row.expanded ? drawer.height + 8 : 0)
                             radius: 8
                             clip: true
-                            color: row.connected ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.10) : (row.selected ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.12) : (row.hovered ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5)))
+                            color: row.connected ? Qt.alpha(Theme.accent, 0.10) : (row.selected ? Qt.alpha(Theme.accent, 0.12) : (row.hovered ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5)))
                             border.width: 1
-                            border.color: row.selected ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.8) : (row.connected ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.5) : (row.hovered || row.expanded ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.4) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)))
+                            border.color: row.selected ? Qt.alpha(Theme.accent, 0.8) : (row.connected ? Qt.alpha(Theme.accent, 0.5) : (row.hovered || row.expanded ? Qt.alpha(Theme.accent, 0.4) : Qt.alpha(Theme.accent, 0.14)))
 
                             Behavior on color {
                                 ColorAnimation {
@@ -1377,7 +1377,7 @@ PanelWindow {
                                                     width: 3
                                                     height: 4 + index * 2
                                                     radius: 1
-                                                    color: index < Network.signalBars(row.net) ? (row.connected ? Theme.accent : Theme.text) : Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.25)
+                                                    color: index < Network.signalBars(row.net) ? (row.connected ? Theme.accent : Theme.text) : Qt.alpha(Theme.subtext, 0.25)
 
                                                     Behavior on color {
                                                         ColorAnimation {
@@ -1403,7 +1403,7 @@ PanelWindow {
                                         radius: 6
                                         color: chevronArea.containsMouse || row.expanded ? Qt.alpha(Theme.surfaceHigh, .5) : "transparent"
                                         border.width: 1
-                                        border.color: chevronArea.containsMouse || row.expanded ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.45) : "transparent"
+                                        border.color: chevronArea.containsMouse || row.expanded ? Qt.alpha(Theme.accent, 0.45) : "transparent"
 
                                         Behavior on color {
                                             ColorAnimation {
@@ -1457,9 +1457,9 @@ PanelWindow {
                                 height: visible ? drawerCol.implicitHeight + 16 : 0
                                 visible: row.expanded
                                 radius: 6
-                                color: Qt.rgba(Theme.bg.r, Theme.bg.g, Theme.bg.b, 0.42)
+                                color: Qt.alpha(Theme.bg, 0.42)
                                 border.width: 1
-                                border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.22)
+                                border.color: Qt.alpha(Theme.accent, 0.22)
                                 clip: true
 
                                 Column {
@@ -1498,9 +1498,9 @@ PanelWindow {
                                             width: row.known ? (parent.width - 6) / 2 : parent.width
                                             height: parent.height
                                             radius: 6
-                                            color: primaryActionArea.containsMouse && primaryActionArea.enabled ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.26) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, focused ? 0.20 : 0.14)
+                                            color: primaryActionArea.containsMouse && primaryActionArea.enabled ? Qt.alpha(Theme.accent, 0.26) : Qt.alpha(Theme.accent, focused ? 0.20 : 0.14)
                                             border.width: 1
-                                            border.color: focused ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.85) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.45)
+                                            border.color: focused ? Qt.alpha(Theme.accent, 0.85) : Qt.alpha(Theme.accent, 0.45)
                                             opacity: primaryActionArea.enabled ? 1 : 0.55
 
                                             Text {
@@ -1542,9 +1542,9 @@ PanelWindow {
                                             width: visible ? (parent.width - 6) / 2 : 0
                                             height: parent.height
                                             radius: 6
-                                            color: forgetArea.containsMouse ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.22) : Qt.alpha(Theme.urgent, .1)
+                                            color: forgetArea.containsMouse ? Qt.alpha(Theme.urgent, 0.22) : Qt.alpha(Theme.urgent, .1)
                                             border.width: 1
-                                            border.color: win.confirmForgetName === row.ssid ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.7) : (forgetButton.focused ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.85) : Qt.alpha(Theme.urgent, 0.2))
+                                            border.color: win.confirmForgetName === row.ssid ? Qt.alpha(Theme.urgent, 0.7) : (forgetButton.focused ? Qt.alpha(Theme.accent, 0.85) : Qt.alpha(Theme.urgent, 0.2))
 
                                             Text {
                                                 anchors.centerIn: parent
@@ -1576,7 +1576,7 @@ PanelWindow {
                         topPadding: 8
                         bottomPadding: 8
                         text: win.savedOnly ? "No saved networks" : (Network.scanning ? "Scanning…" : "No networks found")
-                        color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.65)
+                        color: Qt.alpha(Theme.subtext, 0.65)
                         font.family: Theme.mono
                         font.pixelSize: 11
                         renderType: Text.NativeRendering
@@ -1599,7 +1599,7 @@ PanelWindow {
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
                 text: "tab tabs · jk move · enter open · hl buttons · r rescan · o wifi · esc close"
-                color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.55)
+                color: Qt.alpha(Theme.subtext, 0.55)
                 font.family: Theme.mono
                 font.pixelSize: 9
                 elide: Text.ElideRight

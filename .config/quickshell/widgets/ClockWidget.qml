@@ -53,7 +53,7 @@ BarWidget {
     UiText {
         anchors.verticalCenter: parent.verticalCenter
         text: root.dateText
-        color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.5)
+        color: Qt.alpha(Theme.accent, 0.5)
         font.family: Theme.mono
         font.pixelSize: 11
         font.letterSpacing: 0.5

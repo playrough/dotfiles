@@ -46,7 +46,7 @@ Rectangle {
     radius: root.cornerRadius
     color: root.critical ? Qt.alpha(Theme.urgent, 0.14) : Qt.alpha(Theme.bg, .5)
     border.width: 1
-    border.color: root.critical ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.8) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35)
+    border.color: root.critical ? Qt.alpha(Theme.urgent, 0.8) : Qt.alpha(Theme.accent, 0.35)
 
     // Clicking the card invokes the default action, or dismisses when none.
     MouseArea {
@@ -175,7 +175,7 @@ Rectangle {
                     radius: 5
                     color: actionButton.hovered ? Theme.surfaceHigh : Theme.surface
                     border.width: 1
-                    border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.3)
+                    border.color: Qt.alpha(Theme.accent, 0.3)
 
                     UiText {
                         id: actionLabel

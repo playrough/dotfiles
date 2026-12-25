@@ -173,7 +173,7 @@ PanelWindow {
 
         color: Qt.alpha(Theme.bg, .5)
         border.width: 1
-        border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35)
+        border.color: Qt.alpha(Theme.accent, 0.35)
         opacity: win.reveal
         focus: win.open
         clip: true
@@ -248,7 +248,7 @@ PanelWindow {
             Rectangle {
                 width: parent.width
                 height: 1
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                color: Qt.alpha(Theme.accent, 0.18)
             }
 
             // ── battery summary ─────────────────────────────────────
@@ -302,7 +302,7 @@ PanelWindow {
                 visible: Battery.present
                 color: Qt.alpha(Theme.accent, .14)
                 border.width: 1
-                border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)
+                border.color: Qt.alpha(Theme.accent, 0.14)
 
                 Rectangle {
                     anchors.left: parent.left
@@ -371,7 +371,7 @@ PanelWindow {
                 topPadding: 6
                 bottomPadding: 6
                 text: "No battery detected"
-                color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.65)
+                color: Qt.alpha(Theme.subtext, 0.65)
                 font.family: Theme.mono
                 font.pixelSize: 11
                 renderType: Text.NativeRendering
@@ -380,7 +380,7 @@ PanelWindow {
             Rectangle {
                 width: parent.width
                 height: 1
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                color: Qt.alpha(Theme.accent, 0.18)
             }
 
             // ── power profile ───────────────────────────────────────

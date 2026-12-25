@@ -195,7 +195,7 @@ PanelWindow {
 
         color: Qt.alpha(Theme.bg, .5)
         border.width: 1
-        border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35)
+        border.color: Qt.alpha(Theme.accent, 0.35)
         opacity: win.reveal
         focus: win.open
         clip: true
@@ -301,7 +301,7 @@ PanelWindow {
             Rectangle {
                 width: parent.width
                 height: 1
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                color: Qt.alpha(Theme.accent, 0.18)
             }
 
             Flickable {
@@ -351,14 +351,14 @@ PanelWindow {
                             radius: 8
                             color: "transparent"
                             border.width: 1
-                            border.color: entry.critical ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, entry.selected ? 0.8 : 0.5) : (entry.selected ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.8) : (entryHover.hovered ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.4) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)))
+                            border.color: entry.critical ? Qt.alpha(Theme.urgent, entry.selected ? 0.8 : 0.5) : (entry.selected ? Qt.alpha(Theme.accent, 0.8) : (entryHover.hovered ? Qt.alpha(Theme.accent, 0.4) : Qt.alpha(Theme.accent, 0.14)))
 
                             Rectangle {
                                 id: baseLayer
                                 anchors.fill: parent
                                 anchors.margins: entry.border.width
                                 radius: entry.radius - entry.border.width
-                                color: entry.critical ? (entry.unread ? Qt.alpha(Theme.urgent, 0.10) : Qt.alpha(Theme.urgent, 0.05)) : (entry.selected ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.12) : (entry.unread ? Qt.alpha(Theme.accent, 0.055) : Qt.alpha(Theme.surface, 0.5)))
+                                color: entry.critical ? (entry.unread ? Qt.alpha(Theme.urgent, 0.10) : Qt.alpha(Theme.urgent, 0.05)) : (entry.selected ? Qt.alpha(Theme.accent, 0.12) : (entry.unread ? Qt.alpha(Theme.accent, 0.055) : Qt.alpha(Theme.surface, 0.5)))
                                 opacity: entry.critical ? 1 : 1 - hoverLayer.opacity
                             }
 
@@ -436,7 +436,7 @@ PanelWindow {
                                     Text {
                                         id: entryTime
                                         text: Notifications.timeLabel(entry.rec.time)
-                                        color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.8)
+                                        color: Qt.alpha(Theme.subtext, 0.8)
                                         font.family: Theme.mono
                                         font.pixelSize: 11
                                         font.letterSpacing: 0.4
@@ -460,7 +460,7 @@ PanelWindow {
                                     width: parent.width
                                     visible: text.length > 0
                                     text: entry.rec.body || ""
-                                    color: Qt.rgba(Theme.text.r, Theme.text.g, Theme.text.b, 0.62)
+                                    color: Qt.alpha(Theme.text, 0.62)
                                     font.family: Theme.mono
                                     font.pixelSize: 12
                                     lineHeight: 1.15
@@ -485,7 +485,7 @@ PanelWindow {
                                             radius: 5
                                             color: actionArea.containsMouse ? Theme.surfaceHigh : Theme.surfaceLow
                                             border.width: 1
-                                            border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.3)
+                                            border.color: Qt.alpha(Theme.accent, 0.3)
 
                                             Text {
                                                 id: actionLabel
@@ -547,7 +547,7 @@ PanelWindow {
                         width: listCol.width
                         horizontalAlignment: Text.AlignHCenter
                         text: "No notifications"
-                        color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.45)
+                        color: Qt.alpha(Theme.subtext, 0.45)
                         font.family: Theme.mono
                         font.pixelSize: 12
                         topPadding: 12
@@ -566,7 +566,7 @@ PanelWindow {
                 readonly property bool focused: win.clearFocused && win.history.length > 0
                 color: (clearArea.containsMouse || focused) ? Qt.alpha(Theme.urgent, 0) : Qt.alpha(Theme.surface, 0.5)
                 border.width: 1
-                border.color: focused ? Qt.alpha(Theme.urgent, 0.75) : (clearArea.containsMouse ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.45) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16))
+                border.color: focused ? Qt.alpha(Theme.urgent, 0.75) : (clearArea.containsMouse ? Qt.alpha(Theme.urgent, 0.45) : Qt.alpha(Theme.accent, 0.16))
 
                 Rectangle {
                     anchors.fill: parent

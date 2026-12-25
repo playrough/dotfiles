@@ -6,7 +6,7 @@ import qs.components
 BarWidget {
     id: root
 
-    readonly property color levelColor: Audio.muted ? Qt.rgba(contentColor.r, contentColor.g, contentColor.b, 0.35) : contentColor
+    readonly property color levelColor: Audio.muted ? Qt.alpha(contentColor, 0.35) : contentColor
     tip: Audio.muted ? "Muted · " + Audio.volume + "%" : "Audio " + Audio.volume + "%"
     onActivated: root.bar.togglePanel("volume", root)
     onSecondaryActivated: Audio.toggleMute()

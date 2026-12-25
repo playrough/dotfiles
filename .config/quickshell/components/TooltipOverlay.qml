@@ -76,7 +76,7 @@ PanelWindow {
         radius: Theme.panelRadius
         color: Qt.alpha(Theme.bg, .5)
         border.width: 1
-        border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35)
+        border.color: Qt.alpha(Theme.accent, 0.35)
         opacity: overlay.reveal
 
         Text {

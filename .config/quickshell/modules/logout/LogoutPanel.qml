@@ -289,7 +289,7 @@ PanelWindow {
 
         color: Qt.alpha(Theme.bg, .5)
         border.width: 1
-        border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35)
+        border.color: Qt.alpha(Theme.accent, 0.35)
         opacity: win.reveal
         focus: win.open
         clip: true
@@ -312,11 +312,11 @@ PanelWindow {
             gradient: Gradient {
                 GradientStop {
                     position: 0.0
-                    color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.10)
+                    color: Qt.alpha(Theme.accent, 0.10)
                 }
                 GradientStop {
                     position: 1.0
-                    color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.0)
+                    color: Qt.alpha(Theme.accent, 0.0)
                 }
             }
         }
@@ -346,9 +346,9 @@ PanelWindow {
                     width: 40
                     height: 40
                     radius: 11
-                    color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)
+                    color: Qt.alpha(Theme.accent, 0.14)
                     border.width: 1
-                    border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.30)
+                    border.color: Qt.alpha(Theme.accent, 0.30)
 
                     IconText {
                         anchors.centerIn: parent
@@ -432,7 +432,7 @@ PanelWindow {
                     radius: 6
                     color: Qt.alpha(Theme.surfaceHigh, 0.42)
                     border.width: 1
-                    border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16)
+                    border.color: Qt.alpha(Theme.accent, 0.16)
 
                     Row {
                         id: battPill
@@ -462,7 +462,7 @@ PanelWindow {
                     radius: 6
                     color: Qt.alpha(Theme.surfaceHigh, 0.42)
                     border.width: 1
-                    border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16)
+                    border.color: Qt.alpha(Theme.accent, 0.16)
 
                     Row {
                         id: powerPill
@@ -490,7 +490,7 @@ PanelWindow {
             Rectangle {
                 width: parent.width
                 height: 1
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                color: Qt.alpha(Theme.accent, 0.18)
             }
 
             // ── action grid ─────────────────────────────────────────
@@ -521,9 +521,9 @@ PanelWindow {
                         opacity: tile.placeholder ? 0.55 : 1
                         scale: (tileMouse.pressed && !tile.placeholder) ? 0.98 : 1
 
-                        color: tile.confirming ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.16) : (tile.hovered ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14) : Qt.alpha(Theme.surfaceHigh, 0.38))
+                        color: tile.confirming ? Qt.alpha(Theme.urgent, 0.16) : (tile.hovered ? Qt.alpha(Theme.accent, 0.14) : Qt.alpha(Theme.surfaceHigh, 0.38))
                         border.width: 1
-                        border.color: tile.confirming ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.78) : (tile.focused ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.8) : (tile.hovered ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.45) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.15)))
+                        border.color: tile.confirming ? Qt.alpha(Theme.urgent, 0.78) : (tile.focused ? Qt.alpha(Theme.accent, 0.8) : (tile.hovered ? Qt.alpha(Theme.accent, 0.45) : Qt.alpha(Theme.accent, 0.15)))
 
                         Behavior on color {
                             ColorAnimation {
@@ -557,7 +557,7 @@ PanelWindow {
                                 height: 30
                                 radius: 8
                                 anchors.verticalCenter: parent.verticalCenter
-                                color: tile.confirming ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.20) : (tile.hovered ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16) : Qt.alpha(Theme.surfaceBright, 0.50))
+                                color: tile.confirming ? Qt.alpha(Theme.urgent, 0.20) : (tile.hovered ? Qt.alpha(Theme.accent, 0.16) : Qt.alpha(Theme.surfaceBright, 0.50))
 
                                 IconText {
                                     anchors.centerIn: parent
@@ -587,7 +587,7 @@ PanelWindow {
                                 Text {
                                     width: parent.width
                                     text: tile.confirming ? "Click again" : tile.modelData.desc
-                                    color: tile.confirming ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.85) : Theme.subtext
+                                    color: tile.confirming ? Qt.alpha(Theme.urgent, 0.85) : Theme.subtext
                                     font.family: Theme.mono
                                     font.pixelSize: 10
                                     elide: Text.ElideRight
@@ -620,9 +620,9 @@ PanelWindow {
                 height: 54
                 radius: 9
                 scale: shutdownMouse.pressed ? 0.98 : 1
-                color: shutdownTile.confirming ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.24) : (shutdownTile.hovered ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.14) : Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.06))
+                color: shutdownTile.confirming ? Qt.alpha(Theme.urgent, 0.24) : (shutdownTile.hovered ? Qt.alpha(Theme.urgent, 0.14) : Qt.alpha(Theme.urgent, 0.06))
                 border.width: 1
-                border.color: shutdownTile.confirming ? Theme.urgent : (shutdownTile.focused ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.8) : (shutdownTile.hovered ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.58) : Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.24)))
+                border.color: shutdownTile.confirming ? Theme.urgent : (shutdownTile.focused ? Qt.alpha(Theme.accent, 0.8) : (shutdownTile.hovered ? Qt.alpha(Theme.urgent, 0.58) : Qt.alpha(Theme.urgent, 0.24)))
 
                 Behavior on color {
                     ColorAnimation {
@@ -656,7 +656,7 @@ PanelWindow {
                         height: 30
                         radius: 8
                         anchors.verticalCenter: parent.verticalCenter
-                        color: Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, shutdownTile.confirming ? 0.26 : 0.14)
+                        color: Qt.alpha(Theme.urgent, shutdownTile.confirming ? 0.26 : 0.14)
 
                         IconText {
                             anchors.centerIn: parent
@@ -686,7 +686,7 @@ PanelWindow {
                         Text {
                             width: parent.width
                             text: shutdownTile.confirming ? "Click again to power off" : "Power off system"
-                            color: shutdownTile.confirming ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.85) : Theme.subtext
+                            color: shutdownTile.confirming ? Qt.alpha(Theme.urgent, 0.85) : Theme.subtext
                             font.family: Theme.mono
                             font.pixelSize: 10
                             elide: Text.ElideRight
@@ -722,7 +722,7 @@ PanelWindow {
                 width: parent.width
                 horizontalAlignment: Text.AlignLeft
                 text: "q logout · o lock · r restart · d suspend · s shutdown · press twice"
-                color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.6)
+                color: Qt.alpha(Theme.subtext, 0.6)
                 font.family: Theme.mono
                 font.pixelSize: 9
                 elide: Text.ElideRight

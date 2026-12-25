@@ -33,9 +33,9 @@ Item {
         anchors.bottomMargin: 1
         radius: 7
         z: -2
-        color: root.highlight && root.interactive && hoverHandler.hovered ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14) : "transparent"
+        color: root.highlight && root.interactive && hoverHandler.hovered ? Qt.alpha(Theme.accent, 0.14) : "transparent"
         border.width: 1
-        border.color: root.highlight && root.interactive && hoverHandler.hovered ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35) : "transparent"
+        border.color: root.highlight && root.interactive && hoverHandler.hovered ? Qt.alpha(Theme.accent, 0.35) : "transparent"
 
         Behavior on color {
             ColorAnimation {

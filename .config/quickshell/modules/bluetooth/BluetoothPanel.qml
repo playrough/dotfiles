@@ -751,7 +751,7 @@ PanelWindow {
 
         color: Qt.alpha(Theme.bg, .5)
         border.width: 1
-        border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35)
+        border.color: Qt.alpha(Theme.accent, 0.35)
         opacity: win.reveal
         focus: win.open
         clip: true
@@ -826,7 +826,7 @@ PanelWindow {
             Rectangle {
                 width: parent.width
                 height: 1
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                color: Qt.alpha(Theme.accent, 0.18)
             }
 
             // ── current status ──────────────────────────────────────
@@ -841,7 +841,7 @@ PanelWindow {
                     anchors.verticalCenter: parent.verticalCenter
                     text: Bluetooth.icon
                     font.pixelSize: 22
-                    color: Bluetooth.connected ? Theme.accent : Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.7)
+                    color: Bluetooth.connected ? Theme.accent : Qt.alpha(Theme.subtext, 0.7)
                 }
 
                 Column {
@@ -894,7 +894,7 @@ PanelWindow {
                 width: parent.width
                 height: 1
                 visible: Bluetooth.available
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                color: Qt.alpha(Theme.accent, 0.18)
             }
 
             // ── Bluetooth power toggle ──────────────────────────────
@@ -933,9 +933,9 @@ PanelWindow {
                     height: 20
                     radius: 10
                     readonly property bool focused: win.focusSection === "power"
-                    color: Bluetooth.enabled ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.22) : Theme.surface
+                    color: Bluetooth.enabled ? Qt.alpha(Theme.accent, 0.22) : Theme.surface
                     border.width: 1
-                    border.color: focused ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.85) : (Bluetooth.enabled ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.7) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.15))
+                    border.color: focused ? Qt.alpha(Theme.accent, 0.85) : (Bluetooth.enabled ? Qt.alpha(Theme.accent, 0.7) : Qt.alpha(Theme.accent, 0.15))
                     opacity: !Bluetooth.available || Bluetooth.blocked ? 0.45 : 1
 
                     Behavior on color {
@@ -984,7 +984,7 @@ PanelWindow {
                 topPadding: 4
                 bottomPadding: 4
                 text: !Bluetooth.available ? "No Bluetooth adapter" : (Bluetooth.blocked ? "Bluetooth is blocked" : "Bluetooth is off")
-                color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.65)
+                color: Qt.alpha(Theme.subtext, 0.65)
                 font.family: Theme.mono
                 font.pixelSize: 11
                 renderType: Text.NativeRendering
@@ -1077,9 +1077,9 @@ PanelWindow {
                             height: header.height + (row.expanded ? drawer.height + 8 : 0)
                             radius: 8
                             clip: true
-                            color: row.connected ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.10) : (row.selected ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.12) : (row.hovered ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5)))
+                            color: row.connected ? Qt.alpha(Theme.accent, 0.10) : (row.selected ? Qt.alpha(Theme.accent, 0.12) : (row.hovered ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5)))
                             border.width: 1
-                            border.color: row.selected ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.8) : (row.connected ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.5) : (row.hovered || row.expanded ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.4) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)))
+                            border.color: row.selected ? Qt.alpha(Theme.accent, 0.8) : (row.connected ? Qt.alpha(Theme.accent, 0.5) : (row.hovered || row.expanded ? Qt.alpha(Theme.accent, 0.4) : Qt.alpha(Theme.accent, 0.14)))
 
                             Behavior on color {
                                 ColorAnimation {
@@ -1220,7 +1220,7 @@ PanelWindow {
                                         radius: 6
                                         color: chevronArea.containsMouse || row.expanded ? Qt.alpha(Theme.surfaceHigh, .5) : "transparent"
                                         border.width: 1
-                                        border.color: chevronArea.containsMouse || row.expanded ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.45) : "transparent"
+                                        border.color: chevronArea.containsMouse || row.expanded ? Qt.alpha(Theme.accent, 0.45) : "transparent"
 
                                         Behavior on color {
                                             ColorAnimation {
@@ -1274,9 +1274,9 @@ PanelWindow {
                                 height: visible ? drawerCol.implicitHeight + 16 : 0
                                 visible: row.expanded
                                 radius: 6
-                                color: Qt.rgba(Theme.bg.r, Theme.bg.g, Theme.bg.b, 0.42)
+                                color: Qt.alpha(Theme.bg, 0.42)
                                 border.width: 1
-                                border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.22)
+                                border.color: Qt.alpha(Theme.accent, 0.22)
                                 clip: true
 
                                 Column {
@@ -1423,9 +1423,9 @@ PanelWindow {
                                             width: row.paired ? (parent.width - 6) / 2 : parent.width
                                             height: parent.height
                                             radius: 6
-                                            color: primaryActionArea.containsMouse && primaryActionArea.enabled ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.26) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, focused ? 0.20 : 0.14)
+                                            color: primaryActionArea.containsMouse && primaryActionArea.enabled ? Qt.alpha(Theme.accent, 0.26) : Qt.alpha(Theme.accent, focused ? 0.20 : 0.14)
                                             border.width: 1
-                                            border.color: focused ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.85) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.45)
+                                            border.color: focused ? Qt.alpha(Theme.accent, 0.85) : Qt.alpha(Theme.accent, 0.45)
                                             opacity: primaryActionArea.enabled ? 1 : 0.55
 
                                             Text {
@@ -1457,9 +1457,9 @@ PanelWindow {
                                             width: visible ? (parent.width - 6) / 2 : 0
                                             height: parent.height
                                             radius: 6
-                                            color: forgetArea.containsMouse ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.22) : Theme.surface
+                                            color: forgetArea.containsMouse ? Qt.alpha(Theme.urgent, 0.22) : Theme.surface
                                             border.width: 1
-                                            border.color: win.confirmForgetAddress === row.addr ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.7) : (forgetButton.focused ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.85) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.2))
+                                            border.color: win.confirmForgetAddress === row.addr ? Qt.alpha(Theme.urgent, 0.7) : (forgetButton.focused ? Qt.alpha(Theme.accent, 0.85) : Qt.alpha(Theme.accent, 0.2))
 
                                             Text {
                                                 anchors.centerIn: parent
@@ -1491,7 +1491,7 @@ PanelWindow {
                         topPadding: 8
                         bottomPadding: 8
                         text: Bluetooth.discovering ? "Scanning…" : "No devices found"
-                        color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.65)
+                        color: Qt.alpha(Theme.subtext, 0.65)
                         font.family: Theme.mono
                         font.pixelSize: 11
                         renderType: Text.NativeRendering
@@ -1514,7 +1514,7 @@ PanelWindow {
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
                 text: "tab power · jk move · enter open · hl buttons · r scan · o bluetooth · esc close"
-                color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.55)
+                color: Qt.alpha(Theme.subtext, 0.55)
                 font.family: Theme.mono
                 font.pixelSize: 9
                 elide: Text.ElideRight

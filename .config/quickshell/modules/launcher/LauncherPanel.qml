@@ -296,7 +296,7 @@ PanelWindow {
 
         color: Qt.alpha(Theme.bg, .5)
         border.width: 1
-        border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35)
+        border.color: Qt.alpha(Theme.accent, 0.35)
         opacity: win.reveal
         focus: win.open
         clip: true
@@ -396,7 +396,7 @@ PanelWindow {
             Rectangle {
                 width: parent.width
                 height: 1
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                color: Qt.alpha(Theme.accent, 0.18)
             }
 
             // ── search ──────────────────────────────────────────────
@@ -406,7 +406,7 @@ PanelWindow {
                 radius: 8
                 color: Qt.alpha(Theme.surface, .5)
                 border.width: 1
-                border.color: searchInput.activeFocus ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.55) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.22)
+                border.color: searchInput.activeFocus ? Qt.alpha(Theme.accent, 0.55) : Qt.alpha(Theme.accent, 0.22)
 
                 Behavior on border.color {
                     ColorAnimation {
@@ -430,7 +430,7 @@ PanelWindow {
                     anchors.verticalCenter: searchInput.verticalCenter
                     visible: searchInput.text.length === 0
                     text: "Search applications…"
-                    color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.65)
+                    color: Qt.alpha(Theme.subtext, 0.65)
                     font.family: Theme.mono
                     font.pixelSize: 14
                     elide: Text.ElideRight
@@ -519,7 +519,7 @@ PanelWindow {
                             radius: 6
                             color: chip.active ? Qt.alpha(Theme.accent, 0.16) : (chipMouse.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5))
                             border.width: 1
-                            border.color: chip.active ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.5) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)
+                            border.color: chip.active ? Qt.alpha(Theme.accent, 0.5) : Qt.alpha(Theme.accent, 0.14)
 
                             Behavior on color {
                                 ColorAnimation {
@@ -545,7 +545,7 @@ PanelWindow {
                                 Text {
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: String(chip.modelData.count)
-                                    color: chip.active ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.8) : Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.6)
+                                    color: chip.active ? Qt.alpha(Theme.accent, 0.8) : Qt.alpha(Theme.subtext, 0.6)
                                     font.family: Theme.mono
                                     font.pixelSize: 9
                                     renderType: Text.NativeRendering
@@ -616,7 +616,7 @@ PanelWindow {
                             radius: 8
                             color: Qt.alpha(Theme.surface, .5)
                             border.width: 1
-                            border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.12)
+                            border.color: Qt.alpha(Theme.accent, 0.12)
 
                             // Overlay highlight: hover/selected
                             Rectangle {
@@ -624,7 +624,7 @@ PanelWindow {
                                 radius: parent.radius
                                 color: Qt.alpha(Theme.accent, 0.14)
                                 border.width: 1
-                                border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.5)
+                                border.color: Qt.alpha(Theme.accent, 0.5)
                                 opacity: appCell.selected ? 1 : 0
 
                                 Behavior on opacity {
@@ -640,7 +640,7 @@ PanelWindow {
                                 radius: parent.radius
                                 color: Qt.alpha(Theme.surfaceHigh, .4)
                                 border.width: 1
-                                border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.25)
+                                border.color: Qt.alpha(Theme.accent, 0.25)
                                 opacity: appCell.hovered && !appCell.selected ? 1 : 0
 
                                 Behavior on opacity {
@@ -663,9 +663,9 @@ PanelWindow {
                                     width: 38
                                     height: 38
                                     radius: 9
-                                    color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.10)
+                                    color: Qt.alpha(Theme.accent, 0.10)
                                     border.width: 1
-                                    border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                                    border.color: Qt.alpha(Theme.accent, 0.18)
 
                                     IconImage {
                                         anchors.centerIn: parent
@@ -718,7 +718,7 @@ PanelWindow {
                                 anchors.rightMargin: 7
                                 text: "terminal"
                                 font.pixelSize: 11
-                                color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.7)
+                                color: Qt.alpha(Theme.subtext, 0.7)
                             }
 
                             MouseArea {
@@ -738,7 +738,7 @@ PanelWindow {
                     visible: launcherGrid.contentHeight > launcherGrid.height + 1
                     width: 3
                     radius: 1.5
-                    color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.45)
+                    color: Qt.alpha(Theme.accent, 0.45)
                     height: Math.max(24, launcherGrid.height * launcherGrid.height / Math.max(1, launcherGrid.contentHeight))
                     x: parent.width - 5
                     y: (launcherGrid.height - height) * Math.max(0, Math.min(1, launcherGrid.contentY / Math.max(1, launcherGrid.contentHeight - launcherGrid.height)))
@@ -753,7 +753,7 @@ PanelWindow {
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: Launcher.ready ? "search_off" : "hourglass_top"
-                        color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.6)
+                        color: Qt.alpha(Theme.subtext, 0.6)
                         font.family: Theme.material
                         font.pixelSize: 28
                         renderType: Text.QtRendering
@@ -775,7 +775,7 @@ PanelWindow {
                         anchors.horizontalCenter: parent.horizontalCenter
                         visible: Launcher.ready && win.query.length > 0
                         text: "Try a different search or category"
-                        color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.65)
+                        color: Qt.alpha(Theme.subtext, 0.65)
                         font.family: Theme.mono
                         font.pixelSize: 10
                         renderType: Text.NativeRendering
@@ -828,7 +828,7 @@ PanelWindow {
                                 radius: 4
                                 color: Theme.surface
                                 border.width: 1
-                                border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                                border.color: Qt.alpha(Theme.accent, 0.18)
 
                                 Text {
                                     id: keyText
@@ -844,7 +844,7 @@ PanelWindow {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: modelData.label
-                                color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.75)
+                                color: Qt.alpha(Theme.subtext, 0.75)
                                 font.family: Theme.mono
                                 font.pixelSize: 10
                                 renderType: Text.NativeRendering
@@ -857,7 +857,7 @@ PanelWindow {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     text: win.resultCount === Launcher.apps.length ? (Launcher.apps.length + (Launcher.apps.length === 1 ? " app" : " apps")) : (win.resultCount + " of " + Launcher.apps.length + " apps")
-                    color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.7)
+                    color: Qt.alpha(Theme.subtext, 0.7)
                     font.family: Theme.mono
                     font.pixelSize: 10
                     renderType: Text.NativeRendering

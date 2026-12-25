@@ -25,7 +25,7 @@ Item {
     }
 
     function alphaColor(c, a) {
-        return Qt.rgba(c.r, c.g, c.b, c.a * a);
+        return Qt.alpha(c, c.a * a);
     }
 
     Canvas {

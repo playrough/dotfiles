@@ -90,7 +90,7 @@ PanelWindow {
         color: Qt.alpha(Theme.bg, .5)
 
         border.width: 1
-        border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.20)
+        border.color: Qt.alpha(Theme.accent, 0.20)
 
         // ──────────────────────────────
         Row {
@@ -172,9 +172,9 @@ PanelWindow {
                         anchors.topMargin: 1
                         anchors.bottomMargin: 1
                         radius: 7
-                        color: mediaWidget.hovered || cavaWidget.hovered ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14) : "transparent"
+                        color: mediaWidget.hovered || cavaWidget.hovered ? Qt.alpha(Theme.accent, 0.14) : "transparent"
                         border.width: 1
-                        border.color: mediaWidget.hovered || cavaWidget.hovered ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35) : "transparent"
+                        border.color: mediaWidget.hovered || cavaWidget.hovered ? Qt.alpha(Theme.accent, 0.35) : "transparent"
 
                         Behavior on color {
                             ColorAnimation {

@@ -8,7 +8,7 @@ BarWidget {
 
     visible: Bluetooth.available
 
-    readonly property color iconColor: Bluetooth.connected ? root.contentColor : Qt.rgba(root.contentColor.r, root.contentColor.g, root.contentColor.b, Bluetooth.enabled ? 0.7 : 0.3)
+    readonly property color iconColor: Bluetooth.connected ? root.contentColor : Qt.alpha(root.contentColor, Bluetooth.enabled ? 0.7 : 0.3)
 
     padding: 8
     contentSpacing: 4

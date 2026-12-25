@@ -12,8 +12,8 @@ Item {
     property string confirmAction: ""
 
     readonly property real uiScale: Math.max(0.74, Math.min(1.2, Math.min(width / 1920, height / 1080)))
-    readonly property color urgentSoft: Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.12)
-    readonly property color accentSoft: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)
+    readonly property color urgentSoft: Qt.alpha(Theme.urgent, 0.12)
+    readonly property color accentSoft: Qt.alpha(Theme.accent, 0.14)
 
     readonly property string timeText: {
         var d = clock.date;
@@ -210,15 +210,15 @@ Item {
         gradient: Gradient {
             GradientStop {
                 position: 0.0
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)
+                color: Qt.alpha(Theme.accent, 0.14)
             }
             GradientStop {
                 position: 0.55
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.03)
+                color: Qt.alpha(Theme.accent, 0.03)
             }
             GradientStop {
                 position: 1.0
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.0)
+                color: Qt.alpha(Theme.accent, 0.0)
             }
         }
 
@@ -306,7 +306,7 @@ Item {
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: root.dateText
-                color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.92)
+                color: Qt.alpha(Theme.subtext, 0.92)
                 font.family: Theme.mono
                 font.pixelSize: Math.round(13 * root.uiScale)
                 font.letterSpacing: 1.8
@@ -327,7 +327,7 @@ Item {
             radius: Math.round(18 * root.uiScale)
             color: Qt.alpha(Theme.bg, .5)
             border.width: 1
-            border.color: Lock.error.length > 0 ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.58) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35)
+            border.color: Lock.error.length > 0 ? Qt.alpha(Theme.urgent, 0.58) : Qt.alpha(Theme.accent, 0.35)
             clip: true
 
             Behavior on border.color {
@@ -349,11 +349,11 @@ Item {
                 gradient: Gradient {
                     GradientStop {
                         position: 0.0
-                        color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.10)
+                        color: Qt.alpha(Theme.accent, 0.10)
                     }
                     GradientStop {
                         position: 1.0
-                        color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.0)
+                        color: Qt.alpha(Theme.accent, 0.0)
                     }
                 }
             }
@@ -380,18 +380,18 @@ Item {
                         Rectangle {
                             anchors.fill: parent
                             radius: width / 2
-                            color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.07)
+                            color: Qt.alpha(Theme.accent, 0.07)
                             border.width: 1
-                            border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.26)
+                            border.color: Qt.alpha(Theme.accent, 0.26)
                         }
 
                         Rectangle {
                             anchors.fill: parent
                             anchors.margins: Math.round(5 * root.uiScale)
                             radius: width / 2
-                            color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.15)
+                            color: Qt.alpha(Theme.accent, 0.15)
                             border.width: 1
-                            border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.34)
+                            border.color: Qt.alpha(Theme.accent, 0.34)
 
                             Text {
                                 anchors.centerIn: parent
@@ -444,7 +444,7 @@ Item {
                         radius: Math.round(12 * root.uiScale)
                         color: Qt.alpha(Theme.surfaceHigh, 0.48)
                         border.width: 1
-                        border.color: Lock.error.length > 0 ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.72) : (passwordInput.activeFocus ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.62) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18))
+                        border.color: Lock.error.length > 0 ? Qt.alpha(Theme.urgent, 0.72) : (passwordInput.activeFocus ? Qt.alpha(Theme.accent, 0.62) : Qt.alpha(Theme.accent, 0.18))
 
                         Behavior on color {
                             ColorAnimation {
@@ -480,7 +480,7 @@ Item {
                         anchors.verticalCenter: passwordInput.verticalCenter
                         visible: passwordInput.text.length === 0
                         text: Lock.authenticating ? "Verifying…" : "Enter password"
-                        color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.68)
+                        color: Qt.alpha(Theme.subtext, 0.68)
                         font.family: Theme.mono
                         font.pixelSize: Math.round(13.5 * root.uiScale)
                         renderType: Text.NativeRendering
@@ -565,7 +565,7 @@ Item {
                         Rectangle {
                             anchors.fill: parent
                             radius: width / 2
-                            color: Lock.authenticating ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14) : (submitMouse.pressed ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.78) : (submitMouse.containsMouse ? Qt.lighter(Theme.accent, 1.08) : Theme.accent))
+                            color: Lock.authenticating ? Qt.alpha(Theme.accent, 0.14) : (submitMouse.pressed ? Qt.alpha(Theme.accent, 0.78) : (submitMouse.containsMouse ? Qt.lighter(Theme.accent, 1.08) : Theme.accent))
 
                             Behavior on color {
                                 ColorAnimation {
@@ -654,7 +654,7 @@ Item {
                         radius: height / 2.5
                         color: urgentSoft
                         border.width: 1
-                        border.color: Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.38)
+                        border.color: Qt.alpha(Theme.urgent, 0.38)
 
                         Row {
                             id: capsRow
@@ -717,7 +717,7 @@ Item {
                     radius: height / 2.5
                     color: Qt.alpha(Theme.bg, 0.42)
                     border.width: 1
-                    border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                    border.color: Qt.alpha(Theme.accent, 0.18)
 
                     Row {
                         id: battRow
@@ -747,7 +747,7 @@ Item {
                     radius: height / 2.5
                     color: Qt.alpha(Theme.bg, 0.42)
                     border.width: 1
-                    border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                    border.color: Qt.alpha(Theme.accent, 0.18)
 
                     Row {
                         id: netRow
@@ -777,7 +777,7 @@ Item {
                     radius: height / 2.5
                     color: Qt.alpha(Theme.bg, 0.42)
                     border.width: 1
-                    border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                    border.color: Qt.alpha(Theme.accent, 0.18)
 
                     Row {
                         id: powerRow
@@ -823,9 +823,9 @@ Item {
                         height: Math.round(38 * root.uiScale)
                         radius: Math.round(10 * root.uiScale)
                         scale: actionMouse.pressed ? 0.97 : 1
-                        color: actionBtn.confirming ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.24) : (actionBtn.hovered ? (actionBtn.danger ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.14) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)) : (actionBtn.danger ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.06) : Qt.alpha(Theme.bg, 0.42)))
+                        color: actionBtn.confirming ? Qt.alpha(Theme.urgent, 0.24) : (actionBtn.hovered ? (actionBtn.danger ? Qt.alpha(Theme.urgent, 0.14) : Qt.alpha(Theme.accent, 0.14)) : (actionBtn.danger ? Qt.alpha(Theme.urgent, 0.06) : Qt.alpha(Theme.bg, 0.42)))
                         border.width: 1
-                        border.color: actionBtn.confirming ? Theme.urgent : (actionBtn.hovered ? (actionBtn.danger ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.58) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.50)) : (actionBtn.danger ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.24) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)))
+                        border.color: actionBtn.confirming ? Theme.urgent : (actionBtn.hovered ? (actionBtn.danger ? Qt.alpha(Theme.urgent, 0.58) : Qt.alpha(Theme.accent, 0.50)) : (actionBtn.danger ? Qt.alpha(Theme.urgent, 0.24) : Qt.alpha(Theme.accent, 0.18)))
 
                         Behavior on color {
                             ColorAnimation {

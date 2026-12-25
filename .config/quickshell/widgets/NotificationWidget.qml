@@ -35,7 +35,7 @@ BarWidget {
             text: root.silenced ? "notifications_off" : "notifications"
             font.pixelSize: 16
             fill: 0
-            color: root.hasUnread && !root.silenced ? root.contentColor : Qt.rgba(root.contentColor.r, root.contentColor.g, root.contentColor.b, 0.4)
+            color: root.hasUnread && !root.silenced ? root.contentColor : Qt.alpha(root.contentColor, 0.4)
 
             Behavior on color {
                 ColorAnimation {

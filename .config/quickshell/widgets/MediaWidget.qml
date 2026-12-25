@@ -18,7 +18,7 @@ BarWidget {
     onSecondaryActivated: Media.toggle()
 
     function dim(c, a) {
-        return Qt.rgba(c.r, c.g, c.b, a);
+        return Qt.alpha(c, a);
     }
 
     // Idle: no active player.

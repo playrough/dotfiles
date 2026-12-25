@@ -10,7 +10,7 @@ Item {
     property string title: ""
     property string detail: ""
     property color ringColor: Theme.accent
-    property color trackColor: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16)
+    property color trackColor: Qt.alpha(Theme.accent, 0.16)
     property bool available: true
     property real size: 100
     property real lineWidth: 5
@@ -67,7 +67,7 @@ Item {
     Text {
         anchors.centerIn: canvas
         text: root.available ? Math.round(root.ratio * 100) + "%" : "--"
-        color: root.available ? Theme.text : Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.55)
+        color: root.available ? Theme.text : Qt.alpha(Theme.subtext, 0.55)
         font.family: Theme.mono
         font.pixelSize: Math.max(13, Math.round(root.size * 0.18))
         font.weight: Font.Medium

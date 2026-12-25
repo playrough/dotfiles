@@ -64,7 +64,7 @@ Item {
         anchors.centerIn: parent
         visible: !root.hasImage
         text: "image"
-        color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.35)
+        color: Qt.alpha(Theme.subtext, 0.35)
         font.family: Theme.material
         font.pixelSize: 34
         renderType: Text.QtRendering

@@ -100,7 +100,7 @@ PanelWindow {
         radius: 12
         color: Qt.alpha(Theme.bg, .5)
         border.width: 1
-        border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35)
+        border.color: Qt.alpha(Theme.accent, 0.35)
         clip: true
         focus: Bluetooth.pairPromptActive && !root.needsInput
 
@@ -191,7 +191,7 @@ PanelWindow {
             Rectangle {
                 width: parent.width
                 height: 1
-                color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                color: Qt.alpha(Theme.accent, 0.18)
             }
 
             // ── device ──────────────────────────────────────────────
@@ -258,7 +258,7 @@ PanelWindow {
                 radius: 8
                 color: Qt.alpha(Theme.surface, .5)
                 border.width: 1
-                border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35)
+                border.color: Qt.alpha(Theme.accent, 0.35)
 
                 Column {
                     anchors.centerIn: parent
@@ -342,7 +342,7 @@ PanelWindow {
                 radius: 8
                 color: Qt.alpha(Theme.surface, .5)
                 border.width: 1
-                border.color: inputField.activeFocus ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.7) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.25)
+                border.color: inputField.activeFocus ? Qt.alpha(Theme.accent, 0.7) : Qt.alpha(Theme.accent, 0.25)
 
                 TextInput {
                     id: inputField
@@ -392,7 +392,7 @@ PanelWindow {
                     anchors.centerIn: parent
                     visible: inputField.text.length === 0
                     text: Bluetooth.pairPromptKind === "passkey" ? "0 – 999999" : "PIN"
-                    color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.55)
+                    color: Qt.alpha(Theme.subtext, 0.55)
                     font.family: Theme.mono
                     font.pixelSize: 12
                     renderType: Text.NativeRendering
@@ -409,9 +409,9 @@ PanelWindow {
                     width: root.isDisplay ? parent.width : (parent.width - 8) / 2
                     height: parent.height
                     radius: 7
-                    color: rejectMouse.containsMouse ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.16) : Qt.alpha(Theme.surface, .5)
+                    color: rejectMouse.containsMouse ? Qt.alpha(Theme.urgent, 0.16) : Qt.alpha(Theme.surface, .5)
                     border.width: 1
-                    border.color: rejectMouse.containsMouse ? Qt.rgba(Theme.urgent.r, Theme.urgent.g, Theme.urgent.b, 0.55) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.2)
+                    border.color: rejectMouse.containsMouse ? Qt.alpha(Theme.urgent, 0.55) : Qt.alpha(Theme.accent, 0.2)
 
                     Text {
                         anchors.centerIn: parent
@@ -437,9 +437,9 @@ PanelWindow {
                     height: parent.height
                     radius: 7
                     opacity: root.needsInput && inputField.text.length === 0 ? 0.45 : 1
-                    color: acceptMouse.containsMouse ? Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.28) : Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)
+                    color: acceptMouse.containsMouse ? Qt.alpha(Theme.accent, 0.28) : Qt.alpha(Theme.accent, 0.14)
                     border.width: 1
-                    border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.5)
+                    border.color: Qt.alpha(Theme.accent, 0.5)
 
                     Text {
                         anchors.centerIn: parent
@@ -467,7 +467,7 @@ PanelWindow {
                 text: root.isDisplay
                     ? "Esc · cancel pairing"
                     : (root.needsInput ? "Esc · cancel    Enter · confirm" : "Esc · reject    Enter · confirm")
-                color: Qt.rgba(Theme.subtext.r, Theme.subtext.g, Theme.subtext.b, 0.6)
+                color: Qt.alpha(Theme.subtext, 0.6)
                 font.family: Theme.mono
                 font.pixelSize: 9
                 renderType: Text.NativeRendering

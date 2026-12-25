@@ -189,7 +189,7 @@ Item {
             radius: 10
             color: Qt.alpha(Theme.surface, .5)
             border.width: 1
-            border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)
+            border.color: Qt.alpha(Theme.accent, 0.14)
             clip: true
 
             Column {
@@ -299,7 +299,7 @@ Item {
                         radius: 6
                         color: todayArea.containsMouse ? Theme.surfaceHigh : "transparent"
                         border.width: 1
-                        border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, todayArea.containsMouse ? 0.5 : 0.22)
+                        border.color: Qt.alpha(Theme.accent, todayArea.containsMouse ? 0.5 : 0.22)
 
                         Behavior on color {
                             ColorAnimation {
@@ -403,7 +403,7 @@ Item {
                                     return "transparent";
                                 }
                                 border.width: cell.isSelected && !cell.isToday ? 1 : 0
-                                border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.7)
+                                border.color: Qt.alpha(Theme.accent, 0.7)
 
                                 // Hover overlay: chỉ animate opacity, không animate color
                                 Rectangle {
@@ -464,7 +464,7 @@ Item {
             radius: 10
             color: Qt.alpha(Theme.surface, .5)
             border.width: 1
-            border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.14)
+            border.color: Qt.alpha(Theme.accent, 0.14)
             clip: true
 
             Column {
@@ -516,7 +516,7 @@ Item {
                 Rectangle {
                     width: parent.width
                     height: 1
-                    color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                    color: Qt.alpha(Theme.accent, 0.18)
                 }
 
                 Item {
@@ -547,9 +547,9 @@ Item {
                         width: selectedBadge.implicitWidth + 12
                         height: 16
                         radius: 4
-                        color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.16)
+                        color: Qt.alpha(Theme.accent, 0.16)
                         border.width: 1
-                        border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.4)
+                        border.color: Qt.alpha(Theme.accent, 0.4)
 
                         Text {
                             id: selectedBadge
@@ -633,7 +633,7 @@ Item {
                 Rectangle {
                     width: parent.width
                     height: 1
-                    color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.18)
+                    color: Qt.alpha(Theme.accent, 0.18)
                 }
 
                 Item {

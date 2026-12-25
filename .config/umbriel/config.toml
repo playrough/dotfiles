@@ -316,7 +316,6 @@ gap = 20
 
 [layout.scrolling]
 default_extent_fraction = 0.5
-center_focused = "always"
 
 # ==============================================================================
 # Window Rules

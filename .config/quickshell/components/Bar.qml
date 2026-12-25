@@ -32,8 +32,10 @@ PanelWindow {
 
     color: "transparent"
 
-    Component.onCompleted: if (bar.controller) bar.controller.registerBar(bar)
-    Component.onDestruction: if (bar.controller) bar.controller.unregisterBar(bar)
+    Component.onCompleted: if (bar.controller)
+        bar.controller.registerBar(bar)
+    Component.onDestruction: if (bar.controller)
+        bar.controller.unregisterBar(bar)
 
     onBarScreenChanged: {
         if (!bar.controller)
@@ -238,4 +240,3 @@ PanelWindow {
         }
     }
 }
-

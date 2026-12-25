@@ -96,10 +96,26 @@ PanelWindow {
         anchors.centerIn: parent
         width: 380
         height: col.implicitHeight + 40
+
+        Behavior on width {
+            NumberAnimation {
+                duration: Theme.anim
+                easing.type: Theme.easeOut
+            }
+        }
+
+        Behavior on height {
+            NumberAnimation {
+                duration: Theme.anim
+                easing.type: Theme.easeOut
+            }
+        }
+
         radius: 12
         color: Qt.alpha(Theme.bg, .5)
         border.width: 1
         border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35)
+        clip: true
         focus: Bluetooth.pairPromptActive && !root.needsInput
 
         Keys.onPressed: function (event) {

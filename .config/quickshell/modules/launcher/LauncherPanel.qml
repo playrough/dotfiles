@@ -294,19 +294,6 @@ PanelWindow {
         height: win.centered ? Math.min(win.height - 48, col.implicitHeight + 28) : Math.min(win.height - win.barBottom - 24, col.implicitHeight + 28)
         radius: 10
 
-        Behavior on width {
-            NumberAnimation {
-                duration: Theme.anim
-                easing.type: Theme.easeOut
-            }
-        }
-
-        Behavior on height {
-            NumberAnimation {
-                duration: Theme.anim
-                easing.type: Theme.easeOut
-            }
-        }
         color: Qt.alpha(Theme.bg, .5)
         border.width: 1
         border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35)
@@ -584,6 +571,14 @@ PanelWindow {
                 width: parent.width
                 height: win.gridHeight
                 clip: true
+
+                Behavior on height {
+                    enabled: win.open && win.reveal >= 0.999
+                    NumberAnimation {
+                        duration: Theme.anim
+                        easing.type: Theme.easeOut
+                    }
+                }
 
                 GridView {
                     id: launcherGrid

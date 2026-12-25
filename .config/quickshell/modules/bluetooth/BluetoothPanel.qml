@@ -37,6 +37,9 @@ PanelWindow {
     readonly property var devices: Bluetooth.devices
     readonly property bool usable: Bluetooth.available && Bluetooth.enabled && !Bluetooth.blocked
 
+    property bool closing: false
+    property real closeHeight: 0
+    property real closeListHeight: 0
     property real reveal: win.open ? 1 : 0
 
     function findDevice(addr) {
@@ -496,12 +499,18 @@ PanelWindow {
     }
 
     function close() {
-        if (win.open)
-            win.open = false;
+        if (!win.open)
+            return;
+        win.closeHeight = card.height;
+        win.closeListHeight = flick.height;
+        win.closing = true;
+        win.open = false;
     }
 
     onOpenChanged: {
         if (win.open) {
+            win.closing = false;
+            closeCleanupTimer.stop();
             win.focusSection = "list";
             win.drawerButton = 0;
             win.clampSelection();
@@ -514,20 +523,12 @@ PanelWindow {
                     card.forceActiveFocus();
             });
         } else {
-            win.expandedAddress = "";
-            win.confirmForgetAddress = "";
-            win.selectedIndex = -1;
-            win.drawerButton = 0;
-            win.focusSection = "list";
-            scanTimer.stop();
-            if (Bluetooth.enabled)
-                Bluetooth.setDiscovering(false);
-            if (!win.pairInProgress()) {
-                win.actionError = "";
-                win.clearPendingPair();
-                Bluetooth.pairTargetAddress = "";
-                Bluetooth.clearPairPrompt();
+            if (!win.closing) {
+                win.closeHeight = card.height;
+                win.closeListHeight = flick.height;
+                win.closing = true;
             }
+            closeCleanupTimer.restart();
         }
     }
 
@@ -579,6 +580,31 @@ PanelWindow {
         NumberAnimation {
             duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
             easing.type: Theme.easeOut
+        }
+    }
+
+    Timer {
+        id: closeCleanupTimer
+        interval: Theme.durPanelClose + 40
+        repeat: false
+        onTriggered: {
+            if (win.open)
+                return;
+            win.expandedAddress = "";
+            win.confirmForgetAddress = "";
+            win.selectedIndex = -1;
+            win.drawerButton = 0;
+            win.focusSection = "list";
+            scanTimer.stop();
+            if (Bluetooth.enabled)
+                Bluetooth.setDiscovering(false);
+            if (!win.pairInProgress()) {
+                win.actionError = "";
+                win.clearPendingPair();
+                Bluetooth.pairTargetAddress = "";
+                Bluetooth.clearPairPrompt();
+            }
+            win.closing = false;
         }
     }
 
@@ -720,22 +746,9 @@ PanelWindow {
         id: card
 
         width: win.panelWidth
-        height: win.centered ? Math.min(win.height - 48, col.implicitHeight + 24) : Math.min(win.height - win.barBottom - 24, col.implicitHeight + 24)
+        height: win.closing ? win.closeHeight : (win.centered ? Math.min(win.height - 48, col.implicitHeight + 24) : Math.min(win.height - win.barBottom - 24, col.implicitHeight + 24))
         radius: 10
 
-        Behavior on width {
-            NumberAnimation {
-                duration: Theme.anim
-                easing.type: Theme.easeOut
-            }
-        }
-
-        Behavior on height {
-            NumberAnimation {
-                duration: Theme.anim
-                easing.type: Theme.easeOut
-            }
-        }
         color: Qt.alpha(Theme.bg, .5)
         border.width: 1
         border.color: Qt.rgba(Theme.accent.r, Theme.accent.g, Theme.accent.b, 0.35)
@@ -1017,8 +1030,17 @@ PanelWindow {
             Flickable {
                 id: flick
                 width: parent.width
-                height: win.usable ? Math.min(listCol.implicitHeight, win.listCap) : 0
+                height: win.closing ? win.closeListHeight : (win.usable ? Math.min(listCol.implicitHeight, win.listCap) : 0)
                 visible: win.usable
+
+                Behavior on height {
+                    enabled: win.open && !win.closing && win.reveal >= 0.999
+                    NumberAnimation {
+                        duration: Theme.anim
+                        easing.type: Theme.easeOut
+                    }
+                }
+
                 contentWidth: width
                 contentHeight: listCol.implicitHeight
                 clip: true

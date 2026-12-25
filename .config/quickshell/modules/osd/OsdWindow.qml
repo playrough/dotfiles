@@ -35,20 +35,6 @@ PanelWindow {
         width: osd.implicitWidth + 28
         height: osd.implicitHeight + 10
 
-        Behavior on width {
-            NumberAnimation {
-                duration: Theme.anim
-                easing.type: Theme.easeOut
-            }
-        }
-
-        Behavior on height {
-            NumberAnimation {
-                duration: Theme.anim
-                easing.type: Theme.easeOut
-            }
-        }
-
         radius: height / 2.4
         color: Qt.alpha(Theme.bg, .5)
         border.width: 1

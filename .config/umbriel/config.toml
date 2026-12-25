@@ -28,7 +28,7 @@ WLR_NO_HARDWARE_CURSORS = "1"
 MOZ_ENABLE_WAYLAND = "1"
 
 [events]
-lid_close = "umbriel msg output-disable edp-1"
+lid_close = "qs -p /home/zxcv/Projects/nshell ipc call nshell lock; umbriel msg output-disable edp-1"
 lid_open = "umbriel msg output-enable edp-1"
 
 # ==============================================================================

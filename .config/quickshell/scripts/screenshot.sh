@@ -7,7 +7,7 @@ save_capture() {
     local save copy summary display_path source
 
     cleanup() {
-        if [[ -n "$tmp" && -f "$tmp" ]]; then
+        if [[ -n "${tmp:-}" && -f "${tmp:-}" ]]; then
             rm -f -- "$tmp"
         fi
     }
@@ -68,11 +68,19 @@ save_capture() {
         if [[ "$copied" == "true" ]]; then
             body+=" · copied to clipboard"
         fi
+
+        # Wait for the default action in the background so the screenshot
+        # pipeline can finish immediately.
+        (
+            action="$(notify-send -a "Screenshot" -i camera -A "default=Open with feh" --wait "$summary" "$body" 2>/dev/null || true)"
+            if [[ "$action" == "default" && -f "$file" ]]; then
+                setsid feh -B "#000000" --scale-down -- "$file" >/dev/null 2>&1 </dev/null &
+            fi
+        ) >/dev/null 2>&1 </dev/null &
     else
         body="Copied to clipboard"
+        notify-send -a "Screenshot" -i camera "$summary" "$body" >/dev/null 2>&1 || true
     fi
-
-    notify-send -a "Screenshot" -i camera "$summary" "$body" >/dev/null 2>&1 || true
 }
 
 if [[ "${1:-}" == "--pipe" ]]; then

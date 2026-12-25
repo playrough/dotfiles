@@ -270,7 +270,7 @@ PanelWindow {
                 id: briSlider
 
                 width: parent.width
-                height: 30
+                height: 10
                 enabled: Brightness.available
 
                 function applyAt(mx) {

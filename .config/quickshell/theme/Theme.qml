@@ -58,8 +58,9 @@ Singleton {
     readonly property int durReveal: 250
     readonly property int durPanel: 160
     readonly property int durPanelOpen: 140
-    readonly property int durPanelClose: 100
+    readonly property int durPanelClose: 220
     readonly property int easeOut: Easing.OutCubic
+    readonly property int easePanelClose: Easing.Linear
 
     // Motion curves.
     readonly property list<real> standard: [0.2, 0, 0, 1, 1, 1]

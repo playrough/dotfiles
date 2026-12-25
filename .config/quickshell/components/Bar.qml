@@ -47,7 +47,7 @@ PanelWindow {
 
     Behavior on implicitWidth {
         NumberAnimation {
-            duration: 180
+            duration: 80
             easing.type: Easing.OutCubic
         }
     }

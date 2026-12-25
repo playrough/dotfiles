@@ -52,7 +52,7 @@ min_workspaces = 3
 # ==============================================================================
 
 [appearance]
-border_width = 1
+border_width = 2
 outer_border_width = 0
 corner_radius = 6
 drag_opacity = 0.85

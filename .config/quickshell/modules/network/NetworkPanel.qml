@@ -1546,7 +1546,7 @@ PanelWindow {
                                             radius: 6
                                             color: forgetArea.containsMouse ? Qt.alpha(Theme.urgent, 0.22) : Qt.alpha(Theme.urgent, .1)
                                             border.width: 1
-                                            border.color: win.confirmForgetName === row.ssid ? Qt.alpha(Theme.urgent, 0.7) : (forgetButton.focused ? Qt.alpha(Theme.accent, 0.85) : Qt.alpha(Theme.urgent, 0.2))
+                                            border.color: win.confirmForgetName === row.ssid ? Qt.alpha(Theme.urgent, 0.7) : (forgetButton.focused ? Qt.alpha(Theme.urgent, 0.85) : Qt.alpha(Theme.urgent, 0.2))
 
                                             Text {
                                                 anchors.centerIn: parent

@@ -75,7 +75,7 @@ PanelWindow {
     readonly property int panelWidth: Math.min(860, Math.max(320, win.width - 24))
     readonly property int columns: win.panelWidth >= 760 ? 4 : (win.panelWidth >= 560 ? 3 : 2)
     readonly property int cellHeight: 126
-    readonly property int scrollGutter: 10
+    readonly property int scrollGutter: 5
     readonly property int scrollInset: 12
     readonly property int maxGridHeight: Math.max(126, Math.min(378, win.height - (win.centered ? 48 : win.barBottom) - 488))
 

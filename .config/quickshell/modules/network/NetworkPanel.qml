@@ -900,7 +900,7 @@ PanelWindow {
                     width: 40
                     height: 20
                     radius: 10
-                    color: Network.wifiEnabled ? Qt.alpha(Theme.accent, 0.22) : Theme.surface
+                    color: Network.wifiEnabled ? Qt.alpha(Theme.accent, 0.22) : Qt.alpha(Theme.surface, 0.22)
                     border.width: 1
                     border.color: Network.wifiEnabled ? Qt.alpha(Theme.accent, 0.7) : Qt.alpha(Theme.accent, 0.15)
                     opacity: Network.wifiHardwareEnabled ? 1 : 0.45
@@ -971,7 +971,7 @@ PanelWindow {
                         width: (parent.width - 4) / 2
                         height: parent.height
                         radius: 6
-                        color: !win.savedOnly ? Qt.alpha(Theme.accent, 0.16) : (availableTabArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5))
+                        color: !win.savedOnly ? Qt.alpha(Theme.accent, 0.16) : (availableTabArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .22))
                         border.width: 1
                         border.color: !win.savedOnly ? Qt.alpha(Theme.accent, 0.5) : Qt.alpha(Theme.accent, 0.14)
 
@@ -1002,7 +1002,7 @@ PanelWindow {
                         width: (parent.width - 4) / 2
                         height: parent.height
                         radius: 6
-                        color: win.savedOnly ? Qt.alpha(Theme.accent, 0.16) : (savedTabArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5))
+                        color: win.savedOnly ? Qt.alpha(Theme.accent, 0.16) : (savedTabArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .22))
                         border.width: 1
                         border.color: win.savedOnly ? Qt.alpha(Theme.accent, 0.5) : Qt.alpha(Theme.accent, 0.14)
 
@@ -1158,7 +1158,7 @@ PanelWindow {
                             width: (parent.width - 6) / 2
                             height: parent.height
                             radius: 6
-                            color: connectPasswordArea.enabled && connectPasswordArea.containsMouse ? Qt.alpha(Theme.accent, 0.26) : (connectPasswordArea.enabled ? Qt.alpha(Theme.accent, 0.16) : Qt.alpha(Theme.surfaceHigh, .5))
+                            color: connectPasswordArea.enabled && connectPasswordArea.containsMouse ? Qt.alpha(Theme.accent, 0.26) : (connectPasswordArea.enabled ? Qt.alpha(Theme.accent, 0.16) : Qt.alpha(Theme.surfaceHigh, .22))
                             border.width: 1
                             border.color: Qt.alpha(Theme.accent, connectPasswordArea.enabled ? 0.45 : 0.12)
                             opacity: connectPasswordArea.enabled ? 1 : 0.55
@@ -1186,7 +1186,7 @@ PanelWindow {
                             width: (parent.width - 6) / 2
                             height: parent.height
                             radius: 6
-                            color: cancelPasswordArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5)
+                            color: cancelPasswordArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .22) : Qt.alpha(Theme.surface, .22)
                             border.width: 1
                             border.color: Qt.alpha(Theme.accent, 0.2)
 
@@ -1270,7 +1270,7 @@ PanelWindow {
                             height: header.height + (row.expanded ? drawer.height + 8 : 0)
                             radius: 8
                             clip: true
-                            color: row.connected ? Qt.alpha(Theme.accent, 0.10) : (row.selected ? Qt.alpha(Theme.accent, 0.12) : (row.hovered ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5)))
+                            color: row.connected ? Qt.alpha(Theme.accent, 0.10) : (row.selected ? Qt.alpha(Theme.accent, 0.12) : (row.hovered ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .4)))
                             border.width: 1
                             border.color: row.selected ? Qt.alpha(Theme.accent, 0.8) : (row.connected ? Qt.alpha(Theme.accent, 0.5) : (row.hovered || row.expanded ? Qt.alpha(Theme.accent, 0.4) : Qt.alpha(Theme.accent, 0.14)))
 
@@ -1403,7 +1403,7 @@ PanelWindow {
                                     Rectangle {
                                         anchors.fill: parent
                                         radius: 6
-                                        color: chevronArea.containsMouse || row.expanded ? Qt.alpha(Theme.surfaceHigh, .5) : "transparent"
+                                        color: chevronArea.containsMouse || row.expanded ? Qt.alpha(Theme.surfaceHigh, .22) : "transparent"
                                         border.width: 1
                                         border.color: chevronArea.containsMouse || row.expanded ? Qt.alpha(Theme.accent, 0.45) : "transparent"
 

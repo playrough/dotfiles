@@ -215,7 +215,7 @@ PanelWindow {
                             width: tabContent.implicitWidth + 20
                             height: 24
                             radius: 6
-                            color: active ? Qt.alpha(Theme.accent, 0.16) : (tabMouse.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5))
+                            color: active ? Qt.alpha(Theme.accent, 0.16) : (tabMouse.containsMouse ? Qt.alpha(Theme.surfaceHigh, .22) : Qt.alpha(Theme.surface, .22))
                             border.width: 1
                             border.color: active ? Qt.alpha(Theme.accent, 0.5) : Qt.alpha(Theme.accent, 0.14)
 

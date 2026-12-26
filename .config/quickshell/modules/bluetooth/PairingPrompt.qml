@@ -409,7 +409,7 @@ PanelWindow {
                     width: root.isDisplay ? parent.width : (parent.width - 8) / 2
                     height: parent.height
                     radius: 7
-                    color: rejectMouse.containsMouse ? Qt.alpha(Theme.urgent, 0.16) : Qt.alpha(Theme.surface, .5)
+                    color: rejectMouse.containsMouse ? Qt.alpha(Theme.urgent, 0.16) : Qt.alpha(Theme.surface, .22)
                     border.width: 1
                     border.color: rejectMouse.containsMouse ? Qt.alpha(Theme.urgent, 0.55) : Qt.alpha(Theme.accent, 0.2)
 

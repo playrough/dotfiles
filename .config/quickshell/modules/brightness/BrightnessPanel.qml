@@ -296,7 +296,7 @@ PanelWindow {
                     width: (parent.width - 8) / 2
                     height: 28
                     radius: 6
-                    color: (downArea.containsMouse || downButton.focused) && Brightness.available ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5)
+                    color: (downArea.containsMouse || downButton.focused) && Brightness.available ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .22)
                     border.width: 1
                     border.color: (downButton.focused || downArea.containsMouse || Brightness.available) && Brightness.available ? Qt.alpha(Theme.accent, downButton.focused ? 0.8 : 0.35) : Qt.alpha(Theme.accent, 0.14)
                     opacity: Brightness.available ? 1 : 0.45
@@ -332,7 +332,7 @@ PanelWindow {
                     width: (parent.width - 8) / 2
                     height: 28
                     radius: 6
-                    color: (upArea.containsMouse || upButton.focused) && Brightness.available ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5)
+                    color: (upArea.containsMouse || upButton.focused) && Brightness.available ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .22)
                     border.width: 1
                     border.color: (upButton.focused || upArea.containsMouse || Brightness.available) && Brightness.available ? Qt.alpha(Theme.accent, upButton.focused ? 0.8 : 0.35) : Qt.alpha(Theme.accent, 0.14)
                     opacity: Brightness.available ? 1 : 0.45

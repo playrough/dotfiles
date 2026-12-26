@@ -498,7 +498,7 @@ PanelWindow {
                 width: parent.width
                 height: 28
                 radius: 6
-                color: Audio.muted ? Qt.alpha(Theme.accent, 0.14) : ((muteArea.containsMouse || muteButton.focused) ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5))
+                color: Audio.muted ? Qt.alpha(Theme.accent, 0.14) : ((muteArea.containsMouse || muteButton.focused) ? Qt.alpha(Theme.surfaceHigh, .22) : Qt.alpha(Theme.surface, .22))
                 border.width: 1
                 border.color: muteButton.focused ? Qt.alpha(Theme.accent, 0.8) : ((muteArea.containsMouse || Audio.muted) ? Qt.alpha(Theme.accent, 0.45) : Qt.alpha(Theme.accent, 0.14))
 
@@ -991,7 +991,7 @@ PanelWindow {
                 height: 28
                 radius: 6
                 visible: Audio.source !== null
-                color: Audio.micMuted ? Qt.alpha(Theme.accent, 0.14) : ((micMuteArea.containsMouse || micMuteButton.focused) ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5))
+                color: Audio.micMuted ? Qt.alpha(Theme.accent, 0.14) : ((micMuteArea.containsMouse || micMuteButton.focused) ? Qt.alpha(Theme.surfaceHigh, .22) : Qt.alpha(Theme.surface, .22))
                 border.width: 1
                 border.color: micMuteButton.focused ? Qt.alpha(Theme.accent, 0.8) : ((micMuteArea.containsMouse || Audio.micMuted) ? Qt.alpha(Theme.accent, 0.45) : Qt.alpha(Theme.accent, 0.14))
 

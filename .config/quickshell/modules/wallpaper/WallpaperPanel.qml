@@ -75,6 +75,8 @@ PanelWindow {
     readonly property int panelWidth: Math.min(860, Math.max(320, win.width - 24))
     readonly property int columns: win.panelWidth >= 760 ? 4 : (win.panelWidth >= 560 ? 3 : 2)
     readonly property int cellHeight: 126
+    readonly property int scrollGutter: 10
+    readonly property int scrollInset: 12
     readonly property int maxGridHeight: Math.max(126, Math.min(378, win.height - (win.centered ? 48 : win.barBottom) - 488))
 
     readonly property var results: {
@@ -771,10 +773,12 @@ PanelWindow {
                 Row {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
+                    height: 26
                     spacing: 6
 
                     // status pill
                     Rectangle {
+                        anchors.verticalCenter: parent.verticalCenter
                         width: statusRow.implicitWidth + 16
                         height: 22
                         radius: 11
@@ -832,6 +836,7 @@ PanelWindow {
 
                     // search filter
                     Rectangle {
+                        anchors.verticalCenter: parent.verticalCenter
                         width: 190
                         height: 26
                         radius: 6
@@ -900,6 +905,7 @@ PanelWindow {
 
                     // refresh library
                     Item {
+                        anchors.verticalCenter: parent.verticalCenter
                         width: 26
                         height: 26
 
@@ -929,6 +935,7 @@ PanelWindow {
 
                     // close
                     Item {
+                        anchors.verticalCenter: parent.verticalCenter
                         width: 22
                         height: 22
 
@@ -1264,7 +1271,7 @@ PanelWindow {
                             height: 32
                             radius: 7
                             readonly property bool focused: win.navigationMode && win.focusSection === "current" && win.currentButton === 1
-                            color: (randomMouse.containsMouse || focused) ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.bg, .5)
+                            color: (randomMouse.containsMouse || focused) ? Qt.alpha(Theme.surfaceHigh, .22) : Qt.alpha(Theme.bg, .5)
                             border.width: 1
                             border.color: (randomMouse.containsMouse || focused) ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, 0.2)
 
@@ -1413,7 +1420,7 @@ PanelWindow {
                                 width: Math.min(128, Math.max(48, Math.floor((sourceRow.width - sourceRow.spacing * Math.max(0, win.selectedSourceColors.length - 1)) / Math.max(1, win.selectedSourceColors.length))))
                                 height: 38
                                 radius: 8
-                                color: sourceSwatch.selected ? Qt.alpha(Theme.accent, 0.16) : (sourceSwatch.hovered ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.bg, .5))
+                                color: sourceSwatch.selected ? Qt.alpha(Theme.accent, 0.16) : (sourceSwatch.hovered ? Qt.alpha(Theme.surfaceHigh, .22) : Qt.alpha(Theme.bg, .5))
                                 border.width: sourceSwatch.selected ? 2 : 1
                                 border.color: sourceSwatch.selected ? Theme.accent : (sourceSwatch.hovered ? Qt.alpha(Theme.accent, 0.5) : Qt.alpha(Theme.accent, 0.18))
                                 scale: sourceSwatch.hovered ? 1.03 : 1.0
@@ -1578,7 +1585,7 @@ PanelWindow {
                             height: 24
                             radius: 6
                             readonly property bool focused: win.navigationMode && win.focusSection === "scheme"
-                            color: win.schemeMenuOpen || schemeMouse.containsMouse || focused ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.bg, .5)
+                            color: win.schemeMenuOpen || schemeMouse.containsMouse || focused ? Qt.alpha(Theme.surfaceHigh, .22) : Qt.alpha(Theme.bg, .5)
                             border.width: 1
                             border.color: focused || win.schemeMenuOpen ? Qt.alpha(Theme.accent, 0.55) : (schemeMouse.containsMouse ? Qt.alpha(Theme.accent, 0.35) : Qt.alpha(Theme.accent, 0.2))
 
@@ -1668,7 +1675,7 @@ PanelWindow {
                                         width: (schemeGrid.width - schemeGrid.spacing) / 2
                                         height: 24
                                         radius: 5
-                                        color: schemeItem.selected ? Qt.alpha(Theme.accent, 0.16) : (schemeItem.hovered ? Qt.alpha(Theme.surfaceHigh, .5) : "transparent")
+                                        color: schemeItem.selected ? Qt.alpha(Theme.accent, 0.16) : (schemeItem.hovered ? Qt.alpha(Theme.surfaceHigh, .22) : "transparent")
                                         border.width: schemeItem.selected || schemeItem.focused ? 1 : 0
                                         border.color: schemeItem.focused ? Qt.alpha(Theme.accent, 0.85) : (schemeItem.selected ? Qt.alpha(Theme.accent, 0.45) : "transparent")
 
@@ -1793,6 +1800,7 @@ PanelWindow {
                     GridView {
                         id: wallGrid
                         anchors.fill: parent
+                        anchors.rightMargin: win.scrollGutter
                         cellWidth: width / win.columns
                         cellHeight: win.cellHeight
                         clip: true
@@ -2050,13 +2058,15 @@ PanelWindow {
 
                     // thin scroll indicator when the grid overflows
                     Rectangle {
+                        readonly property real trackHeight: Math.max(1, wallGrid.height - win.scrollInset * 2)
+
                         visible: wallGrid.contentHeight > wallGrid.height + 1
                         width: 3
                         radius: 1.5
-                        color: Qt.alpha(Theme.accent, 0.45)
-                        height: Math.max(24, wallGrid.height * wallGrid.height / Math.max(1, wallGrid.contentHeight))
+                        color: Qt.alpha(Theme.accent, 0.7)
+                        height: Math.min(trackHeight, Math.max(24, trackHeight * wallGrid.height / Math.max(1, wallGrid.contentHeight)))
                         x: parent.width - 5
-                        y: (wallGrid.height - height) * Math.max(0, Math.min(1, wallGrid.contentY / Math.max(1, wallGrid.contentHeight - wallGrid.height)))
+                        y: win.scrollInset + (trackHeight - height) * Math.max(0, Math.min(1, wallGrid.contentY / Math.max(1, wallGrid.contentHeight - wallGrid.height)))
                     }
 
                     // empty / loading state

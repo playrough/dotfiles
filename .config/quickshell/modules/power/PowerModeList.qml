@@ -79,7 +79,7 @@ Column {
             width: root.width
             height: 34
             radius: 6
-            color: modeTile.active ? Qt.alpha(Theme.accent, 0.14) : (modeTile.hovered ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5))
+            color: modeTile.active ? Qt.alpha(Theme.accent, 0.14) : (modeTile.hovered ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .22))
             border.width: 1
             border.color: modeTile.focused ? Qt.alpha(Theme.accent, 0.8) : ((modeTile.active || modeTile.hovered) ? Qt.alpha(Theme.accent, 0.45) : Qt.alpha(Theme.accent, 0.14))
             opacity: modeTile.modeAvailable ? 1 : 0.45

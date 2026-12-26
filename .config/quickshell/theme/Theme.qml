@@ -52,7 +52,7 @@ Singleton {
     readonly property int smallSize: 9
 
     // ── motion (QS Bar's measured envelopes) ─────────────────────────────
-    readonly property int durHover: 140
+    readonly property int durHover: 120
     readonly property int durTooltip: 320
     readonly property int durPill: 200
     readonly property int durReveal: 250

@@ -935,7 +935,7 @@ PanelWindow {
                     height: 20
                     radius: 10
                     readonly property bool focused: win.focusSection === "power"
-                    color: Bluetooth.enabled ? Qt.alpha(Theme.accent, 0.22) : Theme.surface
+                    color: Bluetooth.enabled ? Qt.alpha(Theme.accent, 0.22) : Qt.alpha(Theme.surface, 0.22)
                     border.width: 1
                     border.color: focused ? Qt.alpha(Theme.accent, 0.85) : (Bluetooth.enabled ? Qt.alpha(Theme.accent, 0.7) : Qt.alpha(Theme.accent, 0.15))
                     opacity: !Bluetooth.available || Bluetooth.blocked ? 0.45 : 1
@@ -1220,7 +1220,7 @@ PanelWindow {
                                     Rectangle {
                                         anchors.fill: parent
                                         radius: 6
-                                        color: chevronArea.containsMouse || row.expanded ? Qt.alpha(Theme.surfaceHigh, .5) : "transparent"
+                                        color: chevronArea.containsMouse || row.expanded ? Qt.alpha(Theme.surfaceHigh, .22) : "transparent"
                                         border.width: 1
                                         border.color: chevronArea.containsMouse || row.expanded ? Qt.alpha(Theme.accent, 0.45) : "transparent"
 

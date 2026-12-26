@@ -566,7 +566,7 @@ PanelWindow {
                 visible: win.history.length > 0
                 radius: 6
                 readonly property bool focused: win.clearFocused && win.history.length > 0
-                color: (clearArea.containsMouse || focused) ? Qt.alpha(Theme.urgent, 0) : Qt.alpha(Theme.surface, 0.5)
+                color: (clearArea.containsMouse || focused) ? Qt.alpha(Theme.urgent, 0) : Qt.alpha(Theme.surface, 0.22)
                 border.width: 1
                 border.color: focused ? Qt.alpha(Theme.urgent, 0.75) : (clearArea.containsMouse ? Qt.alpha(Theme.urgent, 0.45) : Qt.alpha(Theme.accent, 0.16))
 

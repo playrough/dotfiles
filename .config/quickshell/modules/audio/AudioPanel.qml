@@ -451,16 +451,7 @@ PanelWindow {
                 id: volSlider
 
                 width: parent.width
-                height: 30
-
-                readonly property real shownPct: Audio.muted ? 0 : Math.max(0, Math.min(100, Audio.volume))
-
-                function applyAt(mx) {
-                    var pct = Math.max(0, Math.min(100, Math.round(mx / volSlider.width * 100)));
-                    if (Audio.muted && pct > 0)
-                        Audio.toggleMute();
-                    Audio.setVolume(pct);
-                }
+                height: 36
 
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -479,43 +470,24 @@ PanelWindow {
                     }
                 }
 
-                Rectangle {
-                    id: volTrack
-
+                QuickSlider {
+                    anchors.left: parent.left
+                    anchors.right: parent.right
                     anchors.bottom: parent.bottom
-                    width: parent.width
-                    height: 8
-                    radius: 4
-                    color: Qt.alpha(Theme.accent, .14)
-                    border.width: 1
-                    border.color: win.focusSection === "output" && win.focusControl === "slider" ? Qt.alpha(Theme.accent, 0.65) : Qt.alpha(Theme.accent, 0.14)
+                    height: implicitHeight
+                    value: Math.max(0, Math.min(100, Audio.volume)) / 100
+                    dimmed: Audio.muted
+                    focused: win.focusSection === "output" && win.focusControl === "slider"
 
-                    Rectangle {
-                        width: parent.width * volSlider.shownPct / 100
-                        height: parent.height
-                        radius: parent.radius
-                        color: Audio.muted ? Theme.muted : Theme.accent
+                    onMoved: function (fraction) {
+                        var pct = Math.round(fraction * 100);
+                        if (Audio.muted && pct > 0)
+                            Audio.toggleMute();
+                        Audio.setVolume(pct);
+                    }
 
-                        Behavior on width {
-                            NumberAnimation {
-                                duration: 90
-                            }
-                        }
-                    }
-                }
-
-                MouseArea {
-                    anchors.fill: parent
-                    cursorShape: Qt.PointingHandCursor
-                    onPressed: function (m) {
-                        volSlider.applyAt(m.x);
-                    }
-                    onPositionChanged: function (m) {
-                        if (pressed)
-                            volSlider.applyAt(m.x);
-                    }
-                    onWheel: function (w) {
-                        Audio.changeVolume(w.angleDelta.y > 0 ? 5 : -5);
+                    onWheeled: function (direction) {
+                        Audio.changeVolume(direction * 5);
                     }
                 }
             }
@@ -729,7 +701,7 @@ PanelWindow {
                             }
 
                             width: appsCol.width
-                            height: 32
+                            height: 34
 
                             Rectangle {
                                 anchors.fill: parent
@@ -798,38 +770,23 @@ PanelWindow {
                                 }
                             }
 
-                            Rectangle {
-                                id: appTrack
-
+                            QuickSlider {
                                 anchors.left: parent.left
                                 anchors.right: parent.right
+                                anchors.leftMargin: 2
+                                anchors.rightMargin: 2
                                 anchors.bottom: parent.bottom
-                                height: 8
-                                radius: 4
-                                color: Theme.surfaceHigh
+                                height: implicitHeight
+                                value: Math.max(0, Math.min(100, appRow.nodeVol)) / 100
+                                dimmed: appRow.appMuted
+                                focused: appRow.focused
 
-                                Rectangle {
-                                    width: parent.width * appRow.nodeVol / 100
-                                    height: parent.height
-                                    radius: parent.radius
-                                    color: appRow.appMuted ? Qt.alpha(Theme.accent, 0.4) : Theme.accent
+                                onMoved: function (fraction) {
+                                    appRow.applyVol(Math.round(fraction * 100));
                                 }
 
-                                MouseArea {
-                                    anchors.fill: parent
-                                    anchors.topMargin: -8
-                                    anchors.bottomMargin: -4
-                                    cursorShape: Qt.PointingHandCursor
-                                    onPressed: function (m) {
-                                        appRow.applyVol(Math.round(m.x / appTrack.width * 100));
-                                    }
-                                    onPositionChanged: function (m) {
-                                        if (pressed)
-                                            appRow.applyVol(Math.round(m.x / appTrack.width * 100));
-                                    }
-                                    onWheel: function (w) {
-                                        appRow.applyVol(appRow.nodeVol + (w.angleDelta.y > 0 ? 5 : -5));
-                                    }
+                                onWheeled: function (direction) {
+                                    appRow.applyVol(appRow.nodeVol + direction * 5);
                                 }
                             }
                         }
@@ -991,17 +948,8 @@ PanelWindow {
                 id: micSlider
 
                 width: parent.width
-                height: 30
+                height: 36
                 visible: Audio.source !== null
-
-                readonly property real shownPct: Audio.micMuted ? 0 : Math.max(0, Math.min(100, Audio.micVolume))
-
-                function applyAt(mx) {
-                    var pct = Math.max(0, Math.min(100, Math.round(mx / micSlider.width * 100)));
-                    if (Audio.micMuted && pct > 0)
-                        Audio.toggleMicMute();
-                    Audio.setMicVolume(pct);
-                }
 
                 Text {
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -1014,43 +962,24 @@ PanelWindow {
                     renderType: Text.NativeRendering
                 }
 
-                Rectangle {
-                    id: micTrack
-
+                QuickSlider {
+                    anchors.left: parent.left
+                    anchors.right: parent.right
                     anchors.bottom: parent.bottom
-                    width: parent.width
-                    height: 8
-                    radius: 4
-                    color: Qt.alpha(Theme.accent, .14)
-                    border.width: 1
-                    border.color: win.focusSection === "input" && win.focusControl === "slider" ? Qt.alpha(Theme.accent, 0.65) : Qt.alpha(Theme.accent, 0.14)
+                    height: implicitHeight
+                    value: Math.max(0, Math.min(100, Audio.micVolume)) / 100
+                    dimmed: Audio.micMuted
+                    focused: win.focusSection === "input" && win.focusControl === "slider"
 
-                    Rectangle {
-                        width: parent.width * micSlider.shownPct / 100
-                        height: parent.height
-                        radius: parent.radius
-                        color: Audio.micMuted ? Theme.muted : Theme.accent
+                    onMoved: function (fraction) {
+                        var pct = Math.round(fraction * 100);
+                        if (Audio.micMuted && pct > 0)
+                            Audio.toggleMicMute();
+                        Audio.setMicVolume(pct);
+                    }
 
-                        Behavior on width {
-                            NumberAnimation {
-                                duration: 90
-                            }
-                        }
-                    }
-                }
-
-                MouseArea {
-                    anchors.fill: parent
-                    cursorShape: Qt.PointingHandCursor
-                    onPressed: function (m) {
-                        micSlider.applyAt(m.x);
-                    }
-                    onPositionChanged: function (m) {
-                        if (pressed)
-                            micSlider.applyAt(m.x);
-                    }
-                    onWheel: function (w) {
-                        Audio.changeMicVolume(w.angleDelta.y > 0 ? 5 : -5);
+                    onWheeled: function (direction) {
+                        Audio.changeMicVolume(direction * 5);
                     }
                 }
             }

@@ -355,65 +355,23 @@ Item {
                 height: 34
                 visible: root.active
 
-                Rectangle {
-                    id: seekTrack
+                QuickSlider {
+                    id: seekSlider
 
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.top: parent.top
-                    anchors.topMargin: 4
-                    height: 4
-                    radius: 2
-                    color: Qt.alpha(Theme.subtext, 0.22)
-
-                    Rectangle {
-                        width: seekTrack.width * root.progress
-                        height: parent.height
-                        radius: parent.radius
-                        color: Theme.accent
-
-                        Behavior on width {
-                            NumberAnimation {
-                                duration: seekArea.pressed ? 0 : 250
-                                easing.type: Easing.OutCubic
-                            }
-                        }
-                    }
-
-                    Rectangle {
-                        x: seekTrack.width * root.progress - width / 2
-                        anchors.verticalCenter: parent.verticalCenter
-                        width: seekArea.containsMouse || seekArea.pressed ? 10 : 0
-                        height: width
-                        radius: width / 2
-                        color: Theme.accent
-                        visible: root.curLen > 0
-
-                        Behavior on width {
-                            NumberAnimation {
-                                duration: 120
-                                easing.type: Easing.OutCubic
-                            }
-                        }
-                    }
-                }
-
-                MouseArea {
-                    id: seekArea
-
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.top: parent.top
-                    height: 14
-                    hoverEnabled: true
+                    height: implicitHeight
+                    variant: "seek"
+                    value: root.progress
                     enabled: root.player ? root.player.canSeek : false
-                    cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
-                    onPressed: function (mouse) {
-                        root.seekTo(mouse.x / width);
-                    }
-                    onPositionChanged: function (mouse) {
-                        if (pressed)
-                            root.seekTo(mouse.x / width);
+                    dimmed: !(root.player ? root.player.canSeek : false)
+                    showKnob: root.curLen > 0
+                    trackColor: Qt.alpha(Theme.subtext, 0.22)
+                    trackHeight: 4
+
+                    onMoved: function (fraction) {
+                        root.seekTo(fraction);
                     }
                 }
 

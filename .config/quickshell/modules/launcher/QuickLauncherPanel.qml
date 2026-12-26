@@ -862,7 +862,7 @@ PanelWindow {
                                     text: "TERMINAL"
                                     color: Theme.accent
                                     font.family: Theme.mono
-                                    font.pixelSize: 8
+                                    font.pixelSize: 9
                                     font.bold: true
                                     font.letterSpacing: 0.6
                                     renderType: Text.NativeRendering

@@ -259,53 +259,22 @@ PanelWindow {
                 id: briSlider
 
                 width: parent.width
-                height: 10
+                height: 18
                 enabled: Brightness.available
 
-                function applyAt(mx) {
-                    var pct = Math.max(1, Math.min(100, Math.round(mx / briSlider.width * 100)));
-                    Brightness.setPercent(pct);
-                }
-
-                Rectangle {
-                    id: track
-
-                    anchors.bottom: parent.bottom
-                    width: parent.width
-                    height: 8
-                    radius: 4
-                    color: Qt.alpha(Theme.accent, .14)
-                    border.width: 1
-                    border.color: win.focusTarget === "slider" ? Qt.alpha(Theme.accent, 0.65) : Qt.alpha(Theme.accent, 0.14)
-
-                    Rectangle {
-                        width: parent.width * Brightness.percent / 100
-                        height: parent.height
-                        radius: parent.radius
-                        color: Brightness.available ? Theme.accent : Theme.muted
-
-                        Behavior on width {
-                            NumberAnimation {
-                                duration: 100
-                                easing.type: Easing.OutCubic
-                            }
-                        }
-                    }
-                }
-
-                MouseArea {
+                QuickSlider {
                     anchors.fill: parent
-                    enabled: Brightness.available
-                    cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
-                    onPressed: function (m) {
-                        briSlider.applyAt(m.x);
+                    variant: "brightness"
+                    value: Math.max(0, Math.min(100, Brightness.percent)) / 100
+                    dimmed: !Brightness.available
+                    focused: win.focusTarget === "slider"
+
+                    onMoved: function (fraction) {
+                        Brightness.setPercent(Math.max(1, Math.min(100, Math.round(fraction * 100))));
                     }
-                    onPositionChanged: function (m) {
-                        if (pressed)
-                            briSlider.applyAt(m.x);
-                    }
-                    onWheel: function (w) {
-                        Brightness.step(w.angleDelta.y > 0 ? 1 : -1);
+
+                    onWheeled: function (direction) {
+                        Brightness.step(direction);
                     }
                 }
             }

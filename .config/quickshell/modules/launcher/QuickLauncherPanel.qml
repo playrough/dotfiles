@@ -381,14 +381,6 @@ PanelWindow {
         }
     }
 
-    // Scrim: light darkening only, matching the sharp desktop behind the
-    // QuickShellUA palette rather than blurring the whole screen.
-    // Rectangle {
-    //     anchors.fill: parent
-    //     color: "#000000"
-    //     opacity: 0.30 * win.reveal
-    // }
-
     MouseArea {
         anchors.fill: parent
         onClicked: if (win.open)
@@ -599,7 +591,7 @@ PanelWindow {
                                 text: chip.modelData.label
                                 color: chip.active ? Theme.accent : Theme.subtext
                                 font.family: Theme.mono
-                                font.pixelSize: 10
+                                font.pixelSize: 11
                                 font.bold: chip.active
                                 font.letterSpacing: 0.5
                                 renderType: Text.NativeRendering

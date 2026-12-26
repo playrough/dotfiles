@@ -462,7 +462,7 @@ ShellRoot {
         id: dashboardPanel
     }
 
-    LauncherPanel {
+    QuickLauncherPanel {
         id: launcherPanel
     }
 

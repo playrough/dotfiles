@@ -302,7 +302,7 @@ PanelWindow {
     Behavior on reveal {
         NumberAnimation {
             duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: win.open ? Theme.easeOut : Theme.easePanelClose
+            easing.type: Theme.easeOut
         }
     }
 
@@ -359,11 +359,13 @@ PanelWindow {
         border.width: 1
         border.color: Qt.alpha(Theme.accent, 0.35)
         opacity: win.reveal
+        scale: Theme.panelScaleFrom + (1 - Theme.panelScaleFrom) * win.reveal
+        transformOrigin: Item.Center
         focus: win.open
         clip: true
 
         x: win.centered ? Math.round((win.width - width) / 2) : Math.round(Math.max(6, Math.min(win.width - width - 6, win.barOffsetX + win.anchorX - width / 2)))
-        y: win.centered ? Math.round((win.height - height) / 2) + 4 * (1 - win.reveal) : Math.round(win.barBottom + 8 + 4 * (1 - win.reveal))
+        y: win.centered ? Math.round((win.height - height) / 2) + Theme.panelSlide * (1 - win.reveal) : Math.round(win.barBottom + 8 + Theme.panelSlide * (1 - win.reveal))
 
         Keys.onPressed: function (event) {
             if (win.handleKey(event))

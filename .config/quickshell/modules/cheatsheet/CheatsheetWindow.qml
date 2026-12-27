@@ -1051,7 +1051,7 @@ FloatingWindow {
                                     anchors.top: parent.top
                                     anchors.leftMargin: 14
                                     anchors.rightMargin: 14
-                                    anchors.topMargin: -1
+                                    // anchors.topMargin: -1
                                     height: 4
                                     radius: 2
                                     color: Qt.alpha(cat.tint, 0.32)

@@ -624,6 +624,7 @@ PanelWindow {
                 ListView {
                     id: resultList
                     anchors.fill: parent
+                    anchors.rightMargin: 5
                     model: win.rows
                     spacing: 1
                     clip: true

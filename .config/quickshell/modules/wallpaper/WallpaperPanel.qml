@@ -2114,97 +2114,17 @@ PanelWindow {
                 width: parent.width
                 height: 20
 
-                Row {
+                Text {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
-                    spacing: 12
-
-                    Repeater {
-                        model: [
-                            {
-                                key: "esc",
-                                label: "close"
-                            },
-                            {
-                                key: "tab",
-                                label: "section"
-                            },
-                            {
-                                key: "hjkl",
-                                label: "browse"
-                            },
-                            {
-                                key: "i /",
-                                label: "search"
-                            },
-                            {
-                                key: "enter",
-                                label: "apply"
-                            },
-                            {
-                                key: "w",
-                                label: "wallpapers"
-                            },
-                            {
-                                key: "o",
-                                label: "source colors"
-                            },
-                            {
-                                key: "s",
-                                label: "schemes"
-                            },
-                            {
-                                key: "c",
-                                label: "current"
-                            }
-
-                        ]
-
-                        delegate: Row {
-                            required property var modelData
-                            spacing: 5
-
-                            Rectangle {
-                                anchors.verticalCenter: parent.verticalCenter
-                                width: keyText.implicitWidth + 10
-                                height: 18
-                                radius: 4
-                                color: Theme.surface
-                                border.width: 1
-                                border.color: Qt.alpha(Theme.accent, 0.18)
-
-                                Text {
-                                    id: keyText
-                                    anchors.centerIn: parent
-                                    text: modelData.key
-                                    color: Theme.subtext
-                                    font.family: Theme.mono
-                                    font.pixelSize: 9
-                                    renderType: Text.NativeRendering
-                                }
-                            }
-
-                            Text {
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: modelData.label
-                                color: Qt.alpha(Theme.subtext, 0.75)
-                                font.family: Theme.mono
-                                font.pixelSize: 10
-                                renderType: Text.NativeRendering
-                            }
-                        }
-                    }
+                    horizontalAlignment: Text.AlignHCenter
+                    text: "esc close · tab section · hjkl browse · i / search · enter apply · w wallpapers · o source colors · s schemes · c current"
+                    color: Qt.alpha(Theme.subtext, 0.55)
+                    font.family: Theme.mono
+                    font.pixelSize: 9
+                    elide: Text.ElideRight
+                    renderType: Text.NativeRendering
                 }
-
-                // Text {
-                //     anchors.right: parent.right
-                //     anchors.verticalCenter: parent.verticalCenter
-                //     text: "awww random · matugen palette"
-                //     color: Qt.alpha(Theme.subtext, 0.6)
-                //     font.family: Theme.mono
-                //     font.pixelSize: 10
-                //     renderType: Text.NativeRendering
-                // }
             }
         }
     }

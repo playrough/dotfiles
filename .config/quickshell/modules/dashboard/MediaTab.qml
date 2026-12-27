@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import qs.services
 import qs.components
 import qs.theme
@@ -663,6 +664,61 @@ Item {
                     font.pixelSize: 10
                     font.letterSpacing: 1
                     renderType: Text.NativeRendering
+                }
+
+                Rectangle {
+                    id: popOutButton
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: popOutRow.implicitWidth + 16
+                    height: 22
+                    radius: 6
+                    color: popOutArea.containsMouse ? Qt.alpha(Theme.accent, 0.18) : Qt.alpha(Theme.surface, 0.28)
+                    border.width: 1
+                    border.color: popOutArea.containsMouse ? Qt.alpha(Theme.accent, 0.5) : Qt.alpha(Theme.accent, 0.16)
+
+                    Behavior on color {
+                        ColorAnimation {
+                            duration: Theme.durHover
+                        }
+                    }
+                    Behavior on border.color {
+                        ColorAnimation {
+                            duration: Theme.durHover
+                        }
+                    }
+
+                    Row {
+                        id: popOutRow
+                        anchors.centerIn: parent
+                        spacing: 4
+
+                        IconText {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: "open_in_new"
+                            font.pixelSize: 12
+                            fill: 0
+                            color: popOutArea.containsMouse ? Theme.accent : Qt.alpha(Theme.subtext, 0.85)
+                        }
+
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: "POP OUT"
+                            color: popOutArea.containsMouse ? Theme.accent : Qt.alpha(Theme.subtext, 0.85)
+                            font.family: Theme.mono
+                            font.pixelSize: 9
+                            font.weight: Font.Medium
+                            font.letterSpacing: 0.8
+                            renderType: Text.NativeRendering
+                        }
+                    }
+
+                    MouseArea {
+                        id: popOutArea
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: Quickshell.execDetached(["qs", "ipc", "call", "nshell", "mediaVisualizerOpen"])
+                    }
                 }
             }
         }

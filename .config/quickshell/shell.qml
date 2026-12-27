@@ -19,6 +19,8 @@ import "modules/launcher"
 import "modules/wallpaper"
 import "modules/logout"
 import "modules/lock"
+import "modules/cheatsheet"
+import "modules/mediaview"
 
 ShellRoot {
     id: shell
@@ -474,6 +476,14 @@ ShellRoot {
         id: logoutPanel
     }
 
+    CheatsheetWindow {
+        id: cheatsheetWindow
+    }
+
+    MediaVisualizerWindow {
+        id: mediaVisualizerWindow
+    }
+
     Variants {
         model: Quickshell.screens
 
@@ -508,6 +518,30 @@ ShellRoot {
 
         function panelCloseAll(): void {
             panelController.closePanels("");
+        }
+
+        function cheatsheetToggle(): bool {
+            return cheatsheetWindow.toggle();
+        }
+
+        function cheatsheetOpen(): bool {
+            return cheatsheetWindow.openCheatsheet();
+        }
+
+        function cheatsheetClose(): bool {
+            return cheatsheetWindow.closeCheatsheet();
+        }
+
+        function mediaVisualizerToggle(): bool {
+            return mediaVisualizerWindow.toggle();
+        }
+
+        function mediaVisualizerOpen(): bool {
+            return mediaVisualizerWindow.openVisualizer();
+        }
+
+        function mediaVisualizerClose(): bool {
+            return mediaVisualizerWindow.closeVisualizer();
         }
 
         function volumeSet(percent: int): void {

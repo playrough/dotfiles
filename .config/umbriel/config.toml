@@ -117,7 +117,8 @@ tap = true
 "Mod+Escape" = "spawn qs ipc call nshell panelToggle session"
 
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
-"Mod+Shift+Slash" = { action = "cheatsheet-open", repeat = false }
+"Mod+Shift+Slash" = { action = "spawn qs ipc call nshell cheatsheetToggle", repeat = false }
+"Mod+Shift+M" = { action = "spawn qs ipc call nshell mediaVisualizerToggle", repeat = false }
 
 "Mod+Return" = { action = "spawn kitty", repeat = false }
 "Mod+E" = { action = "spawn kitty --class yazi-float yazi", repeat = false }
@@ -363,6 +364,20 @@ default_floating = true
 match.app_id = "^yazi-float$"
 default_floating = true
 default_floating_size_px = { width = 760, height = 360 }
+default_position = { x = 0, y = 0, anchor = "center" }
+
+# nshell keybind cheatsheet
+[[window_rule]]
+match.title = "^Keybind Cheatsheet$"
+default_floating = true
+default_floating_size_px = { width = 1160, height = 760 }
+default_position = { x = 0, y = 0, anchor = "center" }
+
+# nshell Now Playing visualizer
+[[window_rule]]
+match.title = "^Now Playing$"
+default_floating = true
+default_floating_size_px = { width = 1180, height = 760 }
 default_position = { x = 0, y = 0, anchor = "center" }
 
 # ==============================================================================

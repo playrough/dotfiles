@@ -661,7 +661,7 @@ FloatingWindow {
                                 text: "MOD = SUPER"
                                 color: Qt.alpha(Theme.accent, 0.9)
                                 font.family: Theme.mono
-                                font.pixelSize: 8
+                                font.pixelSize: 9
                                 font.weight: Font.Medium
                                 font.letterSpacing: 0.8
                                 renderType: Text.NativeRendering
@@ -939,7 +939,7 @@ FloatingWindow {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: modelData.icon
                                 font.pixelSize: 15
-                                fill: parent.active ? 1 : 0
+                                fill: 0
                                 color: parent.active ? Theme.accent : (parent.hovered ? Theme.text : Qt.alpha(Theme.subtext, 0.78))
 
                                 Behavior on color {
@@ -1052,7 +1052,8 @@ FloatingWindow {
                                     anchors.leftMargin: 14
                                     anchors.rightMargin: 14
                                     anchors.topMargin: -1
-                                    height: 1
+                                    height: 4
+                                    radius: 2
                                     color: Qt.alpha(cat.tint, 0.32)
                                 }
 

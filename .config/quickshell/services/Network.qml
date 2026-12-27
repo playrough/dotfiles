@@ -168,6 +168,46 @@ Singleton {
 
     property bool panelOpen: false
     property bool scanning: false
+    property string secretTargetSsid: ""
+    property string pendingSecretSsid: ""
+    property bool secretReported: false
+
+    signal savedPasswordResult(string ssid, string password, string error)
+
+    function firstSecretLine(text) {
+        var lines = String(text || "").replace(/\r/g, "").split("\n");
+        for (var i = 0; i < lines.length; i++) {
+            if (lines[i].length > 0)
+                return lines[i];
+        }
+        return "";
+    }
+
+    function startSecretFetch(ssid) {
+        var target = String(ssid || "");
+        if (target.length === 0)
+            return;
+
+        root.secretTargetSsid = target;
+        root.secretReported = false;
+        secretProc.command = ["nmcli", "-s", "-g", "802-11-wireless-security.psk,802-11-wireless-security.wep-key0,802-11-wireless-security.leap-password,802-1x.password", "connection", "show", "id", target];
+        secretProc.running = true;
+        secretTimeout.restart();
+    }
+
+    function fetchSavedPassword(ssid) {
+        var target = String(ssid || "");
+        if (target.length === 0)
+            return;
+
+        if (secretProc.running) {
+            root.pendingSecretSsid = target;
+            return;
+        }
+
+        root.pendingSecretSsid = "";
+        root.startSecretFetch(target);
+    }
 
     Process {
         id: addressProc
@@ -187,6 +227,58 @@ Singleton {
         onExited: function (exitCode, exitStatus) {
             if (root.interfaceName.length > 0 && addressProc.command[4] !== root.interfaceName)
                 addressRefresh.restart();
+        }
+    }
+
+    Process {
+        id: secretProc
+        command: []
+        running: false
+
+        stdout: StdioCollector {
+            id: secretOut
+            waitForEnd: true
+        }
+
+        stderr: SplitParser {
+            onRead: function (line) {}
+        }
+
+        onExited: function (exitCode, exitStatus) {
+            secretTimeout.stop();
+            if (root.secretTargetSsid === "")
+                return;
+
+            var ssid = root.secretTargetSsid;
+            root.secretTargetSsid = "";
+
+            if (!root.secretReported) {
+                var password = root.firstSecretLine(secretOut.text);
+                if (exitCode === 0 && password.length > 0)
+                    root.savedPasswordResult(ssid, password, "");
+                else if (exitCode !== 0)
+                    root.savedPasswordResult(ssid, "", "Could not read saved password");
+                else
+                    root.savedPasswordResult(ssid, "", "Password not available");
+            }
+
+            root.secretReported = false;
+            var next = root.pendingSecretSsid;
+            root.pendingSecretSsid = "";
+            if (next.length > 0)
+                root.startSecretFetch(next);
+        }
+    }
+
+    Timer {
+        id: secretTimeout
+        interval: 4000
+        repeat: false
+        onTriggered: {
+            if (!secretProc.running || root.secretTargetSsid === "" || root.secretReported)
+                return;
+            root.secretReported = true;
+            root.savedPasswordResult(root.secretTargetSsid, "", "Could not read saved password");
         }
     }
 

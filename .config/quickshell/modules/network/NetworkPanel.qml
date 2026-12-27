@@ -26,6 +26,11 @@ PanelWindow {
     property string passwordText: ""
     property string passwordError: ""
 
+    property string savedPasswordSsid: ""
+    property string savedPasswordValue: ""
+    property string savedPasswordError: ""
+    property bool savedPasswordLoading: false
+
     property int selectedIndex: -1
     property int drawerButton: 0
     property int drawerScrollTicks: 0
@@ -153,6 +158,7 @@ PanelWindow {
         win.passwordSsid = "";
         win.passwordText = "";
         win.passwordError = "";
+        win.clearSavedPassword();
 
         win.open = true;
         Network.panelOpened(true);
@@ -183,6 +189,38 @@ PanelWindow {
 
     function cancelPassword() {
         win.clearPassword();
+    }
+
+    function clearSavedPassword() {
+        win.savedPasswordSsid = "";
+        win.savedPasswordValue = "";
+        win.savedPasswordError = "";
+        win.savedPasswordLoading = false;
+    }
+
+    function toggleSavedPassword(net) {
+        if (!net || net.known !== true)
+            return;
+
+        var ssid = net.name || "";
+        if (win.savedPasswordSsid === ssid) {
+            win.clearSavedPassword();
+            return;
+        }
+
+        win.savedPasswordSsid = ssid;
+        win.savedPasswordValue = "";
+        win.savedPasswordError = "";
+        win.savedPasswordLoading = Network.needsPassword(net);
+
+        if (!Network.needsPassword(net))
+            return;
+
+        Network.fetchSavedPassword(ssid);
+        Qt.callLater(function () {
+            if (win.open && win.expandedName === ssid)
+                win.scheduleDrawerScroll();
+        });
     }
 
     function indexOfNetwork(net) {
@@ -249,6 +287,7 @@ PanelWindow {
         win.confirmForgetName = "";
         win.actionError = "";
         win.drawerButton = 0;
+        win.clearSavedPassword();
         win.selectedIndex = 0;
         Qt.callLater(function () {
             win.clampSelection();
@@ -270,6 +309,7 @@ PanelWindow {
         win.confirmForgetName = "";
         win.actionError = "";
         win.drawerButton = 0;
+        win.clearSavedPassword();
         Qt.callLater(win.ensureSelectedVisible);
     }
 
@@ -380,6 +420,14 @@ PanelWindow {
             win.enterPasswordFocus(true);
             return win.passwordSsid !== "";
         }
+        if (key === Qt.Key_E) {
+            var expandedNet = win.selectedNetwork();
+            if (expandedNet && expandedNet.known === true && win.expandedName === (expandedNet.name || "") && Network.needsPassword(expandedNet)) {
+                win.toggleSavedPassword(expandedNet);
+                return true;
+            }
+            return false;
+        }
         return false;
     }
 
@@ -457,6 +505,7 @@ PanelWindow {
         win.expandedName = win.expandedName === name ? "" : name;
         win.confirmForgetName = "";
         win.drawerButton = 0;
+        win.clearSavedPassword();
         if (win.expandedName !== "") {
             Qt.callLater(function () {
                 if (win.open && win.expandedName !== "")
@@ -478,6 +527,7 @@ PanelWindow {
         if (win.confirmForgetName === name) {
             win.confirmForgetName = "";
             win.expandedName = "";
+            win.clearSavedPassword();
             net.forget();
             return;
         }
@@ -509,6 +559,7 @@ PanelWindow {
                 win.closeListHeight = flick.height;
                 win.closing = true;
             }
+            win.clearSavedPassword();
             closeCleanupTimer.restart();
         }
     }
@@ -549,6 +600,23 @@ PanelWindow {
 
     Connections {
         target: Network
+        function onSavedPasswordResult(ssid, password, error) {
+            if (!win.open || win.savedPasswordSsid !== ssid)
+                return;
+
+            win.savedPasswordLoading = false;
+            if (error !== "") {
+                win.savedPasswordValue = "";
+                win.savedPasswordError = error;
+            } else {
+                win.savedPasswordValue = password;
+                win.savedPasswordError = "";
+            }
+            Qt.callLater(function () {
+                if (win.open && win.expandedName === ssid)
+                    win.scheduleDrawerScroll();
+            });
+        }
         function onWifiEnabledChanged() {
             if (!Network.wifiEnabled) {
                 win.expandedName = "";
@@ -559,6 +627,7 @@ PanelWindow {
                 win.pendingNetwork = null;
                 win.selectedIndex = -1;
                 win.drawerButton = 0;
+                win.clearSavedPassword();
             } else if (win.open) {
                 win.selectedIndex = 0;
                 Qt.callLater(win.ensureSelectedVisible);
@@ -604,6 +673,7 @@ PanelWindow {
             win.pendingSsid = "";
             win.selectedIndex = -1;
             win.drawerButton = 0;
+            win.clearSavedPassword();
             passwordInput.text = "";
             Network.panelOpened(false);
             win.closing = false;
@@ -1488,6 +1558,98 @@ PanelWindow {
                                         font.pixelSize: 10
                                         wrapMode: Text.Wrap
                                         renderType: Text.NativeRendering
+                                    }
+
+                                    Item {
+                                        id: passwordRow
+
+                                        visible: row.known
+                                        width: parent.width
+                                        height: visible ? Math.max(22, passwordValue.implicitHeight + 2) : 0
+
+                                        Text {
+                                            id: passwordLabel
+                                            anchors.left: parent.left
+                                            anchors.top: parent.top
+                                            anchors.topMargin: 3
+                                            text: "Password"
+                                            color: Theme.subtext
+                                            font.family: Theme.mono
+                                            font.pixelSize: 10
+                                            renderType: Text.NativeRendering
+                                        }
+
+                                        Text {
+                                            id: passwordValue
+                                            anchors.left: passwordLabel.right
+                                            anchors.leftMargin: 8
+                                            anchors.right: parent.right
+                                            anchors.rightMargin: passwordToggle.visible ? 30 : 0
+                                            anchors.top: parent.top
+                                            anchors.topMargin: 2
+                                            text: {
+                                                if (!Network.needsPassword(row.net))
+                                                    return "No password (open network)";
+                                                if (win.savedPasswordSsid !== row.ssid)
+                                                    return "••••••••";
+                                                if (win.savedPasswordLoading)
+                                                    return "Loading…";
+                                                if (win.savedPasswordError !== "")
+                                                    return win.savedPasswordError;
+                                                return win.savedPasswordValue;
+                                            }
+                                            color: win.savedPasswordSsid === row.ssid && win.savedPasswordError !== "" ? Theme.urgent : (win.savedPasswordSsid === row.ssid && !win.savedPasswordLoading ? Theme.text : Theme.subtext)
+                                            font.family: Theme.mono
+                                            font.pixelSize: 11
+                                            wrapMode: Text.WrapAnywhere
+                                            renderType: Text.NativeRendering
+                                        }
+
+                                        Item {
+                                            id: passwordToggle
+                                            anchors.right: parent.right
+                                            anchors.top: parent.top
+                                            width: 24
+                                            height: 22
+                                            visible: row.known && Network.needsPassword(row.net)
+
+                                            readonly property bool revealed: win.savedPasswordSsid === row.ssid
+
+                                            Rectangle {
+                                                anchors.fill: parent
+                                                radius: 6
+                                                color: passwordToggleArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .22) : "transparent"
+                                                border.width: 1
+                                                border.color: passwordToggleArea.containsMouse ? Qt.alpha(Theme.accent, 0.45) : "transparent"
+
+                                                Behavior on color {
+                                                    ColorAnimation {
+                                                        duration: Theme.durHover
+                                                    }
+                                                }
+                                            }
+
+                                            IconText {
+                                                anchors.centerIn: parent
+                                                text: passwordToggle.revealed ? "visibility_off" : "visibility"
+                                                font.pixelSize: 15
+                                                color: passwordToggleArea.containsMouse ? Theme.accent : Theme.subtext
+
+                                                Behavior on color {
+                                                    ColorAnimation {
+                                                        duration: Theme.durHover
+                                                    }
+                                                }
+                                            }
+
+                                            MouseArea {
+                                                id: passwordToggleArea
+                                                anchors.fill: parent
+                                                hoverEnabled: true
+                                                cursorShape: Qt.PointingHandCursor
+                                                onClicked: win.toggleSavedPassword(row.net)
+                                            }
+                                        }
                                     }
 
                                     Row {

@@ -963,11 +963,11 @@ PanelWindow {
                 }
             }
 
-            Rectangle {
-                width: parent.width
-                height: 1
-                color: Qt.alpha(Theme.accent, 0.18)
-            }
+            // Rectangle {
+            //     width: parent.width
+            //     height: 1
+            //     color: Qt.alpha(Theme.accent, 0.18)
+            // }
 
             // ── hero preview ────────────────────────────────────────
             Rectangle {
@@ -1709,11 +1709,11 @@ PanelWindow {
                 }
             }
 
-            Rectangle {
-                width: parent.width
-                height: 1
-                color: Qt.alpha(Theme.accent, 0.18)
-            }
+            // Rectangle {
+            //     width: parent.width
+            //     height: 1
+            //     color: Qt.alpha(Theme.accent, 0.18)
+            // }
 
             // ── library section ────────────────────────────────────
             Rectangle {

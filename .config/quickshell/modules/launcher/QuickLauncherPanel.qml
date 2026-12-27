@@ -935,15 +935,15 @@ PanelWindow {
             // ── Footer ─────────────────────────────────────────────
             Item {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 30
+                Layout.preferredHeight: 20
 
-                Rectangle {
-                    anchors.top: parent.top
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    height: 1
-                    color: Qt.alpha(Theme.accent, 0.16)
-                }
+                // Rectangle {
+                //     anchors.top: parent.top
+                //     anchors.left: parent.left
+                //     anchors.right: parent.right
+                //     height: 1
+                //     color: Qt.alpha(Theme.accent, 0.16)
+                // }
 
                 RowLayout {
                     anchors.fill: parent
@@ -955,7 +955,7 @@ PanelWindow {
                     Text {
                         Layout.fillWidth: true
                         text: win.statusMessage.length > 0 ? win.statusMessage : win.footerHint
-                        color: win.statusMessage.length > 0 ? Theme.urgent : Theme.subtext
+                        color: win.statusMessage.length > 0 ? Theme.urgent : Qt.alpha(Theme.subtext, 0.55)
                         font.family: Theme.mono
                         font.pixelSize: 9
                         elide: Text.ElideRight
@@ -970,7 +970,7 @@ PanelWindow {
 
                     Text {
                         text: win.categoryLabel(win.category) + " · " + win.resultCount
-                        color: Qt.alpha(Theme.subtext, 0.7)
+                        color: Qt.alpha(Theme.subtext, 0.55)
                         font.family: Theme.mono
                         font.pixelSize: 9
                         font.bold: true

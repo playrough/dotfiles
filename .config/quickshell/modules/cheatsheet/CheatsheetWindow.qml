@@ -876,6 +876,7 @@ FloatingWindow {
                 color: Qt.alpha(Theme.surface, 0.34)
                 border.width: 1
                 border.color: Qt.alpha(Theme.accent, 0.12)
+                clip: true
 
                 Column {
                     anchors.fill: parent

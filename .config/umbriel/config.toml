@@ -370,7 +370,7 @@ default_position = { x = 0, y = 0, anchor = "center" }
 [[window_rule]]
 match.title = "^Keybind Cheatsheet$"
 default_floating = true
-default_floating_size_px = { width = 1160, height = 760 }
+default_floating_size_px = { width = 1460, height = 760 }
 default_position = { x = 0, y = 0, anchor = "center" }
 
 # nshell Now Playing visualizer
@@ -418,3 +418,6 @@ blur_ignore_alpha = 0.05
 enabled = false
 delay_ms = 500
 action = "overview-open"
+
+[animation.layers]
+enabled = false

@@ -117,7 +117,7 @@ tap = true
 "Mod+Escape" = "spawn qs ipc call nshell panelToggle session"
 
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
-"Mod+Shift+Slash" = { action = "spawn qs ipc call nshell cheatsheetToggle", repeat = false }
+"Mod+Slash" = { action = "spawn qs ipc call nshell cheatsheetToggle", repeat = false }
 "Mod+Shift+M" = { action = "spawn qs ipc call nshell mediaVisualizerToggle", repeat = false }
 
 "Mod+Return" = { action = "spawn kitty", repeat = false }

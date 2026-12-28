@@ -394,7 +394,7 @@ PanelWindow {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Audio"
-                    color: Theme.text
+                    color: Theme.textSoft
                     font.family: Theme.mono
                     font.pixelSize: 14
                     font.letterSpacing: 2
@@ -412,7 +412,7 @@ PanelWindow {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: "close"
                         font.pixelSize: 14
-                        color: closeArea.containsMouse ? Theme.urgent : Theme.subtext
+                        color: closeArea.containsMouse ? Theme.urgent : Theme.subtextSoft
 
                         Behavior on color {
                             ColorAnimation {
@@ -440,7 +440,7 @@ PanelWindow {
             // ── output ──────────────────────────────────────────────
             Text {
                 text: "OUTPUT"
-                color: Theme.subtext
+                color: Theme.subtextSoft
                 font.family: Theme.mono
                 font.pixelSize: 10
                 font.letterSpacing: 1
@@ -511,7 +511,7 @@ PanelWindow {
                 Text {
                     anchors.centerIn: parent
                     text: Audio.muted ? "Unmute output" : "Mute output"
-                    color: (muteArea.containsMouse || Audio.muted || muteButton.focused) ? Theme.accent : Theme.subtext
+                    color: (muteArea.containsMouse || Audio.muted || muteButton.focused) ? Theme.accent : Theme.subtextSoft
                     font.family: Theme.mono
                     font.pixelSize: 12
                     renderType: Text.NativeRendering
@@ -530,7 +530,7 @@ PanelWindow {
             Text {
                 visible: Audio.outputChoices.length > 0
                 text: "OUTPUT DEVICE"
-                color: Theme.subtext
+                color: Theme.subtextSoft
                 font.family: Theme.mono
                 font.pixelSize: 10
                 font.letterSpacing: 1
@@ -589,7 +589,7 @@ PanelWindow {
                                 Text {
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: devTile.isDef ? "●" : "○"
-                                    color: devTile.isDef ? Theme.accent : Theme.subtext
+                                    color: devTile.isDef ? Theme.accent : Theme.subtextSoft
                                     font.family: Theme.mono
                                     font.pixelSize: 11
                                     renderType: Text.NativeRendering
@@ -599,7 +599,7 @@ PanelWindow {
                                     anchors.verticalCenter: parent.verticalCenter
                                     width: parent.width - 22
                                     text: devTile.modelData.label || Audio.label(devTile.modelData)
-                                    color: (devTile.isDef || devTile.hovered) ? Theme.accent : Theme.text
+                                    color: (devTile.isDef || devTile.hovered) ? Theme.accent : Theme.textSoft
                                     font.family: Theme.mono
                                     font.pixelSize: 12
                                     elide: Text.ElideRight
@@ -630,7 +630,7 @@ PanelWindow {
             Text {
                 visible: win.appGroups.length > 0
                 text: "APPS"
-                color: Theme.subtext
+                color: Theme.subtextSoft
                 font.family: Theme.mono
                 font.pixelSize: 10
                 font.letterSpacing: 1
@@ -743,7 +743,7 @@ PanelWindow {
                                 anchors.right: appPct.left
                                 anchors.rightMargin: 6
                                 text: appRow.nodes.length > 1 ? appRow.modelData.name + "  ×" + appRow.nodes.length : appRow.modelData.name
-                                color: appRow.appMuted ? Theme.subtext : Theme.text
+                                color: appRow.appMuted ? Theme.subtextSoft : Theme.textSoft
                                 font.family: Theme.mono
                                 font.pixelSize: 12
                                 elide: Text.ElideRight
@@ -757,7 +757,7 @@ PanelWindow {
                                 anchors.verticalCenter: appMute.verticalCenter
                                 anchors.verticalCenterOffset: 1
                                 text: appRow.nodeVol + "%"
-                                color: appRow.appMuted ? Theme.subtext : Theme.accent
+                                color: appRow.appMuted ? Theme.subtextSoft : Theme.accent
                                 font.family: Theme.mono
                                 font.pixelSize: 12
                                 font.weight: Font.Medium
@@ -803,7 +803,7 @@ PanelWindow {
 
             Text {
                 text: "INPUT"
-                color: Theme.subtext
+                color: Theme.subtextSoft
                 font.family: Theme.mono
                 font.pixelSize: 10
                 font.letterSpacing: 1
@@ -862,7 +862,7 @@ PanelWindow {
                                 Text {
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: inTile.isDef ? "●" : "○"
-                                    color: inTile.isDef ? Theme.accent : Theme.subtext
+                                    color: inTile.isDef ? Theme.accent : Theme.subtextSoft
                                     font.family: Theme.mono
                                     font.pixelSize: 11
                                     renderType: Text.NativeRendering
@@ -872,7 +872,7 @@ PanelWindow {
                                     anchors.verticalCenter: parent.verticalCenter
                                     width: parent.width - 22
                                     text: Audio.label(inTile.modelData)
-                                    color: (inTile.isDef || inTile.hovered) ? Theme.accent : Theme.text
+                                    color: (inTile.isDef || inTile.hovered) ? Theme.accent : Theme.textSoft
                                     font.family: Theme.mono
                                     font.pixelSize: 12
                                     elide: Text.ElideRight
@@ -901,7 +901,7 @@ PanelWindow {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Microphone"
-                    color: Theme.subtext
+                    color: Theme.subtextSoft
                     font.family: Theme.mono
                     font.pixelSize: 11
                     renderType: Text.NativeRendering
@@ -1004,7 +1004,7 @@ PanelWindow {
                 Text {
                     anchors.centerIn: parent
                     text: Audio.micMuted ? "Unmute mic" : "Mute mic"
-                    color: (micMuteArea.containsMouse || Audio.micMuted || micMuteButton.focused) ? Theme.accent : Theme.subtext
+                    color: (micMuteArea.containsMouse || Audio.micMuted || micMuteButton.focused) ? Theme.accent : Theme.subtextSoft
                     font.family: Theme.mono
                     font.pixelSize: 12
                     renderType: Text.NativeRendering

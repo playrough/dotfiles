@@ -81,7 +81,7 @@ Rectangle {
                 UiText {
                     id: appLabel
                     text: root.notificationData.appName || "Notification"
-                    color: Theme.subtext
+                    color: Theme.subtextSoft
                     font.pixelSize: 11
                     font.letterSpacing: 0.8
                     elide: Text.ElideRight
@@ -96,7 +96,7 @@ Rectangle {
 
                 UiText {
                     text: root.timeText
-                    color: Theme.subtext
+                    color: Theme.subtextSoft
                     font.pixelSize: 11
                     font.letterSpacing: 0.5
                 }
@@ -109,7 +109,9 @@ Rectangle {
                         anchors.centerIn: parent
                         text: "close"
                         font.pixelSize: 13
-                        color: closeArea.containsMouse ? Theme.text : Theme.muted
+                        color: closeArea.containsMouse
+                            ? (root.critical ? Theme.textSoft : Theme.urgent)
+                            : (root.critical ? Qt.alpha(Theme.urgent, 0.78) : Theme.subtextSoft)
 
                         Behavior on color {
                             ColorAnimation {
@@ -133,7 +135,7 @@ Rectangle {
             width: parent.width
             visible: text.length > 0
             text: root.notificationData.summary || ""
-            color: Theme.text
+            color: Theme.textSoft
             font.family: Theme.mono
             font.pixelSize: 14
             font.weight: Font.Medium
@@ -147,7 +149,7 @@ Rectangle {
             width: parent.width
             visible: text.length > 0
             text: root.notificationData.body || ""
-            color: Theme.subtext
+            color: Theme.subtextSoft
             font.family: Theme.mono
             font.pixelSize: 12
             lineHeight: 1.15

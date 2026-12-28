@@ -761,7 +761,7 @@ PanelWindow {
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         text: "WALLPAPER"
-                        color: Theme.text
+                        color: Theme.textSoft
                         font.family: Theme.mono
                         font.pixelSize: 14
                         font.letterSpacing: 2
@@ -857,7 +857,7 @@ PanelWindow {
                             anchors.verticalCenter: parent.verticalCenter
                             text: "search"
                             font.pixelSize: 13
-                            color: searchInput.activeFocus ? Theme.accent : Theme.subtext
+                            color: searchInput.activeFocus ? Theme.accent : Theme.subtextSoft
                         }
 
                         Text {
@@ -881,7 +881,7 @@ PanelWindow {
                             anchors.rightMargin: 8
                             anchors.verticalCenter: parent.verticalCenter
                             height: 22
-                            color: Theme.text
+                            color: Theme.textSoft
                             selectionColor: Theme.accent
                             selectedTextColor: Theme.bg
                             font.family: Theme.mono
@@ -913,7 +913,7 @@ PanelWindow {
                             anchors.centerIn: parent
                             text: "refresh"
                             font.pixelSize: 15
-                            color: refreshMouse.containsMouse ? Theme.accent : Theme.subtext
+                            color: refreshMouse.containsMouse ? Theme.accent : Theme.subtextSoft
 
                             NumberAnimation on rotation {
                                 from: 0
@@ -943,7 +943,7 @@ PanelWindow {
                             anchors.centerIn: parent
                             text: "close"
                             font.pixelSize: 14
-                            color: closeMouse.containsMouse ? Theme.urgent : Theme.subtext
+                            color: closeMouse.containsMouse ? Theme.urgent : Theme.subtextSoft
 
                             Behavior on color {
                                 ColorAnimation {
@@ -1056,7 +1056,7 @@ PanelWindow {
                             Text {
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 text: "Applying…"
-                                color: Theme.text
+                                color: Theme.textSoft
                                 font.family: Theme.mono
                                 font.pixelSize: 11
                                 renderType: Text.NativeRendering
@@ -1086,7 +1086,7 @@ PanelWindow {
                             anchors.rightMargin: currentPill.visible ? 8 : 0
                             anchors.verticalCenter: parent.verticalCenter
                             text: win.selectedName
-                            color: Theme.text
+                            color: Theme.textSoft
                             font.family: Theme.mono
                             font.pixelSize: 16
                             font.weight: Font.Medium
@@ -1134,7 +1134,7 @@ PanelWindow {
                     Text {
                         width: parent.width
                         text: win.selectedMeta
-                        color: Theme.subtext
+                        color: Theme.subtextSoft
                         font.family: Theme.mono
                         font.pixelSize: 11
                         elide: Text.ElideRight
@@ -1151,7 +1151,7 @@ PanelWindow {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: "SHELL PALETTE"
-                                color: Theme.subtext
+                                color: Theme.subtextSoft
                                 font.family: Theme.mono
                                 font.pixelSize: 10
                                 font.letterSpacing: 1
@@ -1295,7 +1295,7 @@ PanelWindow {
                                 Text {
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: "Random"
-                                    color: Theme.text
+                                    color: Theme.textSoft
                                     font.family: Theme.mono
                                     font.pixelSize: 11
                                     renderType: Text.NativeRendering
@@ -1365,7 +1365,7 @@ PanelWindow {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: "SOURCE COLOR"
-                                color: Theme.subtext
+                                color: Theme.subtextSoft
                                 font.family: Theme.mono
                                 font.pixelSize: 10
                                 font.letterSpacing: 1
@@ -1477,7 +1477,7 @@ PanelWindow {
                                     Text {
                                         anchors.verticalCenter: parent.verticalCenter
                                         text: sourceSwatch.hex.toUpperCase()
-                                        color: sourceSwatch.selected ? Theme.accent : Theme.text
+                                        color: sourceSwatch.selected ? Theme.accent : Theme.textSoft
                                         font.family: Theme.mono
                                         font.pixelSize: 10
                                         font.weight: sourceSwatch.selected ? Font.Medium : Font.Normal
@@ -1569,7 +1569,7 @@ PanelWindow {
                             anchors.left: parent.left
                             anchors.verticalCenter: parent.verticalCenter
                             text: "SCHEME"
-                            color: Theme.subtext
+                            color: Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: 10
                             font.letterSpacing: 1
@@ -1613,7 +1613,7 @@ PanelWindow {
                                     width: parent.width - schemeChevron.width - parent.spacing
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: win.schemeLabel(win.selectedScheme)
-                                    color: Theme.text
+                                    color: Theme.textSoft
                                     font.family: Theme.mono
                                     font.pixelSize: 10
                                     elide: Text.ElideRight
@@ -1686,7 +1686,7 @@ PanelWindow {
                                             anchors.rightMargin: 8
                                             anchors.verticalCenter: parent.verticalCenter
                                             text: schemeItem.modelData.label
-                                            color: (schemeItem.selected || schemeItem.focused) ? Theme.accent : Theme.text
+                                            color: (schemeItem.selected || schemeItem.focused) ? Theme.accent : Theme.textSoft
                                             font.family: Theme.mono
                                             font.pixelSize: 10
                                             font.weight: (schemeItem.selected || schemeItem.focused) ? Font.Medium : Font.Normal
@@ -1749,7 +1749,7 @@ PanelWindow {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             text: "LIBRARY"
-                            color: Theme.subtext
+                            color: Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: 10
                             font.letterSpacing: 1
@@ -2090,7 +2090,7 @@ PanelWindow {
                         Text {
                             anchors.horizontalCenter: parent.horizontalCenter
                             text: Wallpaper.ready ? (win.query.length > 0 ? "No matching wallpapers" : "No wallpapers found") : "Scanning wallpapers…"
-                            color: Theme.subtext
+                            color: Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: 12
                             renderType: Text.NativeRendering

@@ -224,7 +224,7 @@ Item {
                             IconText {
                                 anchors.centerIn: parent
                                 text: "chevron_left"
-                                color: prevArea.containsMouse ? Theme.accent : Theme.subtext
+                                color: prevArea.containsMouse ? Theme.accent : Theme.subtextSoft
                                 font.pixelSize: 16
                                 fill: 0
                             }
@@ -242,7 +242,7 @@ Item {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             text: root.monthLabel
-                            color: (!root.viewingCurrentMonth || !root.selectedIsToday) && titleArea.containsMouse ? Theme.accent : Theme.text
+                            color: (!root.viewingCurrentMonth || !root.selectedIsToday) && titleArea.containsMouse ? Theme.accent : Theme.textSoft
                             font.family: Theme.mono
                             font.pixelSize: 13
                             font.letterSpacing: 1.5
@@ -275,7 +275,7 @@ Item {
                             IconText {
                                 anchors.centerIn: parent
                                 text: "chevron_right"
-                                color: nextArea.containsMouse ? Theme.accent : Theme.subtext
+                                color: nextArea.containsMouse ? Theme.accent : Theme.subtextSoft
                                 font.pixelSize: 16
                                 fill: 0
                             }
@@ -312,7 +312,7 @@ Item {
 
                             anchors.centerIn: parent
                             text: "TODAY"
-                            color: todayArea.containsMouse ? Theme.accent : Theme.subtext
+                            color: todayArea.containsMouse ? Theme.accent : Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: 9
                             font.letterSpacing: 1
@@ -347,7 +347,7 @@ Item {
                             Text {
                                 anchors.centerIn: parent
                                 text: modelData
-                                color: index >= 5 ? Theme.accent : Theme.subtext
+                                color: index >= 5 ? Theme.accent : Theme.subtextSoft
                                 opacity: index >= 5 ? 0.85 : 1
                                 font.family: Theme.mono
                                 font.pixelSize: 9
@@ -429,10 +429,10 @@ Item {
                                     if (cell.isToday)
                                         return Theme.onAccent;
                                     if (!cell.inMonth)
-                                        return Theme.subtext;
+                                        return Theme.subtextSoft;
                                     if (cell.isSelected || cell.isWeekend)
                                         return Theme.accent;
-                                    return Theme.text;
+                                    return Theme.textSoft;
                                 }
                                 opacity: cell.inMonth ? 1.0 : 0.35
                                 font.family: Theme.mono
@@ -477,7 +477,7 @@ Item {
                 // Live clock.
                 Text {
                     text: "NOW"
-                    color: Theme.subtext
+                    color: Theme.subtextSoft
                     font.family: Theme.mono
                     font.pixelSize: 10
                     font.letterSpacing: 1
@@ -501,7 +501,7 @@ Item {
                 Text {
                     width: parent.width
                     text: root.todayLong
-                    color: Theme.subtext
+                    color: Theme.subtextSoft
                     font.family: Theme.mono
                     font.pixelSize: 11
                     elide: Text.ElideRight
@@ -533,7 +533,7 @@ Item {
                         anchors.left: parent.left
                         anchors.verticalCenter: parent.verticalCenter
                         text: "SELECTED"
-                        color: Theme.subtext
+                        color: Theme.subtextSoft
                         font.family: Theme.mono
                         font.pixelSize: 10
                         font.letterSpacing: 1
@@ -594,7 +594,7 @@ Item {
                         anchors.left: parent.left
                         anchors.verticalCenter: parent.verticalCenter
                         text: root.selectedDayNum
-                        color: Theme.text
+                        color: Theme.textSoft
                         font.family: Theme.mono
                         font.pixelSize: 36
                         renderType: Text.NativeRendering
@@ -608,7 +608,7 @@ Item {
 
                         Text {
                             text: root.selectedMonth.toUpperCase()
-                            color: Theme.text
+                            color: Theme.textSoft
                             font.family: Theme.mono
                             font.pixelSize: 12
                             font.letterSpacing: 1
@@ -617,7 +617,7 @@ Item {
 
                         Text {
                             text: String(root.selectedYear)
-                            color: Theme.subtext
+                            color: Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: 11
                             renderType: Text.NativeRendering
@@ -654,7 +654,7 @@ Item {
                             anchors.left: parent.left
                             anchors.verticalCenter: parent.verticalCenter
                             text: "WEEK"
-                            color: Theme.subtext
+                            color: Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: 10
                             font.letterSpacing: 0.8
@@ -665,7 +665,7 @@ Item {
                             anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
                             text: "W" + root.selectedWeek
-                            color: Theme.text
+                            color: Theme.textSoft
                             font.family: Theme.mono
                             font.pixelSize: 11
                             renderType: Text.NativeRendering
@@ -680,7 +680,7 @@ Item {
                             anchors.left: parent.left
                             anchors.verticalCenter: parent.verticalCenter
                             text: "DAY OF YEAR"
-                            color: Theme.subtext
+                            color: Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: 10
                             font.letterSpacing: 0.8
@@ -691,7 +691,7 @@ Item {
                             anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
                             text: root.selectedDoy + " / " + root.selectedDaysInYear
-                            color: Theme.text
+                            color: Theme.textSoft
                             font.family: Theme.mono
                             font.pixelSize: 11
                             renderType: Text.NativeRendering
@@ -706,7 +706,7 @@ Item {
                             anchors.left: parent.left
                             anchors.verticalCenter: parent.verticalCenter
                             text: "LEFT IN YEAR"
-                            color: Theme.subtext
+                            color: Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: 10
                             font.letterSpacing: 0.8
@@ -717,7 +717,7 @@ Item {
                             anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
                             text: (root.selectedDaysInYear - root.selectedDoy) + " days"
-                            color: Theme.text
+                            color: Theme.textSoft
                             font.family: Theme.mono
                             font.pixelSize: 11
                             renderType: Text.NativeRendering
@@ -732,7 +732,7 @@ Item {
                             anchors.left: parent.left
                             anchors.verticalCenter: parent.verticalCenter
                             text: "FROM TODAY"
-                            color: Theme.subtext
+                            color: Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: 10
                             font.letterSpacing: 0.8
@@ -743,7 +743,7 @@ Item {
                             anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
                             text: root.fromTodayText
-                            color: Theme.text
+                            color: Theme.textSoft
                             font.family: Theme.mono
                             font.pixelSize: 11
                             renderType: Text.NativeRendering

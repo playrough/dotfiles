@@ -167,7 +167,7 @@ PanelWindow {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Brightness"
-                    color: Theme.text
+                    color: Theme.textSoft
                     font.family: Theme.mono
                     font.pixelSize: 14
                     font.letterSpacing: 2
@@ -185,7 +185,7 @@ PanelWindow {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: "close"
                         font.pixelSize: 14
-                        color: closeArea.containsMouse ? Theme.urgent : Theme.subtext
+                        color: closeArea.containsMouse ? Theme.urgent : Theme.subtextSoft
 
                         Behavior on color {
                             ColorAnimation {
@@ -234,7 +234,7 @@ PanelWindow {
                     Text {
                         width: parent.width
                         text: Brightness.available ? Brightness.percent + "%" : "Unavailable"
-                        color: Theme.text
+                        color: Theme.textSoft
                         font.family: Theme.mono
                         font.pixelSize: 14
                         font.weight: Font.Medium
@@ -245,7 +245,7 @@ PanelWindow {
                     Text {
                         width: parent.width
                         text: Brightness.available ? "Display backlight" : "No backlight device"
-                        color: Theme.subtext
+                        color: Theme.subtextSoft
                         font.family: Theme.mono
                         font.pixelSize: 11
                         elide: Text.ElideRight
@@ -310,7 +310,7 @@ PanelWindow {
                     Text {
                         anchors.centerIn: parent
                         text: "− 5%"
-                        color: (downArea.containsMouse || downButton.focused) && Brightness.available ? Theme.accent : Theme.subtext
+                        color: (downArea.containsMouse || downButton.focused) && Brightness.available ? Theme.accent : Theme.subtextSoft
                         font.family: Theme.mono
                         font.pixelSize: 12
                         renderType: Text.NativeRendering
@@ -346,7 +346,7 @@ PanelWindow {
                     Text {
                         anchors.centerIn: parent
                         text: "+ 5%"
-                        color: (upArea.containsMouse || upButton.focused) && Brightness.available ? Theme.accent : Theme.subtext
+                        color: (upArea.containsMouse || upButton.focused) && Brightness.available ? Theme.accent : Theme.subtextSoft
                         font.family: Theme.mono
                         font.pixelSize: 12
                         renderType: Text.NativeRendering

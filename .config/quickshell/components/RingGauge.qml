@@ -67,7 +67,7 @@ Item {
     Text {
         anchors.centerIn: canvas
         text: root.available ? Math.round(root.ratio * 100) + "%" : "--"
-        color: root.available ? Theme.text : Qt.alpha(Theme.subtext, 0.55)
+        color: root.available ? Theme.textSoft : Qt.alpha(Theme.subtext, 0.55)
         font.family: Theme.mono
         font.pixelSize: Math.max(13, Math.round(root.size * 0.18))
         font.weight: Font.Medium
@@ -84,7 +84,7 @@ Item {
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
             text: root.title
-            color: Theme.text
+            color: Theme.textSoft
             font.family: Theme.mono
             font.pixelSize: 11
             font.letterSpacing: 1
@@ -95,7 +95,7 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             visible: root.detail.length > 0
             text: root.detail
-            color: Theme.subtext
+            color: Theme.subtextSoft
             font.family: Theme.mono
             font.pixelSize: 10
             renderType: Text.NativeRendering

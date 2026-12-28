@@ -232,7 +232,7 @@ PanelWindow {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                     text: win.unread > 0 ? "Notifications · " + win.unread : "Notifications"
-                    color: Theme.text
+                    color: Theme.textSoft
                     font.family: Theme.mono
                     font.pixelSize: 14
                     font.letterSpacing: 2
@@ -254,7 +254,7 @@ PanelWindow {
                             anchors.centerIn: parent
                             text: "done_all"
                             font.pixelSize: 15
-                            color: markAllArea.containsMouse ? Theme.accent : Theme.subtext
+                            color: markAllArea.containsMouse ? Theme.accent : Theme.subtextSoft
 
                             Behavior on color {
                                 ColorAnimation {
@@ -280,7 +280,7 @@ PanelWindow {
                             anchors.centerIn: parent
                             text: "close"
                             font.pixelSize: 14
-                            color: closeArea.containsMouse ? Theme.urgent : Theme.subtext
+                            color: closeArea.containsMouse ? Theme.urgent : Theme.subtextSoft
 
                             Behavior on color {
                                 ColorAnimation {
@@ -427,7 +427,7 @@ PanelWindow {
                                     Text {
                                         width: Math.max(0, parent.width - entryTime.implicitWidth - 6)
                                         text: entry.rec.appName || "Notification"
-                                        color: entry.critical ? Theme.urgent : entry.unread ? Theme.accent : Theme.subtext
+                                        color: entry.critical ? Theme.urgent : entry.unread ? Theme.accent : Theme.subtextSoft
                                         font.family: Theme.mono
                                         font.pixelSize: 11
                                         font.letterSpacing: 0.6
@@ -450,7 +450,7 @@ PanelWindow {
                                     width: parent.width
                                     visible: text.length > 0
                                     text: entry.rec.summary || ""
-                                    color: Theme.text
+                                    color: Theme.textSoft
                                     font.family: Theme.mono
                                     font.pixelSize: 13
                                     font.weight: entry.unread ? Font.Medium : Font.Normal
@@ -524,7 +524,7 @@ PanelWindow {
                                     anchors.centerIn: parent
                                     text: "close"
                                     font.pixelSize: 12
-                                    color: removeArea.containsMouse ? Theme.urgent : Theme.muted
+                                    color: removeArea.containsMouse ? (entry.critical ? Theme.textSoft : Theme.urgent) : (entry.critical ? Qt.alpha(Theme.urgent, 0.78) : Theme.subtextSoft)
 
                                     Behavior on color {
                                         ColorAnimation {
@@ -566,22 +566,15 @@ PanelWindow {
                 visible: win.history.length > 0
                 radius: 6
                 readonly property bool focused: win.clearFocused && win.history.length > 0
-                color: (clearArea.containsMouse || focused) ? Qt.alpha(Theme.urgent, 0) : Qt.alpha(Theme.surface, 0.22)
+                readonly property bool hovered: clearArea.containsMouse || focused
+                scale: clearArea.pressed ? 0.98 : 1
+                color: hovered ? Qt.alpha(Theme.urgent, 0.14) : Qt.alpha(Theme.urgent, 0.06)
                 border.width: 1
-                border.color: focused ? Qt.alpha(Theme.urgent, 0.75) : (clearArea.containsMouse ? Qt.alpha(Theme.urgent, 0.45) : Qt.alpha(Theme.accent, 0.16))
+                border.color: focused ? Qt.alpha(Theme.urgent, 0.8) : (hovered ? Qt.alpha(Theme.urgent, 0.58) : Qt.alpha(Theme.urgent, 0.24))
 
-                Rectangle {
-                    anchors.fill: parent
-                    anchors.margins: entry.border.width
-                    radius: entry.radius - entry.border.width
-                    color: Qt.alpha(Theme.urgent, 0.045)
-                    opacity: (clearArea.containsMouse || clearButton.focused) ? 1 : 0
-
-                    Behavior on opacity {
-                        NumberAnimation {
-                            duration: Theme.durHover
-                            easing.type: Theme.easeOut
-                        }
+                Behavior on color {
+                    ColorAnimation {
+                        duration: Theme.durHover
                     }
                 }
 
@@ -591,10 +584,17 @@ PanelWindow {
                     }
                 }
 
+                Behavior on scale {
+                    NumberAnimation {
+                        duration: 90
+                        easing.type: Easing.OutCubic
+                    }
+                }
+
                 Text {
                     anchors.centerIn: parent
                     text: "Clear all"
-                    color: (clearArea.containsMouse || clearButton.focused) ? Theme.urgent : Theme.subtext
+                    color: clearButton.hovered ? Theme.urgent : Qt.alpha(Theme.text, .8)
                     font.family: Theme.mono
                     font.pixelSize: 12
                     font.letterSpacing: 0.5

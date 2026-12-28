@@ -81,6 +81,8 @@ BarWidget {
         id: canvas
         width: 16
         height: 14
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.verticalCenterOffset: -2
         antialiasing: true
 
         onPaint: {

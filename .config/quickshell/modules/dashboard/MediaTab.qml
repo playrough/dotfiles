@@ -271,7 +271,7 @@ Item {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                     text: "NOW PLAYING"
-                    color: Theme.subtext
+                    color: Theme.subtextSoft
                     font.family: Theme.mono
                     font.pixelSize: 10
                     font.letterSpacing: 1
@@ -287,7 +287,7 @@ Item {
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         text: root.playerName
-                        color: Theme.subtext
+                        color: Theme.subtextSoft
                         font.family: Theme.mono
                         font.pixelSize: 10
                         font.letterSpacing: 0.6
@@ -309,7 +309,7 @@ Item {
                 Text {
                     width: parent.width
                     text: root.trackTitle
-                    color: Theme.text
+                    color: Theme.textSoft
                     font.family: Theme.mono
                     font.pixelSize: 18
                     font.weight: Font.Medium
@@ -320,7 +320,7 @@ Item {
                 Text {
                     width: parent.width
                     text: root.trackArtist
-                    color: Theme.subtext
+                    color: Theme.subtextSoft
                     font.family: Theme.mono
                     font.pixelSize: 12
                     elide: Text.ElideRight
@@ -377,7 +377,7 @@ Item {
                     anchors.left: parent.left
                     anchors.bottom: parent.bottom
                     text: root.fmtTime(root.shownPos)
-                    color: Theme.subtext
+                    color: Theme.subtextSoft
                     font.family: Theme.mono
                     font.pixelSize: 10
                     renderType: Text.NativeRendering
@@ -387,7 +387,7 @@ Item {
                     anchors.right: parent.right
                     anchors.bottom: parent.bottom
                     text: root.curLen > 0 ? root.fmtTime(root.curLen) : "LIVE"
-                    color: Theme.subtext
+                    color: Theme.subtextSoft
                     font.family: Theme.mono
                     font.pixelSize: 10
                     renderType: Text.NativeRendering
@@ -428,7 +428,7 @@ Item {
                             text: "shuffle"
                             font.pixelSize: 16
                             fill: shuffleButton.on ? 1 : 0
-                            color: !shuffleButton.usable ? Qt.alpha(Theme.subtext, 0.35) : (shuffleButton.on ? Theme.accent : Theme.text)
+                            color: !shuffleButton.usable ? Qt.alpha(Theme.subtext, 0.35) : (shuffleButton.on ? Theme.accent : Theme.textSoft)
                         }
 
                         MouseArea {
@@ -466,7 +466,7 @@ Item {
                             text: "skip_previous"
                             font.pixelSize: 17
                             fill: 0
-                            color: prevButton.usable ? Theme.text : Qt.alpha(Theme.subtext, 0.35)
+                            color: prevButton.usable ? Theme.textSoft : Qt.alpha(Theme.subtext, 0.35)
                         }
 
                         MouseArea {
@@ -541,7 +541,7 @@ Item {
                             text: "skip_next"
                             font.pixelSize: 17
                             fill: 0
-                            color: nextButton.usable ? Theme.text : Qt.alpha(Theme.subtext, 0.35)
+                            color: nextButton.usable ? Theme.textSoft : Qt.alpha(Theme.subtext, 0.35)
                         }
 
                         MouseArea {
@@ -581,7 +581,7 @@ Item {
                             text: loopButton.mode === "track" ? "repeat_one" : "repeat"
                             font.pixelSize: 16
                             fill: loopButton.on ? 1 : 0
-                            color: !loopButton.usable ? Qt.alpha(Theme.subtext, 0.35) : (loopButton.on ? Theme.accent : Theme.text)
+                            color: !loopButton.usable ? Qt.alpha(Theme.subtext, 0.35) : (loopButton.on ? Theme.accent : Theme.textSoft)
                         }
 
                         MouseArea {
@@ -627,7 +627,7 @@ Item {
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
                 text: "SPECTRUM"
-                color: Theme.subtext
+                color: Theme.subtextSoft
                 font.family: Theme.mono
                 font.pixelSize: 10
                 font.letterSpacing: 1
@@ -656,7 +656,7 @@ Item {
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: root.playing ? "CAVA · LIVE" : "CAVA · IDLE"
-                    color: root.playing ? Theme.accent : Theme.subtext
+                    color: root.playing ? Theme.accent : Theme.subtextSoft
                     font.family: Theme.mono
                     font.pixelSize: 10
                     font.letterSpacing: 1

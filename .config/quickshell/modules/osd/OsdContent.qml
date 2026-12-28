@@ -140,7 +140,7 @@ Item {
         width: 32
         horizontalAlignment: Text.AlignRight
         text: root.percent + "%"
-        color: root.dimmed ? Theme.muted : Theme.text
+        color: root.dimmed ? Theme.muted : Theme.textSoft
         font.family: Theme.mono
         font.pixelSize: 14
         font.letterSpacing: 0.5
@@ -168,7 +168,7 @@ Item {
         anchors.rightMargin: 10
         anchors.verticalCenter: parent.verticalCenter
         text: root.statusTitle
-        color: Theme.text
+        color: Theme.textSoft
         font.family: Theme.mono
         font.pixelSize: 13
         font.weight: Font.Medium
@@ -214,7 +214,7 @@ Item {
         Text {
             width: parent.width
             text: root.title
-            color: Theme.text
+            color: Theme.textSoft
             font.family: Theme.mono
             font.pixelSize: 13
             font.weight: Font.Medium
@@ -226,7 +226,7 @@ Item {
             width: parent.width
             visible: text.length > 0
             text: root.subtitle
-            color: Theme.subtext
+            color: Theme.subtextSoft
             font.family: Theme.mono
             font.pixelSize: 10
             elide: Text.ElideRight
@@ -258,7 +258,7 @@ Item {
         Text {
             width: parent.width
             text: root.title
-            color: Theme.text
+            color: Theme.textSoft
             font.family: Theme.mono
             font.pixelSize: 13
             font.weight: Font.Medium
@@ -269,7 +269,7 @@ Item {
         Text {
             width: parent.width
             text: root.subtitle
-            color: Theme.subtext
+            color: Theme.subtextSoft
             font.family: Theme.mono
             font.pixelSize: 10
             elide: Text.ElideRight

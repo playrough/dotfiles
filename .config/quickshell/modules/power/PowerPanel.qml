@@ -153,7 +153,7 @@ PanelWindow {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Power"
-                    color: Theme.text
+                    color: Theme.textSoft
                     font.family: Theme.mono
                     font.pixelSize: 14
                     font.letterSpacing: 2
@@ -171,7 +171,7 @@ PanelWindow {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: "close"
                         font.pixelSize: 14
-                        color: closeArea.containsMouse ? Theme.urgent : Theme.subtext
+                        color: closeArea.containsMouse ? Theme.urgent : Theme.subtextSoft
 
                         Behavior on color {
                             ColorAnimation {
@@ -220,7 +220,7 @@ PanelWindow {
                     Text {
                         width: parent.width
                         text: Power.profileLabel
-                        color: Theme.text
+                        color: Theme.textSoft
                         font.family: Theme.mono
                         font.pixelSize: 14
                         font.weight: Font.Medium
@@ -235,7 +235,7 @@ PanelWindow {
                                 return "Power profile";
                             return Battery.onAc ? "On AC power" : "On battery · " + Battery.pct + "%";
                         }
-                        color: Theme.subtext
+                        color: Theme.subtextSoft
                         font.family: Theme.mono
                         font.pixelSize: 11
                         elide: Text.ElideRight

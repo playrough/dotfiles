@@ -83,7 +83,7 @@ PanelWindow {
             id: tipLabel
             anchors.centerIn: parent
             text: Tooltip.text
-            color: Theme.text
+            color: Theme.textSoft
             font.family: Theme.mono
             font.pixelSize: 12
             font.letterSpacing: 1

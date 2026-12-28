@@ -190,7 +190,7 @@ PanelWindow {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                     text: "SYSTEM"
-                    color: Theme.text
+                    color: Theme.textSoft
                     font.family: Theme.mono
                     font.pixelSize: 14
                     font.letterSpacing: 2
@@ -233,7 +233,7 @@ PanelWindow {
 
                                 IconText {
                                     text: modelData.icon
-                                    color: parent.parent.active ? Theme.accent : Theme.subtext
+                                    color: parent.parent.active ? Theme.accent : Theme.subtextSoft
                                     font.pixelSize: 14
                                     fill: 0
                                 }
@@ -241,7 +241,7 @@ PanelWindow {
                                 Text {
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: modelData.label
-                                    color: parent.parent.active ? Theme.accent : Theme.subtext
+                                    color: parent.parent.active ? Theme.accent : Theme.subtextSoft
                                     font.family: Theme.mono
                                     font.pixelSize: 10
                                     font.letterSpacing: 1
@@ -270,7 +270,7 @@ PanelWindow {
                         anchors.centerIn: parent
                         text: "close"
                         font.pixelSize: 14
-                        color: closeArea.containsMouse ? Theme.urgent : Theme.subtext
+                        color: closeArea.containsMouse ? Theme.urgent : Theme.subtextSoft
 
                         Behavior on color {
                             ColorAnimation {

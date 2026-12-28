@@ -21,6 +21,8 @@ Singleton {
     // Text.
     readonly property color text: palette.textPrimary
     readonly property color subtext: palette.textMuted
+    readonly property color textSoft: Qt.alpha(palette.textPrimary, 0.8)
+    readonly property color subtextSoft: Qt.alpha(palette.textMuted, 0.8)
     readonly property color muted: palette.outlineVariant
     readonly property color outline: palette.outline
 

@@ -102,7 +102,7 @@ PanelWindow {
         var total = 0;
         for (var i = 0; i < rows.length; ++i) {
             var kind = rows[i].kind;
-            total += kind === "header" ? 24 : (kind === "hint" ? 74 : 50);
+            total += kind === "header" ? 28 : (kind === "hint" ? 74 : 50);
             if (i > 0)
                 total += 1;
         }
@@ -111,7 +111,7 @@ PanelWindow {
 
     readonly property int cardMaxHeight: Math.min(460, Math.max(300, win.height - 140))
     readonly property int cardMinHeight: 228
-    readonly property int listMaxHeight: Math.max(84, win.cardMaxHeight - 170)
+    readonly property int listMaxHeight: Math.max(84, win.cardMaxHeight - 160)
     readonly property int listMinHeight: 84
     readonly property int listHeight: Math.max(win.listMinHeight, Math.min(win.listMaxHeight, win.rowsHeight))
 
@@ -451,7 +451,7 @@ PanelWindow {
                     text: "search"
                     font.pixelSize: 18
                     fill: 0
-                    color: searchField.activeFocus ? Theme.accent : Theme.subtext
+                    color: searchField.activeFocus ? Theme.accent : Theme.subtextSoft
 
                     Behavior on color {
                         ColorAnimation {
@@ -482,7 +482,7 @@ PanelWindow {
                     anchors.verticalCenter: parent.verticalCenter
                     height: parent.height
                     verticalAlignment: TextInput.AlignVCenter
-                    color: Theme.text
+                    color: Theme.textSoft
                     selectionColor: Theme.accent
                     selectedTextColor: Theme.bg
                     font.family: Theme.mono
@@ -518,7 +518,7 @@ PanelWindow {
                         text: "close"
                         font.pixelSize: 14
                         fill: 0
-                        color: clearMouse.containsMouse ? Theme.urgent : Theme.subtext
+                        color: clearMouse.containsMouse ? Theme.urgent : Theme.subtextSoft
 
                         Behavior on color {
                             ColorAnimation {
@@ -589,7 +589,7 @@ PanelWindow {
                                 id: chipLabel
                                 anchors.centerIn: parent
                                 text: chip.modelData.label
-                                color: chip.active ? Theme.accent : Theme.subtext
+                                color: chip.active ? Theme.accent : Theme.subtextSoft
                                 font.family: Theme.mono
                                 font.pixelSize: 11
                                 font.bold: chip.active
@@ -643,11 +643,14 @@ PanelWindow {
                         readonly property bool selected: isItem && win.selectedRow === row.index
 
                         width: resultList.width
-                        height: isHeader ? 24 : (isHint ? 74 : 50)
+                        height: isHeader ? 28 : (isHint ? 74 : 50)
 
                         // Header row
                         Item {
-                            anchors.fill: parent
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.top: parent.top
+                            height: 24
                             visible: row.isHeader
 
                             Text {
@@ -656,7 +659,7 @@ PanelWindow {
                                 anchors.leftMargin: 10
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: row.modelData.title || ""
-                                color: Theme.subtext
+                                color: Theme.subtextSoft
                                 font.family: Theme.mono
                                 font.pixelSize: 10
                                 font.bold: true
@@ -713,7 +716,7 @@ PanelWindow {
                                     width: parent.width
                                     horizontalAlignment: Text.AlignHCenter
                                     text: row.modelData.title || ""
-                                    color: Theme.text
+                                    color: Theme.textSoft
                                     font.family: Theme.mono
                                     font.pixelSize: 12
                                     font.weight: Font.Medium
@@ -725,7 +728,7 @@ PanelWindow {
                                     width: parent.width
                                     horizontalAlignment: Text.AlignHCenter
                                     text: row.modelData.subtitle || ""
-                                    color: Theme.subtext
+                                    color: Theme.subtextSoft
                                     font.family: Theme.mono
                                     font.pixelSize: 10
                                     wrapMode: Text.WordWrap
@@ -822,7 +825,7 @@ PanelWindow {
                                 text: "apps"
                                 font.family: Theme.material
                                 font.pixelSize: 16
-                                color: row.selected ? Theme.accent : Theme.subtext
+                                color: row.selected ? Theme.accent : Theme.subtextSoft
                                 renderType: Text.QtRendering
                             }
                         }
@@ -875,7 +878,7 @@ PanelWindow {
                             Text {
                                 width: parent.width
                                 text: row.modelData.title || ""
-                                color: row.selected ? Theme.accent : Theme.text
+                                color: row.selected ? Theme.accent : Theme.textSoft
                                 font.family: Theme.mono
                                 font.pixelSize: 12
                                 font.weight: row.selected ? Font.Medium : Font.Normal

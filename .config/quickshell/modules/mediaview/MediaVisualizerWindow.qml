@@ -535,7 +535,7 @@ FloatingWindow {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             text: "NOW PLAYING"
-                            color: Theme.text
+                            color: Theme.textSoft
                             font.family: Theme.mono
                             font.pixelSize: 17
                             font.weight: Font.Medium
@@ -979,7 +979,7 @@ FloatingWindow {
                         Text {
                             width: parent.width
                             text: win.trackTitle
-                            color: Theme.text
+                            color: Theme.textSoft
                             font.family: Theme.mono
                             font.pixelSize: win.lyricCardVisible ? 17 : 20
                             font.weight: Font.Medium
@@ -991,7 +991,7 @@ FloatingWindow {
                         Text {
                             width: parent.width
                             text: win.trackArtist
-                            color: Theme.subtext
+                            color: Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: win.lyricCardVisible ? 12 : 13
                             horizontalAlignment: win.lyricCardVisible ? Text.AlignLeft : Text.AlignHCenter
@@ -1045,7 +1045,7 @@ FloatingWindow {
                             anchors.left: parent.left
                             anchors.bottom: parent.bottom
                             text: win.fmtTime(win.shownPos)
-                            color: Theme.subtext
+                            color: Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: 10
                             renderType: Text.NativeRendering
@@ -1055,7 +1055,7 @@ FloatingWindow {
                             anchors.right: parent.right
                             anchors.bottom: parent.bottom
                             text: win.curLen > 0 ? win.fmtTime(win.curLen) : "LIVE"
-                            color: Theme.subtext
+                            color: Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: 10
                             renderType: Text.NativeRendering
@@ -1098,7 +1098,7 @@ FloatingWindow {
                                     text: "shuffle"
                                     font.pixelSize: win.transportIconSize
                                     fill: shuffleButton.on ? 1 : 0
-                                    color: !shuffleButton.usable ? Qt.alpha(Theme.subtext, 0.35) : (shuffleButton.on ? Theme.accent : Theme.text)
+                                    color: !shuffleButton.usable ? Qt.alpha(Theme.subtext, 0.35) : (shuffleButton.on ? Theme.accent : Theme.textSoft)
                                 }
 
                                 MouseArea {
@@ -1134,7 +1134,7 @@ FloatingWindow {
                                     text: "skip_previous"
                                     font.pixelSize: win.transportSkipIconSize
                                     fill: 0
-                                    color: prevButton.usable ? Theme.text : Qt.alpha(Theme.subtext, 0.35)
+                                    color: prevButton.usable ? Theme.textSoft : Qt.alpha(Theme.subtext, 0.35)
                                 }
 
                                 MouseArea {
@@ -1205,7 +1205,7 @@ FloatingWindow {
                                     text: "skip_next"
                                     font.pixelSize: win.transportSkipIconSize
                                     fill: 0
-                                    color: nextButton.usable ? Theme.text : Qt.alpha(Theme.subtext, 0.35)
+                                    color: nextButton.usable ? Theme.textSoft : Qt.alpha(Theme.subtext, 0.35)
                                 }
 
                                 MouseArea {
@@ -1243,7 +1243,7 @@ FloatingWindow {
                                     text: loopButton.mode === "track" ? "repeat_one" : "repeat"
                                     font.pixelSize: win.transportIconSize
                                     fill: loopButton.on ? 1 : 0
-                                    color: !loopButton.usable ? Qt.alpha(Theme.subtext, 0.35) : (loopButton.on ? Theme.accent : Theme.text)
+                                    color: !loopButton.usable ? Qt.alpha(Theme.subtext, 0.35) : (loopButton.on ? Theme.accent : Theme.textSoft)
                                 }
 
                                 MouseArea {
@@ -1297,7 +1297,7 @@ FloatingWindow {
                             anchors.left: parent.left
                             anchors.verticalCenter: parent.verticalCenter
                             text: "LYRICS"
-                            color: Theme.subtext
+                            color: Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: 10
                             font.letterSpacing: 1
@@ -1518,7 +1518,7 @@ FloatingWindow {
                                 Text {
                                     width: parent.width
                                     text: win.stageTitle
-                                    color: Theme.text
+                                    color: Theme.textSoft
                                     font.family: Theme.mono
                                     font.pixelSize: 15
                                     font.weight: Font.Medium
@@ -1632,7 +1632,7 @@ FloatingWindow {
                         anchors.left: parent.left
                         anchors.verticalCenter: parent.verticalCenter
                         text: "SPECTRUM"
-                        color: Theme.subtext
+                        color: Theme.subtextSoft
                         font.family: Theme.mono
                         font.pixelSize: 10
                         font.letterSpacing: 1
@@ -1661,7 +1661,7 @@ FloatingWindow {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             text: win.playing ? "CAVA · LIVE" : "CAVA · IDLE"
-                            color: win.playing ? Theme.accent : Theme.subtext
+                            color: win.playing ? Theme.accent : Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: 10
                             font.letterSpacing: 1

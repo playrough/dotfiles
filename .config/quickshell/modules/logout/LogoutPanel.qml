@@ -372,7 +372,7 @@ PanelWindow {
                     Text {
                         width: parent.width
                         text: "Session"
-                        color: Theme.text
+                        color: Theme.textSoft
                         font.family: Theme.mono
                         font.pixelSize: 15
                         font.letterSpacing: 1.4
@@ -384,7 +384,7 @@ PanelWindow {
                     Text {
                         width: parent.width
                         text: win.subtitle
-                        color: Theme.subtext
+                        color: Theme.subtextSoft
                         font.family: Theme.mono
                         font.pixelSize: 10
                         elide: Text.ElideRight
@@ -403,7 +403,7 @@ PanelWindow {
                         anchors.centerIn: parent
                         text: "close"
                         font.pixelSize: 14
-                        color: closeArea.containsMouse ? Theme.urgent : Theme.subtext
+                        color: closeArea.containsMouse ? Theme.urgent : Theme.subtextSoft
 
                         Behavior on color {
                             ColorAnimation {
@@ -450,7 +450,7 @@ PanelWindow {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             text: Battery.pct + "% · " + Battery.stateLabel
-                            color: Theme.subtext
+                            color: Qt.alpha(Theme.subtext, .8)
                             font.family: Theme.mono
                             font.pixelSize: 10
                             renderType: Text.NativeRendering
@@ -480,7 +480,7 @@ PanelWindow {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             text: Power.profileLabel
-                            color: Theme.subtext
+                            color: Qt.alpha(Theme.subtext, .8)
                             font.family: Theme.mono
                             font.pixelSize: 10
                             renderType: Text.NativeRendering
@@ -566,7 +566,7 @@ PanelWindow {
                                     text: tile.modelData.icon
                                     font.pixelSize: 17
                                     fill: 0
-                                    color: tile.confirming ? Theme.urgent : (tile.hovered ? Theme.accent : Theme.subtext)
+                                    color: tile.confirming ? Theme.urgent : (tile.hovered ? Theme.accent : Theme.subtextSoft)
                                 }
                             }
 
@@ -578,7 +578,7 @@ PanelWindow {
                                 Text {
                                     width: parent.width
                                     text: tile.confirming ? "Confirm?" : tile.modelData.label
-                                    color: tile.confirming ? Theme.urgent : (tile.hovered ? Theme.accent : Theme.text)
+                                    color: tile.confirming ? Theme.urgent : (tile.hovered ? Theme.accent : Qt.alpha(Theme.text, .8))
                                     font.family: Theme.mono
                                     font.pixelSize: 13
                                     font.weight: Font.Medium
@@ -589,7 +589,7 @@ PanelWindow {
                                 Text {
                                     width: parent.width
                                     text: tile.confirming ? "Click again" : tile.modelData.desc
-                                    color: tile.confirming ? Qt.alpha(Theme.urgent, 0.85) : Theme.subtext
+                                    color: tile.confirming ? Qt.alpha(Theme.urgent, 0.85) : Qt.alpha(Theme.subtext, .8)
                                     font.family: Theme.mono
                                     font.pixelSize: 10
                                     elide: Text.ElideRight
@@ -624,7 +624,7 @@ PanelWindow {
                 scale: shutdownMouse.pressed ? 0.98 : 1
                 color: shutdownTile.confirming ? Qt.alpha(Theme.urgent, 0.24) : (shutdownTile.hovered ? Qt.alpha(Theme.urgent, 0.14) : Qt.alpha(Theme.urgent, 0.06))
                 border.width: 1
-                border.color: shutdownTile.confirming ? Theme.urgent : (shutdownTile.focused ? Qt.alpha(Theme.accent, 0.8) : (shutdownTile.hovered ? Qt.alpha(Theme.urgent, 0.58) : Qt.alpha(Theme.urgent, 0.24)))
+                border.color: shutdownTile.confirming ? Theme.urgent : (shutdownTile.focused ? Qt.alpha(Theme.urgent, 0.8) : (shutdownTile.hovered ? Qt.alpha(Theme.urgent, 0.58) : Qt.alpha(Theme.urgent, 0.24)))
 
                 Behavior on color {
                     ColorAnimation {
@@ -677,7 +677,7 @@ PanelWindow {
                         Text {
                             width: parent.width
                             text: shutdownTile.confirming ? "Confirm Shutdown?" : "Shut Down"
-                            color: (shutdownTile.confirming || shutdownTile.hovered) ? Theme.urgent : Theme.text
+                            color: (shutdownTile.confirming || shutdownTile.hovered) ? Theme.urgent : Qt.alpha(Theme.text, .8)
                             font.family: Theme.mono
                             font.pixelSize: 13
                             font.weight: Font.Medium
@@ -688,7 +688,7 @@ PanelWindow {
                         Text {
                             width: parent.width
                             text: shutdownTile.confirming ? "Click again to power off" : "Power off system"
-                            color: shutdownTile.confirming ? Qt.alpha(Theme.urgent, 0.85) : Theme.subtext
+                            color: shutdownTile.confirming ? Qt.alpha(Theme.urgent, 0.85) : Qt.alpha(Theme.subtext, .8)
                             font.family: Theme.mono
                             font.pixelSize: 10
                             elide: Text.ElideRight

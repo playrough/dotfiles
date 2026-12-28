@@ -788,7 +788,7 @@ PanelWindow {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Bluetooth"
-                    color: Theme.text
+                    color: Theme.textSoft
                     font.family: Theme.mono
                     font.pixelSize: 14
                     font.letterSpacing: 2
@@ -806,7 +806,7 @@ PanelWindow {
                         anchors.centerIn: parent
                         text: "close"
                         font.pixelSize: 14
-                        color: closeArea.containsMouse ? Theme.urgent : Theme.subtext
+                        color: closeArea.containsMouse ? Theme.urgent : Theme.subtextSoft
 
                         Behavior on color {
                             ColorAnimation {
@@ -862,7 +862,7 @@ PanelWindow {
                                 return Bluetooth.adapter.name;
                             return "Bluetooth";
                         }
-                        color: Theme.text
+                        color: Theme.textSoft
                         font.family: Theme.mono
                         font.pixelSize: 14
                         font.weight: Font.Medium
@@ -883,7 +883,7 @@ PanelWindow {
                                 return "On · " + Bluetooth.connectedCount + " connected";
                             return "On · ready";
                         }
-                        color: Theme.subtext
+                        color: Theme.subtextSoft
                         font.family: Theme.mono
                         font.pixelSize: 11
                         elide: Text.ElideRight
@@ -909,7 +909,7 @@ PanelWindow {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Bluetooth"
-                    color: Theme.text
+                    color: Theme.textSoft
                     font.family: Theme.mono
                     font.pixelSize: 12
                     renderType: Text.NativeRendering
@@ -920,7 +920,7 @@ PanelWindow {
                     anchors.rightMargin: 8
                     anchors.verticalCenter: parent.verticalCenter
                     text: Bluetooth.blocked ? "Blocked" : (Bluetooth.enabled ? "On" : "Off")
-                    color: Theme.subtext
+                    color: Theme.subtextSoft
                     font.family: Theme.mono
                     font.pixelSize: 11
                     renderType: Text.NativeRendering
@@ -952,7 +952,7 @@ PanelWindow {
                         radius: 7
                         anchors.verticalCenter: parent.verticalCenter
                         x: Bluetooth.enabled ? parent.width - width - 3 : 3
-                        color: Bluetooth.enabled ? Theme.accent : Theme.subtext
+                        color: Bluetooth.enabled ? Theme.accent : Theme.subtextSoft
 
                         Behavior on x {
                             NumberAnimation {
@@ -1002,7 +1002,7 @@ PanelWindow {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                     text: "DEVICES"
-                    color: Theme.subtext
+                    color: Theme.subtextSoft
                     font.family: Theme.mono
                     font.pixelSize: 10
                     font.letterSpacing: 1
@@ -1013,7 +1013,7 @@ PanelWindow {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
                     text: Bluetooth.discovering ? "scanning…" : "scan"
-                    color: scanArea.containsMouse ? Theme.accent : Theme.subtext
+                    color: scanArea.containsMouse ? Theme.accent : Theme.subtextSoft
                     font.family: Theme.mono
                     font.pixelSize: 11
                     renderType: Text.NativeRendering
@@ -1148,7 +1148,7 @@ PanelWindow {
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: row.pairingNow || (row.device && row.device.state === QBluetooth.BluetoothDeviceState.Connecting) ? "bluetooth_searching" : Bluetooth.deviceIcon(row.device)
                                     font.pixelSize: 16
-                                    color: row.connected || row.pairingNow ? Theme.accent : Theme.subtext
+                                    color: row.connected || row.pairingNow ? Theme.accent : Theme.subtextSoft
                                 }
 
                                 Column {
@@ -1162,7 +1162,7 @@ PanelWindow {
                                     Text {
                                         width: parent.width
                                         text: Bluetooth.label(row.device)
-                                        color: row.connected ? Theme.accent : Theme.text
+                                        color: row.connected ? Theme.accent : Theme.textSoft
                                         font.family: Theme.mono
                                         font.pixelSize: 13
                                         font.weight: row.connected ? Font.Medium : Font.Normal
@@ -1173,7 +1173,7 @@ PanelWindow {
                                     Text {
                                         width: parent.width
                                         text: row.stateText
-                                        color: Theme.subtext
+                                        color: Theme.subtextSoft
                                         font.family: Theme.mono
                                         font.pixelSize: 10
                                         elide: Text.ElideRight
@@ -1192,7 +1192,7 @@ PanelWindow {
                                         visible: row.paired && !row.connected && !row.pairingNow
                                         anchors.verticalCenter: parent.verticalCenter
                                         text: "paired"
-                                        color: Theme.subtext
+                                        color: Theme.subtextSoft
                                         font.family: Theme.mono
                                         font.pixelSize: 9
                                         renderType: Text.NativeRendering
@@ -1202,7 +1202,7 @@ PanelWindow {
                                         visible: row.battery !== ""
                                         anchors.verticalCenter: parent.verticalCenter
                                         text: row.battery
-                                        color: row.connected ? Theme.accent : Theme.subtext
+                                        color: row.connected ? Theme.accent : Theme.subtextSoft
                                         font.family: Theme.mono
                                         font.pixelSize: 10
                                         renderType: Text.NativeRendering
@@ -1235,7 +1235,7 @@ PanelWindow {
                                         anchors.centerIn: parent
                                         text: row.expanded ? "expand_less" : "expand_more"
                                         font.pixelSize: 16
-                                        color: row.expanded || chevronArea.containsMouse ? Theme.accent : Theme.subtext
+                                        color: row.expanded || chevronArea.containsMouse ? Theme.accent : Theme.subtextSoft
                                     }
 
                                     MouseArea {
@@ -1302,7 +1302,7 @@ PanelWindow {
                                                 anchors.verticalCenter: parent.verticalCenter
                                                 width: 64
                                                 text: "Type"
-                                                color: Theme.subtext
+                                                color: Theme.subtextSoft
                                                 font.family: Theme.mono
                                                 font.pixelSize: 10
                                                 font.letterSpacing: 0.6
@@ -1315,7 +1315,7 @@ PanelWindow {
                                                 anchors.right: parent.right
                                                 anchors.verticalCenter: parent.verticalCenter
                                                 text: Bluetooth.typeLabel(row.device)
-                                                color: Theme.text
+                                                color: Theme.textSoft
                                                 font.family: Theme.mono
                                                 font.pixelSize: 11
                                                 elide: Text.ElideRight
@@ -1332,7 +1332,7 @@ PanelWindow {
                                                 anchors.verticalCenter: parent.verticalCenter
                                                 width: 64
                                                 text: "Address"
-                                                color: Theme.subtext
+                                                color: Theme.subtextSoft
                                                 font.family: Theme.mono
                                                 font.pixelSize: 10
                                                 font.letterSpacing: 0.6
@@ -1345,7 +1345,7 @@ PanelWindow {
                                                 anchors.right: parent.right
                                                 anchors.verticalCenter: parent.verticalCenter
                                                 text: row.addr
-                                                color: Theme.text
+                                                color: Theme.textSoft
                                                 font.family: Theme.mono
                                                 font.pixelSize: 11
                                                 elide: Text.ElideRight
@@ -1363,7 +1363,7 @@ PanelWindow {
                                                 anchors.verticalCenter: parent.verticalCenter
                                                 width: 64
                                                 text: "Battery"
-                                                color: Theme.subtext
+                                                color: Theme.subtextSoft
                                                 font.family: Theme.mono
                                                 font.pixelSize: 10
                                                 font.letterSpacing: 0.6
@@ -1376,7 +1376,7 @@ PanelWindow {
                                                 anchors.right: parent.right
                                                 anchors.verticalCenter: parent.verticalCenter
                                                 text: row.battery
-                                                color: Theme.text
+                                                color: Theme.textSoft
                                                 font.family: Theme.mono
                                                 font.pixelSize: 11
                                                 elide: Text.ElideRight
@@ -1393,7 +1393,7 @@ PanelWindow {
                                                 anchors.verticalCenter: parent.verticalCenter
                                                 width: 64
                                                 text: "Status"
-                                                color: Theme.subtext
+                                                color: Theme.subtextSoft
                                                 font.family: Theme.mono
                                                 font.pixelSize: 10
                                                 font.letterSpacing: 0.6
@@ -1406,7 +1406,7 @@ PanelWindow {
                                                 anchors.right: parent.right
                                                 anchors.verticalCenter: parent.verticalCenter
                                                 text: row.stateText
-                                                color: Theme.text
+                                                color: Theme.textSoft
                                                 font.family: Theme.mono
                                                 font.pixelSize: 11
                                                 elide: Text.ElideRight
@@ -1466,7 +1466,7 @@ PanelWindow {
                                             Text {
                                                 anchors.centerIn: parent
                                                 text: win.confirmForgetAddress === row.addr ? "Confirm" : "Forget"
-                                                color: (forgetArea.containsMouse || forgetButton.focused) ? Theme.urgent : Theme.text
+                                                color: (forgetArea.containsMouse || forgetButton.focused) ? Theme.urgent : Theme.textSoft
                                                 font.family: Theme.mono
                                                 font.pixelSize: 11
                                                 renderType: Text.NativeRendering
@@ -1515,7 +1515,7 @@ PanelWindow {
             Text {
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
-                text: "tab power · jk move · enter open · hl buttons · r scan · o bluetooth · esc close"
+                text: "tab power · jk move · enter open · r scan · o radio · esc"
                 color: Qt.alpha(Theme.subtext, 0.55)
                 font.family: Theme.mono
                 font.pixelSize: 9

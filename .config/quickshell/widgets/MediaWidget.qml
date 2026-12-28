@@ -39,6 +39,10 @@ BarWidget {
 
         MouseArea {
             anchors.fill: parent
+            anchors.topMargin: -4
+            anchors.bottomMargin: -4
+            anchors.leftMargin: -2
+            anchors.rightMargin: -2
             cursorShape: Qt.PointingHandCursor
             onClicked: Media.previous()
         }
@@ -54,6 +58,10 @@ BarWidget {
 
         MouseArea {
             anchors.fill: parent
+            anchors.topMargin: -4
+            anchors.bottomMargin: -4
+            anchors.leftMargin: -2
+            anchors.rightMargin: -2
             cursorShape: Qt.PointingHandCursor
             onClicked: Media.toggle()
         }
@@ -69,6 +77,10 @@ BarWidget {
 
         MouseArea {
             anchors.fill: parent
+            anchors.topMargin: -4
+            anchors.bottomMargin: -4
+            anchors.leftMargin: -2
+            anchors.rightMargin: -2
             cursorShape: Qt.PointingHandCursor
             onClicked: Media.next()
         }

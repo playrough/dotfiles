@@ -639,7 +639,7 @@ FloatingWindow {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             text: "KEYBINDS"
-                            color: Theme.text
+                            color: Theme.textSoft
                             font.family: Theme.mono
                             font.pixelSize: 17
                             font.weight: Font.Medium
@@ -729,7 +729,7 @@ FloatingWindow {
                         anchors.verticalCenter: parent.verticalCenter
                         height: parent.height
                         verticalAlignment: TextInput.AlignVCenter
-                        color: Theme.text
+                        color: Theme.textSoft
                         selectionColor: Theme.accent
                         selectedTextColor: Theme.bg
                         font.family: Theme.mono
@@ -942,7 +942,7 @@ FloatingWindow {
                                 text: modelData.icon
                                 font.pixelSize: 15
                                 fill: 0
-                                color: parent.active ? Theme.accent : (parent.hovered ? Theme.text : Qt.alpha(Theme.subtext, 0.78))
+                                color: parent.active ? Theme.accent : (parent.hovered ? Theme.textSoft : Qt.alpha(Theme.subtext, 0.78))
 
                                 Behavior on color {
                                     ColorAnimation {
@@ -959,7 +959,7 @@ FloatingWindow {
                                 anchors.rightMargin: 6
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: modelData.title
-                                color: parent.active ? Theme.accent : (parent.hovered ? Theme.text : Qt.alpha(Theme.subtext, 0.88))
+                                color: parent.active ? Theme.accent : (parent.hovered ? Theme.textSoft : Qt.alpha(Theme.subtext, 0.88))
                                 font.family: Theme.mono
                                 font.pixelSize: 10
                                 font.weight: parent.active ? Font.DemiBold : Font.Normal
@@ -1098,7 +1098,7 @@ FloatingWindow {
                                             anchors.rightMargin: 8
                                             anchors.verticalCenter: parent.verticalCenter
                                             text: cat.title.toUpperCase()
-                                            color: Theme.text
+                                            color: Theme.textSoft
                                             font.family: Theme.mono
                                             font.pixelSize: 10
                                             font.weight: Font.DemiBold
@@ -1214,7 +1214,7 @@ FloatingWindow {
                                                                         id: capLabel
                                                                         anchors.centerIn: parent
                                                                         text: String(keyGroup.modelData)
-                                                                        color: keyCap.modifier ? Theme.accent : Theme.text
+                                                                        color: keyCap.modifier ? Theme.accent : Theme.textSoft
                                                                         font.family: Theme.mono
                                                                         font.pixelSize: 9
                                                                         font.weight: Font.Medium
@@ -1233,7 +1233,7 @@ FloatingWindow {
                                                     anchors.right: parent.right
                                                     anchors.verticalCenter: parent.verticalCenter
                                                     text: shortcutRow.modelData.label
-                                                    color: shortcutRow.rowHovered ? Theme.text : Qt.alpha(Theme.subtext, 0.94)
+                                                    color: shortcutRow.rowHovered ? Theme.textSoft : Qt.alpha(Theme.subtext, 0.94)
                                                     font.family: Theme.mono
                                                     font.pixelSize: 10
                                                     wrapMode: Text.Wrap
@@ -1307,7 +1307,7 @@ FloatingWindow {
                             width: parent.width
                             horizontalAlignment: Text.AlignHCenter
                             text: "No shortcuts found"
-                            color: Theme.text
+                            color: Theme.textSoft
                             font.family: Theme.mono
                             font.pixelSize: 12
                             font.weight: Font.Medium

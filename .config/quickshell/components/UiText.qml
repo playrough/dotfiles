@@ -6,7 +6,7 @@ import qs.theme
 Text {
     anchors.verticalCenter: parent.verticalCenter
     renderType: Text.NativeRendering
-    color: Theme.text
+    color: Theme.textSoft
     font.family: Theme.mono
     font.pixelSize: Theme.labelSize
     font.features: ({

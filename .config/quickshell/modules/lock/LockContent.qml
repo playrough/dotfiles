@@ -291,7 +291,7 @@ Item {
                 Text {
                     id: timeLabel
                     text: root.timeText
-                    color: Theme.text
+                    color: Theme.textSoft
                     font.family: Theme.mono
                     font.pixelSize: Math.round(112 * root.uiScale)
                     font.weight: Font.Medium
@@ -413,7 +413,7 @@ Item {
                         Text {
                             width: parent.width
                             text: "Unlock session"
-                            color: Theme.text
+                            color: Theme.textSoft
                             font.family: Theme.mono
                             font.pixelSize: Math.round(16 * root.uiScale)
                             font.weight: Font.Medium
@@ -425,7 +425,7 @@ Item {
                         Text {
                             width: parent.width
                             text: root.subtitle
-                            color: Theme.subtext
+                            color: Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: Math.round(10.5 * root.uiScale)
                             elide: Text.ElideRight
@@ -466,7 +466,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         text: "lock"
                         font.pixelSize: Math.round(17 * root.uiScale)
-                        color: Lock.error.length > 0 ? Theme.urgent : (passwordInput.activeFocus ? Theme.accent : Theme.subtext)
+                        color: Lock.error.length > 0 ? Theme.urgent : (passwordInput.activeFocus ? Theme.accent : Theme.subtextSoft)
 
                         Behavior on color {
                             ColorAnimation {
@@ -494,7 +494,7 @@ Item {
                         anchors.rightMargin: Math.round(4 * root.uiScale)
                         anchors.verticalCenter: parent.verticalCenter
                         height: Math.round(30 * root.uiScale)
-                        color: Theme.text
+                        color: Theme.textSoft
                         selectionColor: Theme.accent
                         selectedTextColor: Theme.bg
                         font.family: Theme.mono
@@ -533,7 +533,7 @@ Item {
                             anchors.centerIn: parent
                             text: root.showPassword ? "visibility_off" : "visibility"
                             font.pixelSize: Math.round(16 * root.uiScale)
-                            color: eyeMouse.containsMouse ? Theme.accent : Theme.subtext
+                            color: eyeMouse.containsMouse ? Theme.accent : Theme.subtextSoft
 
                             Behavior on color {
                                 ColorAnimation {
@@ -630,7 +630,7 @@ Item {
                         anchors.rightMargin: Math.round(8 * root.uiScale)
                         anchors.verticalCenter: parent.verticalCenter
                         text: Lock.error.length > 0 ? Lock.error : (Lock.authenticating ? "Verifying password…" : "Press Enter to unlock")
-                        color: Lock.error.length > 0 ? Theme.urgent : Theme.subtext
+                        color: Lock.error.length > 0 ? Theme.urgent : Theme.subtextSoft
                         font.family: Theme.mono
                         font.pixelSize: Math.round(10.5 * root.uiScale)
                         font.weight: Lock.error.length > 0 ? Font.Medium : Font.Normal
@@ -733,7 +733,7 @@ Item {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             text: root.batteryLabel
-                            color: Theme.subtext
+                            color: Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: Math.round(10 * root.uiScale)
                             renderType: Text.NativeRendering
@@ -757,13 +757,13 @@ Item {
                         IconText {
                             text: Network.icon
                             font.pixelSize: Math.round(14 * root.uiScale)
-                            color: Network.connected ? Theme.accent : Theme.subtext
+                            color: Network.connected ? Theme.accent : Theme.subtextSoft
                         }
 
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             text: root.networkLabel
-                            color: Theme.subtext
+                            color: Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: Math.round(10 * root.uiScale)
                             renderType: Text.NativeRendering
@@ -793,7 +793,7 @@ Item {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             text: Power.profileLabel
-                            color: Theme.subtext
+                            color: Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: Math.round(10 * root.uiScale)
                             renderType: Text.NativeRendering
@@ -854,13 +854,13 @@ Item {
                                 text: actionBtn.modelData.icon
                                 font.pixelSize: Math.round(16 * root.uiScale)
                                 fill: actionBtn.confirming ? 1 : 0
-                                color: actionBtn.confirming ? Theme.urgent : (actionBtn.danger ? Theme.urgent : (actionBtn.hovered ? Theme.accent : Theme.subtext))
+                                color: actionBtn.confirming ? Theme.urgent : (actionBtn.danger ? Theme.urgent : (actionBtn.hovered ? Theme.accent : Theme.subtextSoft))
                             }
 
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: actionBtn.confirming ? "Confirm?" : actionBtn.modelData.label
-                                color: actionBtn.confirming ? Theme.urgent : (actionBtn.hovered ? (actionBtn.danger ? Theme.urgent : Theme.accent) : Theme.text)
+                                color: actionBtn.confirming ? Theme.urgent : (actionBtn.hovered ? (actionBtn.danger ? Theme.urgent : Theme.accent) : Theme.textSoft)
                                 font.family: Theme.mono
                                 font.pixelSize: Math.round(10.5 * root.uiScale)
                                 font.weight: Font.Medium

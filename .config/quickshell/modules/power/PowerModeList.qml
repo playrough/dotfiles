@@ -56,7 +56,7 @@ Column {
     Text {
         visible: root.showHeader
         text: root.headerText
-        color: Theme.subtext
+        color: Theme.subtextSoft
         font.family: Theme.mono
         font.pixelSize: 10
         font.letterSpacing: 1
@@ -102,13 +102,13 @@ Column {
                     text: modeTile.modelData.icon
                     font.pixelSize: 17
                     fill: modeTile.active ? 1 : 0
-                    color: (modeTile.active || modeTile.hovered) ? Theme.accent : Theme.subtext
+                    color: (modeTile.active || modeTile.hovered) ? Theme.accent : Theme.subtextSoft
                 }
 
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: modeTile.modelData.label
-                    color: (modeTile.active || modeTile.hovered) ? Theme.accent : Theme.text
+                    color: (modeTile.active || modeTile.hovered) ? Theme.accent : Qt.alpha(Theme.text, .8)
                     font.family: Theme.mono
                     font.pixelSize: 13
                     font.weight: modeTile.active ? Font.Medium : Font.Normal
@@ -132,7 +132,7 @@ Column {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: !modeTile.modeAvailable
                 text: "N/A"
-                color: Theme.subtext
+                color: Theme.subtextSoft
                 font.family: Theme.mono
                 font.pixelSize: 10
                 renderType: Text.NativeRendering

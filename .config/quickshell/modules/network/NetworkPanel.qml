@@ -756,7 +756,7 @@ PanelWindow {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Network"
-                    color: Theme.text
+                    color: Theme.textSoft
                     font.family: Theme.mono
                     font.pixelSize: 14
                     font.letterSpacing: 2
@@ -774,7 +774,7 @@ PanelWindow {
                         anchors.centerIn: parent
                         text: "close"
                         font.pixelSize: 14
-                        color: closeArea.containsMouse ? Theme.urgent : Theme.subtext
+                        color: closeArea.containsMouse ? Theme.urgent : Theme.subtextSoft
 
                         Behavior on color {
                             ColorAnimation {
@@ -827,7 +827,7 @@ PanelWindow {
                         signalStrength: Network.signal
                         connected: Network.connected
                         radioEnabled: Network.wifiEnabled && Network.wifiHardwareEnabled
-                        color: Network.connected ? Theme.accent : Theme.subtext
+                        color: Network.connected ? Theme.accent : Theme.subtextSoft
                     }
                 }
 
@@ -847,7 +847,7 @@ PanelWindow {
                                 return Network.ssid || "Wi-Fi";
                             return "Offline";
                         }
-                        color: Theme.text
+                        color: Theme.textSoft
                         font.family: Theme.mono
                         font.pixelSize: 14
                         font.weight: Font.Medium
@@ -872,7 +872,7 @@ PanelWindow {
                                 return "Wi-Fi off";
                             return "Not connected";
                         }
-                        color: Theme.subtext
+                        color: Theme.subtextSoft
                         font.family: Theme.mono
                         font.pixelSize: 11
                         elide: Text.ElideRight
@@ -903,7 +903,7 @@ PanelWindow {
                             anchors.topMargin: 1
                             width: 86
                             text: modelData.label
-                            color: Theme.subtext
+                            color: Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: 11
                             font.letterSpacing: 0.6
@@ -918,7 +918,7 @@ PanelWindow {
                             anchors.top: parent.top
                             anchors.topMargin: 1
                             text: modelData.value
-                            color: Theme.text
+                            color: Theme.textSoft
                             font.family: Theme.mono
                             font.pixelSize: 11
                             wrapMode: Text.NoWrap
@@ -945,7 +945,7 @@ PanelWindow {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Wi-Fi"
-                    color: Theme.text
+                    color: Theme.textSoft
                     font.family: Theme.mono
                     font.pixelSize: 12
                     renderType: Text.NativeRendering
@@ -956,7 +956,7 @@ PanelWindow {
                     anchors.rightMargin: 8
                     anchors.verticalCenter: parent.verticalCenter
                     text: !Network.wifiHardwareEnabled ? "Unavailable" : (Network.wifiEnabled ? "On" : "Off")
-                    color: Theme.subtext
+                    color: Theme.subtextSoft
                     font.family: Theme.mono
                     font.pixelSize: 11
                     renderType: Text.NativeRendering
@@ -987,7 +987,7 @@ PanelWindow {
                         radius: 7
                         anchors.verticalCenter: parent.verticalCenter
                         x: Network.wifiEnabled ? parent.width - width - 3 : 3
-                        color: Network.wifiEnabled ? Theme.accent : Theme.subtext
+                        color: Network.wifiEnabled ? Theme.accent : Theme.subtextSoft
 
                         Behavior on x {
                             NumberAnimation {
@@ -1048,7 +1048,7 @@ PanelWindow {
                         Text {
                             anchors.centerIn: parent
                             text: "Available"
-                            color: !win.savedOnly ? Theme.accent : Theme.subtext
+                            color: !win.savedOnly ? Theme.accent : Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: 11
                             renderType: Text.NativeRendering
@@ -1079,7 +1079,7 @@ PanelWindow {
                         Text {
                             anchors.centerIn: parent
                             text: win.savedCount > 0 ? "Saved (" + win.savedCount + ")" : "Saved"
-                            color: win.savedOnly ? Theme.accent : Theme.subtext
+                            color: win.savedOnly ? Theme.accent : Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: 11
                             renderType: Text.NativeRendering
@@ -1111,7 +1111,7 @@ PanelWindow {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                     text: win.savedOnly ? "SAVED NETWORKS" : "AVAILABLE NETWORKS"
-                    color: Theme.subtext
+                    color: Theme.subtextSoft
                     font.family: Theme.mono
                     font.pixelSize: 10
                     font.letterSpacing: 1
@@ -1123,7 +1123,7 @@ PanelWindow {
                     anchors.verticalCenter: parent.verticalCenter
                     visible: !win.savedOnly
                     text: Network.scanning ? "scanning…" : "rescan"
-                    color: rescanArea.containsMouse ? Theme.accent : Theme.subtext
+                    color: rescanArea.containsMouse ? Theme.accent : Theme.subtextSoft
                     font.family: Theme.mono
                     font.pixelSize: 11
                     renderType: Text.NativeRendering
@@ -1160,7 +1160,7 @@ PanelWindow {
                     Text {
                         width: parent.width
                         text: win.passwordError !== "" ? win.passwordError : "Password for " + win.passwordSsid
-                        color: win.passwordError !== "" ? Theme.urgent : Theme.text
+                        color: win.passwordError !== "" ? Theme.urgent : Theme.textSoft
                         font.family: Theme.mono
                         font.pixelSize: 11
                         elide: Text.ElideRight
@@ -1183,7 +1183,7 @@ PanelWindow {
                             verticalAlignment: TextInput.AlignVCenter
                             text: win.passwordText
                             echoMode: TextInput.Password
-                            color: Theme.text
+                            color: Theme.textSoft
                             selectionColor: Theme.accent
                             selectedTextColor: Theme.bg
                             font.family: Theme.mono
@@ -1263,7 +1263,7 @@ PanelWindow {
                             Text {
                                 anchors.centerIn: parent
                                 text: "Cancel"
-                                color: cancelPasswordArea.containsMouse ? Theme.accent : Theme.subtext
+                                color: cancelPasswordArea.containsMouse ? Theme.accent : Theme.subtextSoft
                                 font.family: Theme.mono
                                 font.pixelSize: 11
                                 renderType: Text.NativeRendering
@@ -1373,7 +1373,7 @@ PanelWindow {
                                     anchors.verticalCenter: parent.verticalCenter
                                     text: Network.needsPassword(row.net) ? "lock" : "lock_open"
                                     font.pixelSize: 15
-                                    color: row.connected ? Theme.accent : Theme.subtext
+                                    color: row.connected ? Theme.accent : Theme.subtextSoft
                                 }
 
                                 Column {
@@ -1387,7 +1387,7 @@ PanelWindow {
                                     Text {
                                         width: parent.width
                                         text: row.ssid || "Hidden network"
-                                        color: row.connected ? Theme.accent : Theme.text
+                                        color: row.connected ? Theme.accent : Theme.textSoft
                                         font.family: Theme.mono
                                         font.pixelSize: 13
                                         font.weight: row.connected ? Font.Medium : Font.Normal
@@ -1406,7 +1406,7 @@ PanelWindow {
                                                 return row.stateText + " · " + Network.securityLabel(row.net);
                                             return Network.securityLabel(row.net);
                                         }
-                                        color: Theme.subtext
+                                        color: Theme.subtextSoft
                                         font.family: Theme.mono
                                         font.pixelSize: 10
                                         elide: Text.ElideRight
@@ -1425,7 +1425,7 @@ PanelWindow {
                                         visible: row.known && !row.connected
                                         anchors.verticalCenter: parent.verticalCenter
                                         text: "saved"
-                                        color: Theme.subtext
+                                        color: Theme.subtextSoft
                                         font.family: Theme.mono
                                         font.pixelSize: 9
                                         renderType: Text.NativeRendering
@@ -1449,7 +1449,7 @@ PanelWindow {
                                                     width: 3
                                                     height: 4 + index * 2
                                                     radius: 1
-                                                    color: index < Network.signalBars(row.net) ? (row.connected ? Theme.accent : Theme.text) : Qt.alpha(Theme.subtext, 0.25)
+                                                    color: index < Network.signalBars(row.net) ? (row.connected ? Theme.accent : Theme.textSoft) : Qt.alpha(Theme.subtext, 0.25)
 
                                                     Behavior on color {
                                                         ColorAnimation {
@@ -1488,7 +1488,7 @@ PanelWindow {
                                         anchors.centerIn: parent
                                         text: row.expanded ? "expand_less" : "expand_more"
                                         font.pixelSize: 16
-                                        color: row.expanded || chevronArea.containsMouse ? Theme.accent : Theme.subtext
+                                        color: row.expanded || chevronArea.containsMouse ? Theme.accent : Theme.subtextSoft
                                     }
 
                                     MouseArea {
@@ -1553,7 +1553,7 @@ PanelWindow {
                                                 parts.push("Saved profile");
                                             return parts.join(" · ");
                                         }
-                                        color: Theme.subtext
+                                        color: Theme.subtextSoft
                                         font.family: Theme.mono
                                         font.pixelSize: 10
                                         wrapMode: Text.Wrap
@@ -1573,7 +1573,7 @@ PanelWindow {
                                             anchors.top: parent.top
                                             anchors.topMargin: 3
                                             text: "Password"
-                                            color: Theme.subtext
+                                            color: Theme.subtextSoft
                                             font.family: Theme.mono
                                             font.pixelSize: 10
                                             renderType: Text.NativeRendering
@@ -1598,7 +1598,7 @@ PanelWindow {
                                                     return win.savedPasswordError;
                                                 return win.savedPasswordValue;
                                             }
-                                            color: win.savedPasswordSsid === row.ssid && win.savedPasswordError !== "" ? Theme.urgent : (win.savedPasswordSsid === row.ssid && !win.savedPasswordLoading ? Theme.text : Theme.subtext)
+                                            color: win.savedPasswordSsid === row.ssid && win.savedPasswordError !== "" ? Theme.urgent : (win.savedPasswordSsid === row.ssid && !win.savedPasswordLoading ? Theme.textSoft : Theme.subtextSoft)
                                             font.family: Theme.mono
                                             font.pixelSize: 11
                                             wrapMode: Text.WrapAnywhere
@@ -1633,7 +1633,7 @@ PanelWindow {
                                                 anchors.centerIn: parent
                                                 text: passwordToggle.revealed ? "visibility_off" : "visibility"
                                                 font.pixelSize: 15
-                                                color: passwordToggleArea.containsMouse ? Theme.accent : Theme.subtext
+                                                color: passwordToggleArea.containsMouse ? Theme.accent : Theme.subtextSoft
 
                                                 Behavior on color {
                                                     ColorAnimation {
@@ -1713,7 +1713,7 @@ PanelWindow {
                                             Text {
                                                 anchors.centerIn: parent
                                                 text: win.confirmForgetName === row.ssid ? "Confirm" : "Forget"
-                                                color: (forgetArea.containsMouse || forgetButton.focused) ? Theme.urgent : Theme.text
+                                                color: (forgetArea.containsMouse || forgetButton.focused) ? Theme.urgent : Theme.textSoft
                                                 font.family: Theme.mono
                                                 font.pixelSize: 11
                                                 renderType: Text.NativeRendering
@@ -1762,7 +1762,7 @@ PanelWindow {
             Text {
                 width: parent.width
                 horizontalAlignment: Text.AlignHCenter
-                text: "tab tabs · jk move · enter open · hl buttons · r rescan · o wifi · esc close"
+                text: "tab tabs · jk move · enter open · r rescan · o wifi · esc"
                 color: Qt.alpha(Theme.subtext, 0.55)
                 font.family: Theme.mono
                 font.pixelSize: 9

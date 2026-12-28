@@ -210,7 +210,7 @@ PanelWindow {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                     text: "Battery"
-                    color: Theme.text
+                    color: Theme.textSoft
                     font.family: Theme.mono
                     font.pixelSize: 14
                     font.letterSpacing: 2
@@ -228,7 +228,7 @@ PanelWindow {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: "close"
                         font.pixelSize: 14
-                        color: closeArea.containsMouse ? Theme.urgent : Theme.subtext
+                        color: closeArea.containsMouse ? Theme.urgent : Theme.subtextSoft
 
                         Behavior on color {
                             ColorAnimation {
@@ -278,7 +278,7 @@ PanelWindow {
                     Text {
                         width: parent.width
                         text: Battery.pct + "%"
-                        color: Theme.text
+                        color: Theme.textSoft
                         font.family: Theme.mono
                         font.pixelSize: 17
                         font.weight: Font.Medium
@@ -288,7 +288,7 @@ PanelWindow {
                     Text {
                         width: parent.width
                         text: Battery.stateLabel
-                        color: Battery.low ? Theme.urgent : Theme.subtext
+                        color: Battery.low ? Theme.urgent : Theme.subtextSoft
                         font.family: Theme.mono
                         font.pixelSize: 11
                         elide: Text.ElideRight
@@ -343,7 +343,7 @@ PanelWindow {
                             anchors.verticalCenter: parent.verticalCenter
                             width: 92
                             text: modelData.label
-                            color: Theme.subtext
+                            color: Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: 11
                             font.letterSpacing: 0.4
@@ -356,7 +356,7 @@ PanelWindow {
                             anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
                             text: modelData.value
-                            color: Theme.text
+                            color: Theme.textSoft
                             font.family: Theme.mono
                             font.pixelSize: 11
                             elide: Text.ElideRight

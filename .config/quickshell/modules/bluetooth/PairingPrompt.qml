@@ -149,7 +149,7 @@ PanelWindow {
                     anchors.rightMargin: 8
                     anchors.verticalCenter: parent.verticalCenter
                     text: "BLUETOOTH PAIRING"
-                    color: Theme.text
+                    color: Theme.textSoft
                     font.family: Theme.mono
                     font.pixelSize: 12
                     font.letterSpacing: 1.6
@@ -169,7 +169,7 @@ PanelWindow {
                         anchors.centerIn: parent
                         text: "close"
                         font.pixelSize: 14
-                        color: closeMouse.containsMouse ? Theme.urgent : Theme.subtext
+                        color: closeMouse.containsMouse ? Theme.urgent : Theme.subtextSoft
 
                         Behavior on color {
                             ColorAnimation {
@@ -205,7 +205,7 @@ PanelWindow {
                     anchors.verticalCenter: parent.verticalCenter
                     text: "devices"
                     font.pixelSize: 18
-                    color: Theme.subtext
+                    color: Theme.subtextSoft
                 }
 
                 Column {
@@ -218,7 +218,7 @@ PanelWindow {
                     Text {
                         width: parent.width
                         text: Bluetooth.pairPromptDeviceName
-                        color: Theme.text
+                        color: Theme.textSoft
                         font.family: Theme.mono
                         font.pixelSize: 13
                         font.weight: Font.Medium
@@ -230,7 +230,7 @@ PanelWindow {
                         width: parent.width
                         visible: Bluetooth.pairPromptDeviceAddress !== ""
                         text: Bluetooth.pairPromptDeviceAddress
-                        color: Theme.subtext
+                        color: Theme.subtextSoft
                         font.family: Theme.mono
                         font.pixelSize: 10
                         elide: Text.ElideRight
@@ -244,7 +244,7 @@ PanelWindow {
                 visible: root.isConfirm
                 width: parent.width
                 text: "Confirm the passkey shown on both devices."
-                color: Theme.text
+                color: Theme.textSoft
                 font.family: Theme.mono
                 font.pixelSize: 12
                 wrapMode: Text.Wrap
@@ -267,7 +267,7 @@ PanelWindow {
                     Text {
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: Bluetooth.pairPromptKind === "displayPin" ? "PIN CODE" : (root.isDisplay ? "PASSKEY" : "CONFIRM PASSKEY")
-                        color: Theme.subtext
+                        color: Theme.subtextSoft
                         font.family: Theme.mono
                         font.pixelSize: 9
                         font.letterSpacing: 1.4
@@ -293,7 +293,7 @@ PanelWindow {
                 text: Bluetooth.pairPromptKind === "displayPin"
                     ? "Enter this PIN code on the device. This dialog closes when pairing finishes."
                     : "Enter this passkey on the device. This dialog closes when pairing finishes."
-                color: Theme.subtext
+                color: Theme.subtextSoft
                 font.family: Theme.mono
                 font.pixelSize: 11
                 wrapMode: Text.Wrap
@@ -304,7 +304,7 @@ PanelWindow {
                 visible: root.isAuth
                 width: parent.width
                 text: "Authorize this device to pair?"
-                color: Theme.text
+                color: Theme.textSoft
                 font.family: Theme.mono
                 font.pixelSize: 12
                 wrapMode: Text.Wrap
@@ -315,7 +315,7 @@ PanelWindow {
                 visible: root.isAuth && Bluetooth.pairPromptService !== ""
                 width: parent.width
                 text: Bluetooth.pairPromptService !== "" ? "Service · " + Bluetooth.pairPromptService : ""
-                color: Theme.subtext
+                color: Theme.subtextSoft
                 font.family: Theme.mono
                 font.pixelSize: 10
                 elide: Text.ElideRight
@@ -328,7 +328,7 @@ PanelWindow {
                 text: Bluetooth.pairPromptKind === "passkey"
                     ? "Enter the passkey shown on the device."
                     : "Enter the PIN code for the device."
-                color: Theme.text
+                color: Theme.textSoft
                 font.family: Theme.mono
                 font.pixelSize: 12
                 wrapMode: Text.Wrap
@@ -355,7 +355,7 @@ PanelWindow {
                     height: parent.height
                     verticalAlignment: TextInput.AlignVCenter
                     horizontalAlignment: TextInput.AlignHCenter
-                    color: Theme.text
+                    color: Theme.textSoft
                     selectionColor: Theme.accent
                     selectedTextColor: Theme.onAccent
                     font.family: Theme.mono
@@ -416,7 +416,7 @@ PanelWindow {
                     Text {
                         anchors.centerIn: parent
                         text: root.isDisplay ? "Cancel pairing" : (root.needsInput ? "Cancel" : "Reject")
-                        color: rejectMouse.containsMouse ? Theme.urgent : Theme.text
+                        color: rejectMouse.containsMouse ? Theme.urgent : Theme.textSoft
                         font.family: Theme.mono
                         font.pixelSize: 11
                         renderType: Text.NativeRendering

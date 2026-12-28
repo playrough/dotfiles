@@ -33,6 +33,8 @@ BarWidget {
 
     WifiIcon {
         visible: root.kind !== "ethernet"
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.verticalCenterOffset: -1.5
         size: 18
         signalStrength: Network.signal
         connected: Network.connected

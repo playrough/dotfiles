@@ -64,6 +64,70 @@ Singleton {
 
     readonly property string stateLabel: charging ? "Charging" : (full ? (onAc ? "On AC · Full" : "Full") : (discharging ? "Discharging" : (onAc ? "On AC" : "Not charging")))
 
+    // Low-battery alerts: warn once at 20% and once at 10% per discharge cycle.
+    property int lowAlertStage: 0
+    property bool alertReady: false
+
+    readonly property int lowAlertPct: 20
+    readonly property int criticalAlertPct: 10
+    readonly property int alertResetPct: 25
+
+    function sendBatteryAlert(critical) {
+        var timeLeft = root.hasTime && root.timeStr.length > 0 ? " · " + root.timeStr + " left" : "";
+        var title = critical ? "Battery critically low" : "Battery low";
+        var body = critical
+            ? root.pct + "% remaining" + timeLeft + " · Plug in now"
+            : root.pct + "% remaining" + timeLeft + " · Consider charging soon";
+
+        Quickshell.execDetached([
+            "notify-send",
+            "-a", "Battery",
+            "-i", "battery-caution",
+            "-u", critical ? "critical" : "normal",
+            title,
+            body
+        ]);
+    }
+
+    function checkBatteryAlert() {
+        if (!root.alertReady)
+            return;
+
+        if (!root.present || root.onAc || root.charging || root.pct > root.alertResetPct) {
+            root.lowAlertStage = 0;
+            return;
+        }
+
+        if (root.pct <= root.criticalAlertPct) {
+            if (root.lowAlertStage < 2) {
+                root.lowAlertStage = 2;
+                root.sendBatteryAlert(true);
+            }
+            return;
+        }
+
+        if (root.pct <= root.lowAlertPct && root.lowAlertStage < 1) {
+            root.lowAlertStage = 1;
+            root.sendBatteryAlert(false);
+        }
+    }
+
+    onPctChanged: root.checkBatteryAlert()
+    onChargingChanged: root.checkBatteryAlert()
+    onOnAcChanged: root.checkBatteryAlert()
+    onPresentChanged: root.checkBatteryAlert()
+
+    Timer {
+        id: alertInitTimer
+        interval: 1500
+        repeat: false
+        running: true
+        onTriggered: {
+            root.alertReady = true;
+            root.checkBatteryAlert();
+        }
+    }
+
     function fmt(sec) {
         var s = Math.max(0, Math.round(sec));
         var h = Math.floor(s / 3600);
@@ -75,3 +139,4 @@ Singleton {
         return "%1m".arg(m);
     }
 }
+

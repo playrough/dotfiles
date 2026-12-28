@@ -29,6 +29,9 @@ Item {
     readonly property real knobBaseSize: variant === "brightness" ? 14 : (variant === "seek" ? 10 : 14)
     readonly property real knobActiveSize: variant === "brightness" ? 18 : (variant === "seek" ? 14 : 16)
     readonly property real knobDiameter: knobActive ? knobActiveSize : knobBaseSize
+    readonly property bool knobHighlight: root.dragging || root.hovered || root.focused
+    readonly property color knobStroke: root.dimmed ? Qt.alpha(Theme.accent, 0.45) : (root.knobHighlight ? root.accentHover : Theme.accent)
+    readonly property color knobGlow: Qt.alpha(Theme.accent, root.dragging ? 0.30 : (root.focused ? 0.24 : 0.18))
 
     property bool dragging: false
     property real dragValue: 0
@@ -77,6 +80,44 @@ Item {
         }
 
         Rectangle {
+            id: knobGlow
+
+            visible: root.showKnob
+            width: knob.width + 12
+            height: width
+            radius: width / 2
+            x: knob.x - 6
+            anchors.verticalCenter: parent.verticalCenter
+            color: root.knobGlow
+            opacity: root.knobHighlight && !root.dimmed ? 1 : 0
+
+            Behavior on opacity {
+                NumberAnimation {
+                    duration: Theme.durHover
+                    easing.type: Theme.easeOut
+                }
+            }
+
+            Behavior on color {
+                ColorAnimation {
+                    duration: Theme.durHover
+                }
+            }
+        }
+
+        Rectangle {
+            id: knobRim
+
+            visible: root.showKnob
+            width: knob.width + 4
+            height: width
+            radius: width / 2
+            x: knob.x - 2
+            anchors.verticalCenter: parent.verticalCenter
+            color: Theme.bg
+        }
+
+        Rectangle {
             id: knob
 
             visible: root.showKnob
@@ -85,9 +126,9 @@ Item {
             radius: width / 2
             x: root.shownValue * (track.width - width)
             anchors.verticalCenter: parent.verticalCenter
-            color: root.dimmed ? Theme.accent : (root.variant === "seek" ? Theme.accent : (root.dragging ? root.accentHover : Theme.text))
+            color: Theme.bg
             border.width: 2
-            border.color: root.dimmed ? Theme.accent : (root.variant === "seek" ? root.accentHover : Theme.accent)
+            border.color: root.knobStroke
 
             Behavior on width {
                 NumberAnimation {
@@ -97,12 +138,6 @@ Item {
 
             Behavior on height {
                 NumberAnimation {
-                    duration: Theme.durHover
-                }
-            }
-
-            Behavior on color {
-                ColorAnimation {
                     duration: Theme.durHover
                 }
             }

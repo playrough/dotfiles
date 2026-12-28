@@ -140,7 +140,7 @@ Item {
 
             Text {
                 text: "RESOURCES"
-                color: Theme.subtext
+                color: Theme.subtextSoft
                 font.family: Theme.mono
                 font.pixelSize: 10
                 font.letterSpacing: 1
@@ -201,7 +201,7 @@ Item {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                     text: "NETWORK"
-                    color: Theme.subtext
+                    color: Theme.subtextSoft
                     font.family: Theme.mono
                     font.pixelSize: 10
                     font.letterSpacing: 1
@@ -248,7 +248,7 @@ Item {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 text: modelData.label
-                                color: Theme.subtext
+                                color: Theme.subtextSoft
                                 font.family: Theme.mono
                                 font.pixelSize: 18
                                 font.letterSpacing: 0.8
@@ -260,7 +260,7 @@ Item {
                             anchors.left: parent.left
                             anchors.bottom: parent.bottom
                             text: modelData.value
-                            color: Theme.text
+                            color: Theme.textSoft
                             font.family: Theme.mono
                             font.pixelSize: 13
                             font.weight: Font.Medium
@@ -278,7 +278,7 @@ Item {
 
             Text {
                 text: "SYSTEM"
-                color: Theme.subtext
+                color: Theme.subtextSoft
                 font.family: Theme.mono
                 font.pixelSize: 10
                 font.letterSpacing: 1
@@ -305,7 +305,7 @@ Item {
                             anchors.verticalCenter: parent.verticalCenter
                             width: 66
                             text: modelData.label
-                            color: Theme.subtext
+                            color: Theme.subtextSoft
                             font.family: Theme.mono
                             font.pixelSize: 10
                             renderType: Text.NativeRendering
@@ -317,7 +317,7 @@ Item {
                             anchors.right: parent.right
                             anchors.verticalCenter: parent.verticalCenter
                             text: modelData.value
-                            color: Theme.text
+                            color: Theme.textSoft
                             font.family: Theme.mono
                             font.pixelSize: 10
                             elide: Text.ElideRight

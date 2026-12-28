@@ -35,8 +35,11 @@ Singleton {
             return "";
         var base = String(Media.trackKey || "");
         if (base.length === 0)
-            base = "title:" + Media.title + "\n" + Media.artist;
-        return base;
+            base = "title:" + Media.title;
+        // Append the visible metadata too: MPRIS players sometimes publish
+        // title/album before artist, and a URL-only key would not re-trigger
+        // the lookup once the artist finally arrives.
+        return base + "\n" + Media.title + "\n" + Media.artist + "\n" + Media.album;
     }
 
     readonly property int lineCount: {
@@ -60,12 +63,14 @@ Singleton {
             if (isFinite(len) && len > 0)
                 duration = len;
         }
+        var playerInfo = Media.player ? ((Media.player.dbusName || "") + " " + (Media.player.identity || "")).toLowerCase() : "";
         return {
             title: String(Media.title || ""),
             artist: String(Media.artist || ""),
             album: String(Media.album || ""),
             duration: duration,
-            url: String(Media.trackUrl || "")
+            url: String(Media.trackUrl || ""),
+            mpd: /\bmpd\b|mpd-mpris|mpdris/.test(playerInfo)
         };
     }
 
@@ -94,6 +99,8 @@ Singleton {
     function cancelProcs() {
         if (sidecarProc.running)
             sidecarProc.running = false;
+        if (mpdPathProc.running)
+            mpdPathProc.running = false;
         if (lrclibGetProc.running)
             lrclibGetProc.running = false;
         if (lrclibSearchProc.running)
@@ -230,21 +237,52 @@ Singleton {
         'dir=$(dirname -- "$p")',
         'base=$(basename -- "$p")',
         'stem="${base%.*}"',
-        'for cand in "$dir/$stem.lrc" "$dir/$stem.LRC" "$p.lrc" "$dir/$stem.txt" "$dir/lyrics/$stem.lrc" "$dir/$stem.srt"; do',
+        'for cand in "$dir/$stem.lrc" "$dir/$stem.LRC" "$p.lrc" "$dir/$stem.txt" "$dir/lyrics/$stem.lrc"; do',
         '  if [ -f "$cand" ]; then cat -- "$cand"; exit 0; fi',
         'done',
         'exit 1'
     ].join("\n")
 
-    function startSidecar() {
-        var localPath = root.filePathFromUrl(root.queryTrack.url);
-        if (localPath.length === 0) {
+    // mpd-mpris does not expose xesam:url, so ask MPD for the current
+    // relative track path and resolve it against music_directory.
+    readonly property string mpdPathScript: [
+        'command -v mpc >/dev/null 2>&1 || exit 1',
+        'file=$(mpc --format "%file%" current 2>/dev/null | head -n 1)',
+        '[ -n "$file" ] || exit 1',
+        'case "$file" in /*) printf "%s" "$file"; exit 0;; esac',
+        'conf="${XDG_CONFIG_HOME:-$HOME/.config}/mpd/mpd.conf"',
+        'dir=""',
+        'if [ -f "$conf" ]; then',
+        '  dir=$(awk -F\'"\' \'/^[[:space:]]*music_directory[[:space:]]/ {print $2; exit}\' "$conf" 2>/dev/null)',
+        'fi',
+        '[ -n "$dir" ] || dir="$HOME/Music"',
+        'case "$dir" in "~") dir="$HOME" ;; "~/"*) dir="$HOME/${dir:2}" ;; esac',
+        'printf "%s/%s" "${dir%/}" "$file"'
+    ].join("\n")
+
+    function startSidecarForPath(localPath) {
+        if (String(localPath || "").length === 0) {
             root.startLrclibGet();
             return;
         }
         sidecarProc.startedGen = root.lookupGen;
         sidecarProc.command = ["bash", "-c", root.sidecarScript, "nshell-lyrics", localPath];
         sidecarProc.running = true;
+    }
+
+    function startSidecar() {
+        var localPath = root.filePathFromUrl(root.queryTrack.url);
+        if (localPath.length > 0) {
+            root.startSidecarForPath(localPath);
+            return;
+        }
+        if (root.queryTrack.mpd === true) {
+            mpdPathProc.startedGen = root.lookupGen;
+            mpdPathProc.command = ["bash", "-c", root.mpdPathScript];
+            mpdPathProc.running = true;
+            return;
+        }
+        root.startLrclibGet();
     }
 
     function parseLrc(raw) {
@@ -583,6 +621,33 @@ Singleton {
             }
         }
         root.finishNotFound();
+    }
+
+    Process {
+        id: mpdPathProc
+        property int startedGen: -1
+        command: []
+        running: false
+
+        stdout: StdioCollector {
+            id: mpdPathOut
+            waitForEnd: true
+        }
+
+        stderr: StdioCollector {
+            id: mpdPathErr
+            waitForEnd: true
+        }
+
+        onExited: function (exitCode, exitStatus) {
+            if (startedGen !== root.lookupGen)
+                return;
+            var p = exitCode === 0 ? String(mpdPathOut.text || "").trim() : "";
+            if (p.length > 0 && p.indexOf("\n") < 0)
+                root.startSidecarForPath(p);
+            else
+                root.startLrclibGet();
+        }
     }
 
     Process {

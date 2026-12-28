@@ -19,6 +19,10 @@ Item {
     property var peaks: []
     property bool primed: false
     property int warmupMs: 450
+    property real baselineRatio: 0.76
+    property bool reflection: true
+    property bool showPeaks: true
+    property real barRadius: 4
 
     implicitWidth: 732
     implicitHeight: 96
@@ -125,10 +129,10 @@ Item {
             if (bw <= 0)
                 return;
 
-            var radius = Math.min(bw / 2, 4);
-            var baseY = Math.round(height * 0.76);
+            var radius = Math.min(bw / 2, root.barRadius);
+            var baseY = Math.round(height * Math.max(0, Math.min(1, root.baselineRatio)));
             var maxH = baseY - 7;
-            var reflH = Math.max(0, height - baseY - 4);
+            var reflH = root.reflection ? Math.max(0, height - baseY - 4) : 0;
 
             // Baseline.
             ctx.fillStyle = root.rgba(root.accent, 0.10);
@@ -164,7 +168,7 @@ Item {
                     ctx.fill();
                 }
 
-                var peak = root.peaks && root.peaks[idx] !== undefined ? root.peaks[idx] : 0;
+                var peak = root.showPeaks && root.peaks && root.peaks[idx] !== undefined ? root.peaks[idx] : 0;
                 if (peak > 0.035) {
                     var py = Math.max(1.5, baseY - Math.max(2.5, peak * maxH) - 4);
                     ctx.fillStyle = root.rgba(root.accent, 0.95);
@@ -208,12 +212,12 @@ Item {
                     var v = parseInt(parts[i], 10);
                     var target = isNaN(v) ? 0 : Math.max(0, Math.min(1, v / 100));
                     var cur = root.levels && root.levels[i] !== undefined ? root.levels[i] : target;
-                    var k = target > cur ? 0.5 : 0.13;
+                    var k = target > cur ? 0.18 : 0.06;
                     var next = cur + (target - cur) * k;
                     out.push(next);
 
                     var peak = root.peaks && root.peaks[i] !== undefined ? root.peaks[i] : 0;
-                    pk.push(next > peak ? next : Math.max(next, peak - 0.018));
+                    pk.push(next > peak ? next : Math.max(next, peak - 0.008));
                 }
 
                 root.levels = out;

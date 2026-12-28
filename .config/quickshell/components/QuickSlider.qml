@@ -19,14 +19,14 @@ Item {
     // Track styling follows nshell's existing translucent accent tracks.
     property color trackColor: Qt.alpha(Theme.accent, 0.14)
     property color trackBorderColor: Qt.alpha(Theme.accent, 0.14)
-    property color focusBorderColor: Qt.alpha(Theme.accent, 0.65)
+    property color focusBorderColor: Qt.alpha(Theme.accent, 0.14)
     property real trackHeight: variant === "seek" ? 4 : 8
 
     signal moved(real fraction)
     signal wheeled(int direction)
 
     readonly property color accentHover: Qt.tint(Theme.accent, Qt.rgba(1, 1, 1, 0.35))
-    readonly property real knobBaseSize: variant === "brightness" ? 14 : (variant === "seek" ? 10 : 12)
+    readonly property real knobBaseSize: variant === "brightness" ? 14 : (variant === "seek" ? 10 : 14)
     readonly property real knobActiveSize: variant === "brightness" ? 18 : (variant === "seek" ? 14 : 16)
     readonly property real knobDiameter: knobActive ? knobActiveSize : knobBaseSize
 
@@ -54,7 +54,7 @@ Item {
         height: root.trackHeight
         radius: height / 2
         color: root.trackColor
-        border.width: root.variant === "seek" ? 0 : 1
+        border.width: 1
         border.color: root.focused ? root.focusBorderColor : root.trackBorderColor
 
         Behavior on border.color {
@@ -67,9 +67,7 @@ Item {
             width: track.width * root.shownValue
             height: parent.height
             radius: parent.radius
-            color: root.dimmed
-                ? Theme.muted
-                : (root.variant === "seek" && root.dragging ? root.accentHover : Theme.accent)
+            color: root.dimmed ? Qt.alpha(Theme.accent, .2) : (root.variant === "seek" && root.dragging ? root.accentHover : Theme.accent)
 
             Behavior on color {
                 ColorAnimation {
@@ -87,15 +85,9 @@ Item {
             radius: width / 2
             x: root.shownValue * (track.width - width)
             anchors.verticalCenter: parent.verticalCenter
-            color: root.dimmed
-                ? Theme.muted
-                : (root.variant === "seek"
-                    ? Theme.accent
-                    : (root.dragging ? root.accentHover : Theme.text))
+            color: root.dimmed ? Theme.accent : (root.variant === "seek" ? Theme.accent : (root.dragging ? root.accentHover : Theme.text))
             border.width: 2
-            border.color: root.dimmed
-                ? Theme.muted
-                : (root.variant === "seek" ? root.accentHover : Theme.accent)
+            border.color: root.dimmed ? Theme.accent : (root.variant === "seek" ? root.accentHover : Theme.accent)
 
             Behavior on width {
                 NumberAnimation {

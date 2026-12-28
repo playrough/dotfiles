@@ -13,6 +13,7 @@ FloatingWindow {
     id: win
 
     property bool shown: false
+    property bool spectrumMode: false
     property real curPos: 0
     property real curLen: 0
     property real lastTickAt: 0
@@ -48,14 +49,23 @@ FloatingWindow {
     readonly property real progress: win.curLen > 0 ? Math.max(0, Math.min(1, win.shownPos / win.curLen)) : 0
 
     readonly property bool compactHeight: mainArea.height > 0 && mainArea.height < 330
-    readonly property real leftWidth: Math.max(196, Math.min(320, mainArea.width * 0.30))
     readonly property real coverSize: {
-        if (mainArea.height <= 0 || win.leftWidth <= 0)
+        if (mainArea.width <= 0 || mainArea.height <= 0)
             return 220;
+        var widthBudget = Math.max(110, Math.min(260, mainArea.width * 0.30));
         if (win.compactHeight)
-            return Math.max(56, Math.min(150, win.leftWidth, mainArea.height - 96));
-        return Math.max(110, Math.min(win.leftWidth, 260, mainArea.height - 190));
+            return Math.max(56, Math.min(150, widthBudget, mainArea.height - 96));
+        return Math.max(110, Math.min(widthBudget, mainArea.height - 190));
     }
+    readonly property real leftWidth: win.coverSize
+    readonly property real transportScale: win.coverSize > 0 ? Math.max(0, Math.min(1, win.coverSize / 210)) : 1
+    readonly property int transportSmallSize: Math.floor(34 * win.transportScale)
+    readonly property int transportPlaySize: Math.floor(42 * win.transportScale)
+    readonly property int transportSpacing: Math.floor(8 * win.transportScale)
+    readonly property int transportRadius: Math.max(2, Math.round(8 * win.transportScale))
+    readonly property int transportIconSize: Math.max(8, Math.round(16 * win.transportScale))
+    readonly property int transportSkipIconSize: Math.max(9, Math.round(17 * win.transportScale))
+    readonly property int playIconSize: Math.max(10, Math.round(22 * win.transportScale))
 
     readonly property int lyricCurrentSize: Math.max(19, Math.min(32, Math.round(win.width * 0.026)))
     readonly property int lyricSideSize: Math.max(13, Math.min(18, Math.round(win.width * 0.0145)))
@@ -275,10 +285,10 @@ FloatingWindow {
         return win.shown;
     }
 
-    title: "Now Playing"
+    title: win.spectrumMode ? "Now Playing Spectrum" : "Now Playing"
     implicitWidth: 1180
     implicitHeight: 760
-    minimumSize: Qt.size(680, 460)
+    // minimumSize: Qt.size(680, 460)
     color: "transparent"
     visible: win.shown
 
@@ -288,10 +298,15 @@ FloatingWindow {
             win.lastTickAt = Date.now();
             win.syncPosition();
             focusTimer.restart();
+        } else {
+            win.spectrumMode = false;
         }
     }
 
-    onClosed: win.shown = false
+    onClosed: {
+        win.shown = false;
+        win.spectrumMode = false;
+    }
 
     Timer {
         id: focusTimer
@@ -380,6 +395,7 @@ FloatingWindow {
 
         // Warm accent wash across the header, matching the cheatsheet.
         Rectangle {
+            visible: !win.spectrumMode
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.top: parent.top
@@ -397,6 +413,7 @@ FloatingWindow {
         }
 
         Rectangle {
+            visible: !win.spectrumMode
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: parent.bottom
@@ -414,6 +431,12 @@ FloatingWindow {
                     return;
                 if (event.key === Qt.Key_Escape) {
                     win.closeVisualizer();
+                    event.accepted = true;
+                } else if (event.key === Qt.Key_V) {
+                    win.spectrumMode = !win.spectrumMode;
+                    event.accepted = true;
+                } else if (event.key === Qt.Key_Q && win.spectrumMode) {
+                    win.spectrumMode = false;
                     event.accepted = true;
                 } else if (event.key === Qt.Key_Space) {
                     Media.toggle();
@@ -445,6 +468,7 @@ FloatingWindow {
             // ── Header ──────────────────────────────────────────────
             Item {
                 id: header
+                visible: !win.spectrumMode
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.top: parent.top
@@ -594,6 +618,57 @@ FloatingWindow {
                     }
 
                     Item {
+                        id: spectrumModeButton
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 30
+                        height: 30
+
+                        Rectangle {
+                            anchors.fill: parent
+                            radius: 8
+                            color: spectrumModeMouse.containsMouse ? Qt.alpha(Theme.accent, 0.18) : Qt.alpha(Theme.surfaceHigh, 0.26)
+                            border.width: 1
+                            border.color: spectrumModeMouse.containsMouse ? Qt.alpha(Theme.accent, 0.55) : Qt.alpha(Theme.accent, 0.14)
+
+                            Behavior on color {
+                                ColorAnimation {
+                                    duration: Theme.durHover
+                                }
+                            }
+                            Behavior on border.color {
+                                ColorAnimation {
+                                    duration: Theme.durHover
+                                }
+                            }
+                        }
+
+                        IconText {
+                            anchors.centerIn: parent
+                            text: "graphic_eq"
+                            font.pixelSize: 15
+                            fill: 0
+                            color: spectrumModeMouse.containsMouse ? Theme.accent : Qt.alpha(Theme.subtext, 0.85)
+
+                            Behavior on color {
+                                ColorAnimation {
+                                    duration: Theme.durHover
+                                }
+                            }
+                        }
+
+                        MouseArea {
+                            id: spectrumModeMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                win.spectrumMode = true;
+                                contentRoot.forceActiveFocus();
+                            }
+                        }
+                    }
+
+                    Item {
                         id: closeButton
                         anchors.verticalCenter: parent.verticalCenter
                         width: 30
@@ -645,6 +720,7 @@ FloatingWindow {
 
             Rectangle {
                 id: topDivider
+                visible: !win.spectrumMode
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.top: header.bottom
@@ -656,6 +732,7 @@ FloatingWindow {
             // ── Main area: cover + transport | lyrics ───────────────
             Item {
                 id: mainArea
+                visible: !win.spectrumMode
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.top: topDivider.bottom
@@ -852,7 +929,7 @@ FloatingWindow {
                         Row {
                             anchors.horizontalCenter: parent.horizontalCenter
                             anchors.verticalCenter: parent.verticalCenter
-                            spacing: 8
+                            spacing: win.transportSpacing
 
                             Rectangle {
                                 id: shuffleButton
@@ -860,9 +937,9 @@ FloatingWindow {
                                 readonly property bool on: Media.shuffleEnabled
 
                                 anchors.verticalCenter: parent.verticalCenter
-                                width: 34
-                                height: 34
-                                radius: 8
+                                width: win.transportSmallSize
+                                height: win.transportSmallSize
+                                radius: win.transportRadius
                                 color: !shuffleButton.usable ? Qt.alpha(Theme.surface, .22) : (shuffleArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : (shuffleButton.on ? Qt.alpha(Theme.accent, 0.16) : Qt.alpha(Theme.surface, .22)))
                                 border.width: 1
                                 border.color: !shuffleButton.usable ? Qt.alpha(Theme.accent, 0.10) : (shuffleArea.containsMouse ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, shuffleButton.on ? 0.5 : 0.16))
@@ -876,7 +953,7 @@ FloatingWindow {
                                 IconText {
                                     anchors.centerIn: parent
                                     text: "shuffle"
-                                    font.pixelSize: 16
+                                    font.pixelSize: win.transportIconSize
                                     fill: shuffleButton.on ? 1 : 0
                                     color: !shuffleButton.usable ? Qt.alpha(Theme.subtext, 0.35) : (shuffleButton.on ? Theme.accent : Theme.text)
                                 }
@@ -896,9 +973,9 @@ FloatingWindow {
                                 readonly property bool usable: win.player ? win.player.canGoPrevious : false
 
                                 anchors.verticalCenter: parent.verticalCenter
-                                width: 34
-                                height: 34
-                                radius: 8
+                                width: win.transportSmallSize
+                                height: win.transportSmallSize
+                                radius: win.transportRadius
                                 color: !prevButton.usable ? Qt.alpha(Theme.surface, .22) : (prevArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .22))
                                 border.width: 1
                                 border.color: !prevButton.usable ? Qt.alpha(Theme.accent, 0.10) : (prevArea.containsMouse ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, 0.16))
@@ -912,7 +989,7 @@ FloatingWindow {
                                 IconText {
                                     anchors.centerIn: parent
                                     text: "skip_previous"
-                                    font.pixelSize: 17
+                                    font.pixelSize: win.transportSkipIconSize
                                     fill: 0
                                     color: prevButton.usable ? Theme.text : Qt.alpha(Theme.subtext, 0.35)
                                 }
@@ -931,9 +1008,9 @@ FloatingWindow {
                                 id: playButton
                                 readonly property bool usable: win.player ? win.player.canTogglePlaying : false
 
-                                width: 42
-                                height: 42
-                                radius: 8
+                                width: win.transportPlaySize
+                                height: win.transportPlaySize
+                                radius: win.transportRadius
                                 color: !playButton.usable ? Qt.alpha(Theme.surface, .22) : (playArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.accent, 0.16))
                                 border.width: 1
                                 border.color: !playButton.usable ? Qt.alpha(Theme.accent, 0.10) : (playArea.containsMouse ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, 0.45))
@@ -947,7 +1024,7 @@ FloatingWindow {
                                 IconText {
                                     anchors.centerIn: parent
                                     text: win.playing ? "pause" : "play_arrow"
-                                    font.pixelSize: 22
+                                    font.pixelSize: win.playIconSize
                                     fill: 0
                                     color: playButton.usable ? Theme.accent : Qt.alpha(Theme.subtext, 0.35)
                                 }
@@ -967,9 +1044,9 @@ FloatingWindow {
                                 readonly property bool usable: win.player ? win.player.canGoNext : false
 
                                 anchors.verticalCenter: parent.verticalCenter
-                                width: 34
-                                height: 34
-                                radius: 8
+                                width: win.transportSmallSize
+                                height: win.transportSmallSize
+                                radius: win.transportRadius
                                 color: !nextButton.usable ? Qt.alpha(Theme.surface, .22) : (nextArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .22))
                                 border.width: 1
                                 border.color: !nextButton.usable ? Qt.alpha(Theme.accent, 0.10) : (nextArea.containsMouse ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, 0.16))
@@ -983,7 +1060,7 @@ FloatingWindow {
                                 IconText {
                                     anchors.centerIn: parent
                                     text: "skip_next"
-                                    font.pixelSize: 17
+                                    font.pixelSize: win.transportSkipIconSize
                                     fill: 0
                                     color: nextButton.usable ? Theme.text : Qt.alpha(Theme.subtext, 0.35)
                                 }
@@ -1005,9 +1082,9 @@ FloatingWindow {
                                 readonly property bool on: loopButton.mode !== "none"
 
                                 anchors.verticalCenter: parent.verticalCenter
-                                width: 34
-                                height: 34
-                                radius: 8
+                                width: win.transportSmallSize
+                                height: win.transportSmallSize
+                                radius: win.transportRadius
                                 color: !loopButton.usable ? Qt.alpha(Theme.surface, .22) : (loopArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : (loopButton.on ? Qt.alpha(Theme.accent, 0.16) : Qt.alpha(Theme.surface, .22)))
                                 border.width: 1
                                 border.color: !loopButton.usable ? Qt.alpha(Theme.accent, 0.10) : (loopArea.containsMouse ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, loopButton.on ? 0.5 : 0.16))
@@ -1021,7 +1098,7 @@ FloatingWindow {
                                 IconText {
                                     anchors.centerIn: parent
                                     text: loopButton.mode === "track" ? "repeat_one" : "repeat"
-                                    font.pixelSize: 16
+                                    font.pixelSize: win.transportIconSize
                                     fill: loopButton.on ? 1 : 0
                                     color: !loopButton.usable ? Qt.alpha(Theme.subtext, 0.35) : (loopButton.on ? Theme.accent : Theme.text)
                                 }
@@ -1092,9 +1169,7 @@ FloatingWindow {
 
                                 IconText {
                                     anchors.verticalCenter: parent.verticalCenter
-                                    text: Lyrics.state === "ready"
-                                        ? (Lyrics.instrumental ? "graphic_eq" : (Lyrics.synced ? "sync" : "lyrics"))
-                                        : "search"
+                                    text: Lyrics.state === "ready" ? (Lyrics.instrumental ? "graphic_eq" : (Lyrics.synced ? "sync" : "lyrics")) : "search"
                                     font.pixelSize: 11
                                     fill: 0
                                     color: Qt.alpha(Theme.accent, 0.9)
@@ -1149,102 +1224,60 @@ FloatingWindow {
                                 anchors.verticalCenter: parent.verticalCenter
                                 spacing: Math.max(8, Math.min(18, lyricStage.height * 0.045))
 
-                                Text {
+                                AnimatedLyricText {
                                     width: parent.width
                                     visible: win.prevLyricText.length > 0
                                     text: win.prevLyricText
+                                    snapKey: Lyrics.loadedKey
                                     color: Qt.alpha(Theme.subtext, 0.52)
-                                    font.family: Theme.mono
-                                    font.pixelSize: win.lyricSideSize
-                                    horizontalAlignment: Text.AlignHCenter
-                                    wrapMode: Text.WordWrap
+                                    fontFamily: Theme.mono
+                                    pixelSize: win.lyricSideSize
                                     maximumLineCount: 2
-                                    elide: Text.ElideRight
                                     lineHeight: 1.15
-                                    renderType: Text.NativeRendering
-
-                                    Behavior on color {
-                                        ColorAnimation {
-                                            duration: Theme.durHover
-                                        }
-                                    }
+                                    durationOut: 150
+                                    durationIn: 220
+                                    shiftOut: 4
+                                    shiftIn: 6
+                                    scaleFrom: 1.0
+                                    scaleToOut: 1.0
                                 }
 
-                                Text {
+                                AnimatedLyricText {
                                     id: currentLyricText
 
-                                    property string pendingText: win.currentLyricText
-
                                     width: parent.width
-                                    horizontalAlignment: Text.AlignHCenter
+                                    text: win.currentLyricText
+                                    snapKey: Lyrics.loadedKey
                                     color: Theme.accent
-                                    font.family: Theme.mono
-                                    font.pixelSize: win.lyricCurrentSize
-                                    font.weight: Font.Bold
-                                    wrapMode: Text.WordWrap
+                                    fontFamily: Theme.mono
+                                    pixelSize: win.lyricCurrentSize
+                                    fontWeight: Font.Bold
                                     maximumLineCount: 4
-                                    elide: Text.ElideRight
                                     lineHeight: 1.12
-                                    renderType: Text.NativeRendering
-
-                                    onPendingTextChanged: {
-                                        if (pendingText === text)
-                                            return;
-                                        if (text.length === 0) {
-                                            currentFade.stop();
-                                            text = pendingText;
-                                            opacity = 1;
-                                            return;
-                                        }
-                                        currentFade.restart();
-                                    }
-
-                                    Component.onCompleted: {
-                                        if (pendingText.length > 0)
-                                            text = pendingText;
-                                    }
-
-                                    SequentialAnimation {
-                                        id: currentFade
-                                        alwaysRunToEnd: false
-
-                                        NumberAnimation {
-                                            target: currentLyricText
-                                            property: "opacity"
-                                            to: 0.0
-                                            duration: 110
-                                            easing.type: Easing.InQuad
-                                        }
-
-                                        ScriptAction {
-                                            script: {
-                                                currentLyricText.text = currentLyricText.pendingText;
-                                            }
-                                        }
-
-                                        NumberAnimation {
-                                            target: currentLyricText
-                                            property: "opacity"
-                                            to: 1.0
-                                            duration: 260
-                                            easing.type: Easing.OutCubic
-                                        }
-                                    }
+                                    durationOut: 180
+                                    durationIn: 360
+                                    shiftOut: 12
+                                    shiftIn: 14
+                                    scaleFrom: 0.94
+                                    scaleToOut: 0.985
                                 }
 
-                                Text {
+                                AnimatedLyricText {
                                     width: parent.width
                                     visible: win.nextLyricText.length > 0
                                     text: win.nextLyricText
+                                    snapKey: Lyrics.loadedKey
                                     color: Qt.alpha(Theme.text, 0.58)
-                                    font.family: Theme.mono
-                                    font.pixelSize: win.lyricSideSize
-                                    horizontalAlignment: Text.AlignHCenter
-                                    wrapMode: Text.WordWrap
+                                    fontFamily: Theme.mono
+                                    pixelSize: win.lyricSideSize
                                     maximumLineCount: 2
-                                    elide: Text.ElideRight
                                     lineHeight: 1.15
-                                    renderType: Text.NativeRendering
+                                    durationOut: 150
+                                    durationIn: 220
+                                    shiftOut: 4
+                                    shiftIn: 6
+                                    scaleFrom: 1.0
+                                    scaleToOut: 1.0
                                 }
                             }
                         }
@@ -1419,6 +1452,7 @@ FloatingWindow {
             // ── Spectrum card (same CavaSpectrum as Media tab) ──────
             Rectangle {
                 id: spectrumCard
+                visible: !win.spectrumMode
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.bottom: footer.top
@@ -1494,8 +1528,8 @@ FloatingWindow {
                     anchors.topMargin: 4
                     anchors.bottomMargin: 8
                     bands: 28
-                    framerate: 30
-                    active: win.visible && win.shown
+                    framerate: 60
+                    active: win.visible && win.shown && !win.spectrumMode
                     playing: win.playing
                 }
             }
@@ -1503,6 +1537,7 @@ FloatingWindow {
             // ── Footer ──────────────────────────────────────────────
             Item {
                 id: footer
+                visible: !win.spectrumMode
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
@@ -1541,12 +1576,39 @@ FloatingWindow {
                     anchors.topMargin: 6
                     width: Math.min(implicitWidth, footer.width * 0.58)
                     horizontalAlignment: Text.AlignRight
-                    text: "Space play · H/L track · S shuffle · O loop · R retry · Esc close"
+                    text: "Space play · H/L track · S shuffle · O loop · R retry · V spectrum · Esc close"
                     color: Qt.alpha(Theme.subtext, 0.52)
                     font.family: Theme.mono
                     font.pixelSize: 9
                     elide: Text.ElideLeft
                     renderType: Text.NativeRendering
+                }
+            }
+
+            // ── Spectrum-only mode ──────────────────────────────────
+            CavaSpectrum {
+                id: fullSpectrum
+                visible: win.spectrumMode
+                anchors.fill: parent
+                anchors.leftMargin: 10
+                anchors.rightMargin: 10
+                anchors.bottomMargin: 10
+                z: 10
+                bands: 28
+                framerate: 60
+                active: win.visible && win.shown && win.spectrumMode
+                playing: win.playing
+            }
+
+            MouseArea {
+                visible: win.spectrumMode
+                anchors.fill: parent
+                z: 11
+                acceptedButtons: Qt.LeftButton
+                cursorShape: Qt.OpenHandCursor
+                onPressed: {
+                    contentRoot.forceActiveFocus();
+                    win.startSystemMove();
                 }
             }
         }

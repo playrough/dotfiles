@@ -132,7 +132,6 @@ Item {
         }
 
         root.curPos = root.curLen > 0 ? Math.min(p, root.curLen) : p;
-        console.log("MediaSync p=" + p + " len=" + root.curLen + " pos=" + root.curPos + " settle=" + root.settleDeadline + " now=" + now);
     }
 
     // Quickshell already extrapolates MPRIS position from its last timestamp,
@@ -368,8 +367,6 @@ Item {
                     enabled: root.player ? root.player.canSeek : false
                     dimmed: !(root.player ? root.player.canSeek : false)
                     showKnob: root.curLen > 0
-                    trackColor: Qt.alpha(Theme.subtext, 0.22)
-                    trackHeight: 4
 
                     onMoved: function (fraction) {
                         root.seekTo(fraction);
@@ -666,60 +663,60 @@ Item {
                     renderType: Text.NativeRendering
                 }
 
-                Rectangle {
-                    id: popOutButton
-                    anchors.verticalCenter: parent.verticalCenter
-                    width: popOutRow.implicitWidth + 16
-                    height: 22
-                    radius: 6
-                    color: popOutArea.containsMouse ? Qt.alpha(Theme.accent, 0.18) : Qt.alpha(Theme.surface, 0.28)
-                    border.width: 1
-                    border.color: popOutArea.containsMouse ? Qt.alpha(Theme.accent, 0.5) : Qt.alpha(Theme.accent, 0.16)
-
-                    Behavior on color {
-                        ColorAnimation {
-                            duration: Theme.durHover
-                        }
-                    }
-                    Behavior on border.color {
-                        ColorAnimation {
-                            duration: Theme.durHover
-                        }
-                    }
-
-                    Row {
-                        id: popOutRow
-                        anchors.centerIn: parent
-                        spacing: 4
-
-                        IconText {
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: "open_in_new"
-                            font.pixelSize: 12
-                            fill: 0
-                            color: popOutArea.containsMouse ? Theme.accent : Qt.alpha(Theme.subtext, 0.85)
-                        }
-
-                        Text {
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: "POP OUT"
-                            color: popOutArea.containsMouse ? Theme.accent : Qt.alpha(Theme.subtext, 0.85)
-                            font.family: Theme.mono
-                            font.pixelSize: 9
-                            font.weight: Font.Medium
-                            font.letterSpacing: 0.8
-                            renderType: Text.NativeRendering
-                        }
-                    }
-
-                    MouseArea {
-                        id: popOutArea
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: Quickshell.execDetached(["qs", "ipc", "call", "nshell", "mediaVisualizerOpen"])
-                    }
-                }
+                // Rectangle {
+                //     id: popOutButton
+                //     anchors.verticalCenter: parent.verticalCenter
+                //     width: popOutRow.implicitWidth + 16
+                //     height: 22
+                //     radius: 6
+                //     color: popOutArea.containsMouse ? Qt.alpha(Theme.accent, 0.18) : Qt.alpha(Theme.surface, 0.28)
+                //     border.width: 1
+                //     border.color: popOutArea.containsMouse ? Qt.alpha(Theme.accent, 0.5) : Qt.alpha(Theme.accent, 0.16)
+                //
+                //     Behavior on color {
+                //         ColorAnimation {
+                //             duration: Theme.durHover
+                //         }
+                //     }
+                //     Behavior on border.color {
+                //         ColorAnimation {
+                //             duration: Theme.durHover
+                //         }
+                //     }
+                //
+                //     Row {
+                //         id: popOutRow
+                //         anchors.centerIn: parent
+                //         spacing: 4
+                //
+                //         IconText {
+                //             anchors.verticalCenter: parent.verticalCenter
+                //             text: "open_in_new"
+                //             font.pixelSize: 12
+                //             fill: 0
+                //             color: popOutArea.containsMouse ? Theme.accent : Qt.alpha(Theme.subtext, 0.85)
+                //         }
+                //
+                //         Text {
+                //             anchors.verticalCenter: parent.verticalCenter
+                //             text: "POP OUT"
+                //             color: popOutArea.containsMouse ? Theme.accent : Qt.alpha(Theme.subtext, 0.85)
+                //             font.family: Theme.mono
+                //             font.pixelSize: 9
+                //             font.weight: Font.Medium
+                //             font.letterSpacing: 0.8
+                //             renderType: Text.NativeRendering
+                //         }
+                //     }
+                //
+                //     MouseArea {
+                //         id: popOutArea
+                //         anchors.fill: parent
+                //         hoverEnabled: true
+                //         cursorShape: Qt.PointingHandCursor
+                //         onClicked: Quickshell.execDetached(["qs", "ipc", "call", "nshell", "mediaVisualizerOpen"])
+                //     }
+                // }
             }
         }
 
@@ -729,7 +726,7 @@ Item {
             width: parent.width
             height: 96
             bands: 28
-            framerate: 30
+            framerate: 60
             active: root.visible
             playing: root.playing
         }

@@ -26,3 +26,8 @@ gui:
       - "{{colors.error.default.hex}}"
     defaultFgColor:
       - "{{colors.on_surface.default.hex}}"
+
+git:
+  diffRenderers:
+    - type: rawGit
+      name: git

@@ -497,7 +497,8 @@ FloatingWindow {
     title: "Keybind Cheatsheet"
     implicitWidth: 1160
     implicitHeight: 760
-    minimumSize: Qt.size(620, 420)
+    // Tall enough to keep the last sidebar category visible.
+    minimumSize: Qt.size(620, 470)
     color: "transparent"
     visible: win.shown
 

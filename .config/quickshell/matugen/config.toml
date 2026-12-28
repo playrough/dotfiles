@@ -86,6 +86,10 @@ post_hook = "tmux source-file ~/.config/tmux/tmux.conf"
 input_path = "templates/lazygit/lazygit.yml"
 output_path = "~/.config/lazygit/config.yml"
 
+[templates.git-colors]
+input_path = "templates/git/matugen-colors.conf"
+output_path = "~/.config/git/matugen-colors.conf"
+
 [templates.rmpc]
 input_path = "templates/rmpc.ron"
 output_path = "~/.config/rmpc/themes/matugen.ron"

@@ -14,6 +14,7 @@ FloatingWindow {
 
     property bool shown: false
     property bool spectrumMode: false
+    property bool lyricCardVisible: true
     property real curPos: 0
     property real curLen: 0
     property real lastTickAt: 0
@@ -48,14 +49,14 @@ FloatingWindow {
     readonly property real shownPos: win.curLen > 0 ? Math.min(win.curPos, win.curLen) : win.curPos
     readonly property real progress: win.curLen > 0 ? Math.max(0, Math.min(1, win.shownPos / win.curLen)) : 0
 
-    readonly property bool compactHeight: mainArea.height > 0 && mainArea.height < 330
+    readonly property bool compactHeight: mainArea.height > 0 && mainArea.height < 220
     readonly property real coverSize: {
         if (mainArea.width <= 0 || mainArea.height <= 0)
             return 220;
-        var widthBudget = Math.max(110, Math.min(260, mainArea.width * 0.30));
+        var widthBudget = Math.max(110, Math.min(300, mainArea.width * 0.30));
         if (win.compactHeight)
             return Math.max(56, Math.min(150, widthBudget, mainArea.height - 96));
-        return Math.max(110, Math.min(widthBudget, mainArea.height - 190));
+        return Math.max(110, Math.min(widthBudget, mainArea.height - 175));
     }
     readonly property real leftWidth: win.coverSize
     readonly property real transportScale: win.coverSize > 0 ? Math.max(0, Math.min(1, win.coverSize / 210)) : 1
@@ -288,7 +289,8 @@ FloatingWindow {
     title: win.spectrumMode ? "Now Playing Spectrum" : "Now Playing"
     implicitWidth: 1180
     implicitHeight: 760
-    // minimumSize: Qt.size(680, 460)
+    // Keep the default-mode layout (lyrics shown or hidden) intact.
+    minimumSize: Qt.size(480, 560)
     color: "transparent"
     visible: win.shown
 
@@ -300,12 +302,14 @@ FloatingWindow {
             focusTimer.restart();
         } else {
             win.spectrumMode = false;
+            win.lyricCardVisible = true;
         }
     }
 
     onClosed: {
         win.shown = false;
         win.spectrumMode = false;
+        win.lyricCardVisible = true;
     }
 
     Timer {
@@ -437,6 +441,9 @@ FloatingWindow {
                     event.accepted = true;
                 } else if (event.key === Qt.Key_Q && win.spectrumMode) {
                     win.spectrumMode = false;
+                    event.accepted = true;
+                } else if (event.key === Qt.Key_T && !win.spectrumMode) {
+                    win.lyricCardVisible = !win.lyricCardVisible;
                     event.accepted = true;
                 } else if (event.key === Qt.Key_Space) {
                     Media.toggle();
@@ -618,6 +625,58 @@ FloatingWindow {
                     }
 
                     Item {
+                        id: lyricToggleButton
+                        visible: !win.spectrumMode
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 30
+                        height: 30
+
+                        Rectangle {
+                            anchors.fill: parent
+                            radius: 8
+                            color: lyricToggleMouse.containsMouse ? Qt.alpha(Theme.accent, 0.18) : (win.lyricCardVisible ? Qt.alpha(Theme.accent, 0.16) : Qt.alpha(Theme.surfaceHigh, 0.26))
+                            border.width: 1
+                            border.color: lyricToggleMouse.containsMouse ? Qt.alpha(Theme.accent, 0.55) : Qt.alpha(Theme.accent, win.lyricCardVisible ? 0.45 : 0.14)
+
+                            Behavior on color {
+                                ColorAnimation {
+                                    duration: Theme.durHover
+                                }
+                            }
+                            Behavior on border.color {
+                                ColorAnimation {
+                                    duration: Theme.durHover
+                                }
+                            }
+                        }
+
+                        IconText {
+                            anchors.centerIn: parent
+                            text: "lyrics"
+                            font.pixelSize: 15
+                            fill: 0
+                            color: win.lyricCardVisible ? Theme.accent : Qt.alpha(Theme.subtext, 0.85)
+
+                            Behavior on color {
+                                ColorAnimation {
+                                    duration: Theme.durHover
+                                }
+                            }
+                        }
+
+                        MouseArea {
+                            id: lyricToggleMouse
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                win.lyricCardVisible = !win.lyricCardVisible;
+                                contentRoot.forceActiveFocus();
+                            }
+                        }
+                    }
+
+                    Item {
                         id: spectrumModeButton
                         anchors.verticalCenter: parent.verticalCenter
                         width: 30
@@ -745,10 +804,85 @@ FloatingWindow {
                 // Left column
                 Item {
                     id: leftCol
+                    readonly property real hiddenInfoWidth: Math.min(560, parent.width * 0.8)
+                    readonly property real hiddenProgressWidth: Math.min(480, parent.width * 0.48)
+                    readonly property real hiddenCover: {
+                        var reserve = 16 + infoBlock.implicitHeight + 14 + (win.active ? progressBox.height + 10 : 0) + transportBox.height;
+                        return Math.max(84, Math.min(280, mainArea.width * 0.26, mainArea.height * 0.46, mainArea.height - reserve));
+                    }
+                    readonly property real hiddenGroupHeight: hiddenCover + 16 + infoBlock.implicitHeight + 14 + (win.active ? progressBox.height + 10 : 0) + transportBox.height
+
                     anchors.left: parent.left
                     anchors.top: parent.top
                     anchors.bottom: parent.bottom
                     width: win.leftWidth
+
+                    states: State {
+                        name: "lyricsHidden"
+                        when: !win.lyricCardVisible
+
+                        AnchorChanges {
+                            target: leftCol
+                            anchors.top: undefined
+                            anchors.bottom: undefined
+                            anchors.verticalCenter: parent.verticalCenter
+                        }
+
+                        PropertyChanges {
+                            target: leftCol
+                            width: parent.width
+                            height: leftCol.hiddenGroupHeight
+                        }
+
+                        AnchorChanges {
+                            target: coverCard
+                            anchors.left: undefined
+                            anchors.horizontalCenter: parent.horizontalCenter
+                        }
+
+                        PropertyChanges {
+                            target: coverCard
+                            width: leftCol.hiddenCover
+                            height: leftCol.hiddenCover
+                        }
+
+                        AnchorChanges {
+                            target: infoBlock
+                            anchors.left: undefined
+                            anchors.right: undefined
+                            anchors.horizontalCenter: parent.horizontalCenter
+                        }
+
+                        PropertyChanges {
+                            target: infoBlock
+                            width: leftCol.hiddenInfoWidth
+                        }
+
+                        AnchorChanges {
+                            target: progressBox
+                            anchors.left: undefined
+                            anchors.right: undefined
+                            anchors.horizontalCenter: parent.horizontalCenter
+                        }
+
+                        PropertyChanges {
+                            target: progressBox
+                            width: leftCol.hiddenProgressWidth
+                        }
+                    }
+
+                    transitions: Transition {
+                        AnchorAnimation {
+                            duration: 220
+                            easing.type: Easing.OutCubic
+                        }
+
+                        NumberAnimation {
+                            properties: "width,height"
+                            duration: 220
+                            easing.type: Easing.OutCubic
+                        }
+                    }
 
                     Rectangle {
                         id: coverCard
@@ -756,15 +890,21 @@ FloatingWindow {
                         anchors.top: parent.top
                         width: win.coverSize
                         height: win.coverSize
-                        radius: 14
+                        radius: win.lyricCardVisible ? 14 : 18
                         color: Qt.alpha(Theme.surface, 0.5)
                         border.width: 1
-                        border.color: win.playing ? Qt.alpha(Theme.accent, 0.5) : Qt.alpha(Theme.accent, 0.16)
+                        border.color: win.playing ? Qt.alpha(Theme.accent, win.lyricCardVisible ? 0.5 : 0.68) : Qt.alpha(Theme.accent, 0.16)
                         clip: true
 
                         Behavior on border.color {
                             ColorAnimation {
                                 duration: Theme.durHover
+                            }
+                        }
+                        Behavior on radius {
+                            NumberAnimation {
+                                duration: 220
+                                easing.type: Easing.OutCubic
                             }
                         }
 
@@ -784,7 +924,7 @@ FloatingWindow {
                             anchors.centerIn: parent
                             visible: artwork.status !== Image.Ready
                             text: "music_note"
-                            font.pixelSize: Math.max(28, Math.min(52, win.coverSize * 0.28))
+                            font.pixelSize: Math.max(28, Math.min(52, (win.lyricCardVisible ? win.coverSize : leftCol.hiddenCover) * 0.28))
                             fill: 0
                             color: Qt.alpha(Theme.accent, 0.45)
                         }
@@ -829,20 +969,21 @@ FloatingWindow {
 
                     Column {
                         id: infoBlock
-                        visible: !win.compactHeight
+                        visible: win.lyricCardVisible ? !win.compactHeight : true
                         anchors.left: parent.left
                         anchors.right: parent.right
                         anchors.top: coverCard.bottom
-                        anchors.topMargin: 12
-                        spacing: 3
+                        anchors.topMargin: win.lyricCardVisible ? 12 : 16
+                        spacing: win.lyricCardVisible ? 3 : 4
 
                         Text {
                             width: parent.width
                             text: win.trackTitle
                             color: Theme.text
                             font.family: Theme.mono
-                            font.pixelSize: 17
+                            font.pixelSize: win.lyricCardVisible ? 17 : 20
                             font.weight: Font.Medium
+                            horizontalAlignment: win.lyricCardVisible ? Text.AlignLeft : Text.AlignHCenter
                             elide: Text.ElideRight
                             renderType: Text.NativeRendering
                         }
@@ -852,18 +993,20 @@ FloatingWindow {
                             text: win.trackArtist
                             color: Theme.subtext
                             font.family: Theme.mono
-                            font.pixelSize: 12
+                            font.pixelSize: win.lyricCardVisible ? 12 : 13
+                            horizontalAlignment: win.lyricCardVisible ? Text.AlignLeft : Text.AlignHCenter
                             elide: Text.ElideRight
                             renderType: Text.NativeRendering
                         }
 
                         Text {
                             width: parent.width
-                            visible: win.trackAlbum.length > 0
+                            visible: win.trackAlbum.length > 0 && (win.lyricCardVisible || !win.compactHeight)
                             text: win.trackAlbum
                             color: Qt.alpha(Theme.subtext, 0.72)
                             font.family: Theme.mono
-                            font.pixelSize: 11
+                            font.pixelSize: win.lyricCardVisible ? 11 : 12
+                            horizontalAlignment: win.lyricCardVisible ? Text.AlignLeft : Text.AlignHCenter
                             elide: Text.ElideRight
                             renderType: Text.NativeRendering
                         }
@@ -875,7 +1018,7 @@ FloatingWindow {
                         anchors.left: parent.left
                         anchors.right: parent.right
                         anchors.bottom: transportBox.top
-                        anchors.bottomMargin: win.compactHeight ? 4 : 8
+                        anchors.bottomMargin: win.lyricCardVisible ? (win.compactHeight ? 4 : 8) : 10
                         height: 36
 
                         QuickSlider {
@@ -1119,6 +1262,9 @@ FloatingWindow {
                 // Right column: lyric stage
                 Rectangle {
                     id: lyricPanel
+                    visible: win.lyricCardVisible || opacity > 0.01
+                    enabled: win.lyricCardVisible
+                    opacity: win.lyricCardVisible ? 1 : 0
                     anchors.left: leftCol.right
                     anchors.leftMargin: 16
                     anchors.right: parent.right
@@ -1129,6 +1275,13 @@ FloatingWindow {
                     border.width: 1
                     border.color: Qt.alpha(Theme.accent, 0.12)
                     clip: true
+
+                    Behavior on opacity {
+                        NumberAnimation {
+                            duration: Theme.durHover
+                            easing.type: Easing.OutCubic
+                        }
+                    }
 
                     Item {
                         id: lyricHeader
@@ -1576,7 +1729,7 @@ FloatingWindow {
                     anchors.topMargin: 6
                     width: Math.min(implicitWidth, footer.width * 0.58)
                     horizontalAlignment: Text.AlignRight
-                    text: "Space play · H/L track · S shuffle · O loop · R retry · V spectrum · Esc close"
+                    text: "Space play · H/L track · S shuffle · O loop · R retry · T lyrics · V spectrum · Esc close"
                     color: Qt.alpha(Theme.subtext, 0.52)
                     font.family: Theme.mono
                     font.pixelSize: 9

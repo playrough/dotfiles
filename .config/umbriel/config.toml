@@ -377,7 +377,7 @@ default_position = { x = 0, y = 0, anchor = "center" }
 [[window_rule]]
 match.title = "^Now Playing( Spectrum)?$"
 default_floating = true
-default_floating_size_px = { width = 1180, height = 760 }
+default_floating_size_px = { width = 1280, height = 760 }
 default_position = { x = 0, y = 0, anchor = "center" }
 blur = true
 

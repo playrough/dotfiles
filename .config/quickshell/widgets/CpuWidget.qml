@@ -17,9 +17,11 @@ BarWidget {
         fill: 1
     }
 
-    UiText {
+    BarTextSlot {
+        id: cpuText
+        sampleText: "100%"
         text: String(Math.min(100, Perf.cpuPercent)).padStart(2, "0") + "%"
-        color: contentColor
-        font.pixelSize: 14
+        color: root.contentColor
+        pixelSize: 14
     }
 }

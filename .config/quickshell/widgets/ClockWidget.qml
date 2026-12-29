@@ -42,20 +42,21 @@ BarWidget {
         precision: SystemClock.Minutes
     }
 
-    UiText {
-        anchors.verticalCenter: parent.verticalCenter
+    BarTextSlot {
+        id: timeLabel
+        sampleText: root.clock24h ? "00:00" : "12:00 PM"
         text: root.timeText
         color: Theme.accent
-        font.pixelSize: 14
-        font.letterSpacing: 1
+        pixelSize: 14
+        letterSpacing: 1
     }
 
-    UiText {
-        anchors.verticalCenter: parent.verticalCenter
+    BarTextSlot {
+        id: dateLabel
+        sampleText: "Wed 30"
         text: root.dateText
         color: Qt.alpha(Theme.accent, 0.5)
-        font.family: Theme.mono
-        font.pixelSize: 11
-        font.letterSpacing: 0.5
+        pixelSize: 11
+        letterSpacing: 0.5
     }
 }

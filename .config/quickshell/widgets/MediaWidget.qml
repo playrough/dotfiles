@@ -8,6 +8,7 @@ BarWidget {
 
     readonly property var player: Media.player
     readonly property bool hasPlayer: Media.active
+    readonly property real titleMaxWidth: 150
 
     padding: 8
     contentSpacing: 5
@@ -86,14 +87,23 @@ BarWidget {
         }
     }
 
-    // Title: capped at 150px, scrolls only while playing.
+    // Title: natural width capped at 150px, scrolls only while playing.
     Item {
         id: titleClip
         visible: root.hasPlayer && Media.trackLabel.length > 0
-        width: Math.min(titleText.implicitWidth, 150)
+        readonly property real targetWidth: visible ? Math.min(Math.ceil(titleText.implicitWidth), root.titleMaxWidth) : 0
+
+        width: targetWidth
         height: 18
         anchors.verticalCenter: parent.verticalCenter
         clip: true
+
+        Behavior on width {
+            NumberAnimation {
+                duration: 180
+                easing.type: Easing.OutCubic
+            }
+        }
 
         // Marquee scroll shares the ~20 fps FrameClock tick with the cava
         // bars. The old 60 fps animation repainted the whole bar every frame.

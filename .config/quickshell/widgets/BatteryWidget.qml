@@ -47,6 +47,31 @@ Item {
 
     readonly property bool shown: hasBattery && modBattery
 
+    readonly property real visualContentWidth: {
+        let total = 0;
+        let count = 0;
+        for (let i = 0; i < row.children.length; i++) {
+            const child = row.children[i];
+            if (!child.visible)
+                continue;
+            let width = child.width;
+            if (child.barVisualWidth !== undefined) {
+                width = child.barVisualWidth;
+            } else if (child.text !== undefined && child.contentWidth !== undefined) {
+                width = child.contentWidth;
+            }
+            if (count > 0)
+                total += row.spacing;
+            total += Math.max(0, width);
+            count++;
+        }
+        return total;
+    }
+
+    readonly property real visualInset: Math.max(0, (row.implicitWidth - rootMod.visualContentWidth) / 2)
+    readonly property real hitX: rootMod.visualInset
+    readonly property real hitWidth: Math.max(1, rootMod.visualContentWidth + 16)
+
     implicitWidth: shown ? row.implicitWidth + 16 : 0
     implicitHeight: 28
 
@@ -55,7 +80,10 @@ Item {
     Rectangle {
         id: hoverBackdrop
 
-        anchors.fill: parent
+        x: rootMod.hitX
+        width: rootMod.hitWidth
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
         anchors.topMargin: 1
         anchors.bottomMargin: 1
         radius: 7
@@ -78,7 +106,8 @@ Item {
 
     Row {
         id: row
-        anchors.centerIn: parent
+        x: 8 + rootMod.visualInset
+        anchors.verticalCenter: parent.verticalCenter
         spacing: 4
 
         // Battery icon
@@ -287,23 +316,23 @@ Item {
         }
 
         // Battery percentage
-        UiText {
+        BarTextSlot {
+            id: percentText
             visible: rootMod.showPercent
-            anchors.verticalCenter: parent.verticalCenter
+            sampleText: "100%"
             text: rootMod.percent + "%"
             color: rootMod.battColor
-            font.pixelSize: 14
-            Behavior on color {
-                ColorAnimation {
-                    duration: 200
-                }
-            }
+            pixelSize: 14
+            colorDuration: 200
         }
     }
 
     MouseArea {
         id: batteryMouse
-        anchors.fill: parent
+        x: rootMod.hitX
+        width: rootMod.hitWidth
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
         hoverEnabled: true
         cursorShape: Qt.PointingHandCursor
         acceptedButtons: Qt.LeftButton

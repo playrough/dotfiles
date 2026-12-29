@@ -31,10 +31,12 @@ BarWidget {
         }
     }
 
-    UiText {
+    BarTextSlot {
+        id: countText
         visible: Bluetooth.connected && Bluetooth.connectedCount > 0
+        sampleText: "99"
         text: String(Bluetooth.connectedCount)
         color: root.contentColor
-        font.pixelSize: 14
+        pixelSize: 14
     }
 }

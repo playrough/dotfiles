@@ -45,13 +45,6 @@ PanelWindow {
             bar.controller.registerBar(bar);
     }
 
-    Behavior on implicitWidth {
-        NumberAnimation {
-            duration: 80
-            easing.type: Easing.OutCubic
-        }
-    }
-
     QtObject {
         id: barHost
 

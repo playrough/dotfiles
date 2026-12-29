@@ -8,6 +8,7 @@ BarWidget {
 
     readonly property string kind: Network.kind
     readonly property bool connected: Network.connected
+    readonly property real ssidMaxWidth: 120
 
     padding: 8
     contentSpacing: 6
@@ -42,20 +43,23 @@ BarWidget {
         color: root.contentColor
     }
 
-    TextMetrics {
-        id: ssidMetrics
-        font: ssidLabel.font
-        text: ssidLabel.text
-    }
-
     Item {
         id: ssidBox
 
         visible: root.kind === "wifi" && Network.ssid.length > 0
-        width: visible ? Math.ceil(ssidLabel.implicitWidth) : 0
+        readonly property real targetWidth: visible ? Math.min(Math.ceil(ssidLabel.implicitWidth), root.ssidMaxWidth) : 0
+
+        width: targetWidth
         implicitWidth: width
         implicitHeight: ssidLabel.implicitHeight
         anchors.verticalCenter: parent.verticalCenter
+
+        Behavior on width {
+            NumberAnimation {
+                duration: 180
+                easing.type: Easing.OutCubic
+            }
+        }
 
         UiText {
             id: ssidLabel
@@ -64,6 +68,8 @@ BarWidget {
             color: root.contentColor
             font.pixelSize: 12
             font.letterSpacing: 0.5
+            elide: Text.ElideRight
+            wrapMode: Text.NoWrap
         }
     }
 }

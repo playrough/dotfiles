@@ -27,14 +27,11 @@ BarWidget {
         }
     }
 
-    UiText {
+    BarTextSlot {
+        id: volumeText
+        sampleText: "100%"
         text: String(Audio.volume).padStart(2, "0") + "%"
         color: root.levelColor
-        font.pixelSize: 14
-        Behavior on color {
-            ColorAnimation {
-                duration: Theme.durHover
-            }
-        }
+        pixelSize: 14
     }
 }

@@ -61,9 +61,11 @@ BarWidget {
         }
     }
 
-    UiText {
+    BarTextSlot {
+        id: memText
+        sampleText: "100G"
         text: String(Math.round(Perf.memUsedGiB)).padStart(2, "0") + "G"
-        color: contentColor
-        font.pixelSize: 14
+        color: root.contentColor
+        pixelSize: 14
     }
 }

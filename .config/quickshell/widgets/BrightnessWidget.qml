@@ -24,9 +24,11 @@ BarWidget {
         color: root.contentColor
     }
 
-    UiText {
+    BarTextSlot {
+        id: brightnessText
+        sampleText: "100%"
         text: String(Brightness.percent).padStart(2, "0") + "%"
         color: root.contentColor
-        font.pixelSize: 14
+        pixelSize: 14
     }
 }

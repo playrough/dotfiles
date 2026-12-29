@@ -11,7 +11,6 @@ export _FZF_BASE_OPTS="
 --padding=0
 --margin=0
 
---border=rounded
 --highlight-line
 --info='inline: '
 

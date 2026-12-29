@@ -24,6 +24,7 @@ PanelWindow {
 
     property int selectedIndex: -1
     property bool clearFocused: false
+    property bool clearConfirm: false
 
     readonly property var selectedRecord: {
         if (win.selectedIndex < 0 || win.selectedIndex >= win.history.length)
@@ -46,10 +47,33 @@ PanelWindow {
     }
 
     function close() {
+        win.disarmClear();
         win.open = false;
     }
 
+    function disarmClear() {
+        win.clearConfirm = false;
+        clearConfirmTimer.stop();
+    }
+
+    function requestClearAll() {
+        if (win.history.length === 0) {
+            win.disarmClear();
+            return;
+        }
+        if (!win.clearConfirm) {
+            win.clearConfirm = true;
+            clearConfirmTimer.restart();
+            return;
+        }
+        win.disarmClear();
+        Notifications.clearAll();
+        win.clearFocused = false;
+        win.selectedIndex = -1;
+    }
+
     function moveSelection(delta) {
+        win.disarmClear();
         var n = win.history.length;
         if (n === 0) {
             win.selectedIndex = -1;
@@ -85,11 +109,15 @@ PanelWindow {
         var key = event.key;
 
         if (key === Qt.Key_Escape) {
-            win.close();
+            if (win.clearConfirm)
+                win.disarmClear();
+            else
+                win.close();
             return true;
         }
 
         if (key === Qt.Key_Tab || key === Qt.Key_Backtab) {
+            win.disarmClear();
             if (win.history.length > 0)
                 win.clearFocused = !win.clearFocused;
             return true;
@@ -98,11 +126,11 @@ PanelWindow {
         if (key === Qt.Key_Return || key === Qt.Key_Enter) {
             if (win.clearFocused) {
                 if (win.history.length > 0)
-                    Notifications.clearAll();
-                win.clearFocused = false;
-                win.selectedIndex = -1;
+                    win.requestClearAll();
             } else if (win.selectedRecord) {
-                Notifications.activateRecord(win.selectedRecord.key);
+                var recordKey = win.selectedRecord.key;
+                Notifications.activateRecord(recordKey);
+                win.close();
             }
             return true;
         }
@@ -116,29 +144,39 @@ PanelWindow {
             return true;
         }
         if (key === Qt.Key_R) {
+            win.disarmClear();
             if (win.selectedRecord)
                 Notifications.markRead(win.selectedRecord.key);
             return true;
         }
         if (key === Qt.Key_U) {
+            win.disarmClear();
             if (win.selectedRecord)
                 Notifications.markUnread(win.selectedRecord.key);
             return true;
         }
         if (key === Qt.Key_D) {
+            win.disarmClear();
             if (win.selectedRecord)
                 Notifications.remove(win.selectedRecord.key);
             return true;
         }
         if (key === Qt.Key_A) {
+            win.disarmClear();
             if (win.history.length > 0)
                 Notifications.markAllRead();
+            return true;
+        }
+        if (key === Qt.Key_C) {
+            if (win.history.length > 0)
+                win.requestClearAll();
             return true;
         }
         return false;
     }
 
     onOpenChanged: {
+        win.disarmClear();
         if (win.open) {
             win.selectedIndex = win.history.length > 0 ? 0 : -1;
             win.clearFocused = false;
@@ -149,6 +187,7 @@ PanelWindow {
     }
 
     onHistoryChanged: {
+        win.disarmClear();
         var n = win.history.length;
         if (n === 0) {
             win.selectedIndex = -1;
@@ -178,6 +217,13 @@ PanelWindow {
             duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
             easing.type: Theme.easeOut
         }
+    }
+
+    Timer {
+        id: clearConfirmTimer
+        interval: 3000
+        repeat: false
+        onTriggered: win.clearConfirm = false
     }
 
     // Click outside the card closes the panel.
@@ -268,7 +314,10 @@ PanelWindow {
                             anchors.fill: parent
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
-                            onClicked: Notifications.markAllRead()
+                            onClicked: {
+                                win.disarmClear();
+                                Notifications.markAllRead();
+                            }
                         }
                     }
 
@@ -389,6 +438,7 @@ PanelWindow {
                                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                                 cursorShape: Qt.PointingHandCursor
                                 onClicked: function (mouse) {
+                                    win.disarmClear();
                                     win.selectedIndex = entry.index;
                                     win.clearFocused = false;
                                     if (mouse.button === Qt.RightButton)
@@ -505,7 +555,10 @@ PanelWindow {
                                                 anchors.fill: parent
                                                 hoverEnabled: true
                                                 cursorShape: Qt.PointingHandCursor
-                                                onClicked: Notifications.invokeRecordAction(entry.rec.key, actionButton.modelData.identifier)
+                                                onClicked: {
+                                                    win.disarmClear();
+                                                    Notifications.invokeRecordAction(entry.rec.key, actionButton.modelData.identifier);
+                                                }
                                             }
                                         }
                                     }
@@ -538,7 +591,10 @@ PanelWindow {
                                     anchors.fill: parent
                                     hoverEnabled: true
                                     cursorShape: Qt.PointingHandCursor
-                                    onClicked: Notifications.remove(entry.rec.key)
+                                    onClicked: {
+                                        win.disarmClear();
+                                        Notifications.remove(entry.rec.key);
+                                    }
                                 }
                             }
                         }
@@ -566,11 +622,12 @@ PanelWindow {
                 visible: win.history.length > 0
                 radius: 6
                 readonly property bool focused: win.clearFocused && win.history.length > 0
+                readonly property bool confirming: win.clearConfirm && win.history.length > 0
                 readonly property bool hovered: clearArea.containsMouse || focused
                 scale: clearArea.pressed ? 0.98 : 1
-                color: hovered ? Qt.alpha(Theme.urgent, 0.14) : Qt.alpha(Theme.urgent, 0.06)
+                color: confirming ? Qt.alpha(Theme.urgent, 0.24) : (hovered ? Qt.alpha(Theme.urgent, 0.14) : Qt.alpha(Theme.urgent, 0.06))
                 border.width: 1
-                border.color: focused ? Qt.alpha(Theme.urgent, 0.8) : (hovered ? Qt.alpha(Theme.urgent, 0.58) : Qt.alpha(Theme.urgent, 0.24))
+                border.color: confirming ? Theme.urgent : (focused ? Qt.alpha(Theme.urgent, 0.8) : (hovered ? Qt.alpha(Theme.urgent, 0.58) : Qt.alpha(Theme.urgent, 0.24)))
 
                 Behavior on color {
                     ColorAnimation {
@@ -593,8 +650,8 @@ PanelWindow {
 
                 Text {
                     anchors.centerIn: parent
-                    text: "Clear all"
-                    color: clearButton.hovered ? Theme.urgent : Qt.alpha(Theme.text, .8)
+                    text: clearButton.confirming ? "Clear all? Press again" : "Clear all"
+                    color: (clearButton.confirming || clearButton.hovered) ? Theme.urgent : Qt.alpha(Theme.text, .8)
                     font.family: Theme.mono
                     font.pixelSize: 12
                     font.letterSpacing: 0.5
@@ -606,7 +663,7 @@ PanelWindow {
                     anchors.fill: parent
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: Notifications.clearAll()
+                    onClicked: win.requestClearAll()
                 }
             }
         }

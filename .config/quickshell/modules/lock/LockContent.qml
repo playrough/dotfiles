@@ -33,7 +33,7 @@ Item {
         var user = Session.userName;
         var host = Perf.hostName;
         if (user.length > 0 && host.length > 0)
-            return user + " @ " + host;
+            return user + "@" + host;
         return user || host || "Session";
     }
 

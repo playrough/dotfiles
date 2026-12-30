@@ -36,7 +36,7 @@ PanelWindow {
         height: osd.implicitHeight + 10
 
         radius: height / 2.4
-        color: Qt.alpha(Theme.bg, .5)
+        color: Theme.panelBg
         border.width: 1
         border.color: Qt.alpha(Theme.accent, 0.35)
         opacity: window.reveal

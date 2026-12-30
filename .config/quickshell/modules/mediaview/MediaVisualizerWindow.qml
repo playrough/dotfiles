@@ -358,7 +358,7 @@ FloatingWindow {
     Rectangle {
         id: surface
         anchors.fill: parent
-        color: Qt.alpha(Theme.bg, 0.6)
+        color: Theme.floatingBg
         clip: true
 
         // // Cover art wash behind the translucent surface.

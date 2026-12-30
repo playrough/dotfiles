@@ -18,6 +18,12 @@ Singleton {
     readonly property color surfaceBright: palette.surfaceBright
     readonly property color panel: palette.surfaceContainerHigh
 
+    // Translucent glass backdrops.
+    // Layer-shell surfaces are not affected by Umbriel's window opacity, while
+    // xdg floating windows are multiplied by 0.75: 0.6 * 0.75 = 0.45.
+    readonly property color panelBg: Qt.alpha(palette.background, 0.45)
+    readonly property color floatingBg: Qt.alpha(palette.background, 0.6)
+
     // Text.
     readonly property color text: palette.textPrimary
     readonly property color subtext: palette.textMuted

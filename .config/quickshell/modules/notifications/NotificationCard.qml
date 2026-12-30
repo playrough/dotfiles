@@ -44,7 +44,7 @@ Rectangle {
     implicitHeight: Math.ceil(layout.implicitHeight + 24)
     height: root.implicitHeight
     radius: root.cornerRadius
-    color: root.critical ? Qt.alpha(Theme.urgent, 0.14) : Qt.alpha(Theme.bg, .5)
+    color: root.critical ? Qt.alpha(Theme.urgent, 0.14) : Theme.panelBg
     border.width: 1
     border.color: root.critical ? Qt.alpha(Theme.urgent, 0.8) : Qt.alpha(Theme.accent, 0.35)
 

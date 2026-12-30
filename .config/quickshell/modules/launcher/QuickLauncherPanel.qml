@@ -394,7 +394,7 @@ PanelWindow {
         height: Math.min(win.cardMaxHeight, Math.max(win.cardMinHeight, content.implicitHeight + 28))
         anchors.centerIn: parent
         radius: Theme.radius
-        color: Qt.alpha(Theme.bg, .5)
+        color: Theme.panelBg
         border.width: 1
         border.color: Qt.alpha(Theme.accent, 0.28)
         clip: true

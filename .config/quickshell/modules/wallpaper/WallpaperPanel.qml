@@ -706,7 +706,7 @@ PanelWindow {
         height: win.centered ? Math.min(win.height - 48, col.implicitHeight + 28) : Math.min(win.height - win.barBottom - 24, col.implicitHeight + 28)
         radius: 10
 
-        color: Qt.alpha(Theme.bg, .5)
+        color: Theme.panelBg
         border.width: 1
         border.color: Qt.alpha(Theme.accent, 0.35)
         opacity: win.reveal

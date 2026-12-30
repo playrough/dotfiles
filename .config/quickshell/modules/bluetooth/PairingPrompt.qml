@@ -98,7 +98,7 @@ PanelWindow {
         height: col.implicitHeight + 40
 
         radius: 12
-        color: Qt.alpha(Theme.bg, .5)
+        color: Theme.panelBg
         border.width: 1
         border.color: Qt.alpha(Theme.accent, 0.35)
         clip: true

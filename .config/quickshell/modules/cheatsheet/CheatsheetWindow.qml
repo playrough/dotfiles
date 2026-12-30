@@ -522,7 +522,7 @@ FloatingWindow {
     Rectangle {
         id: surface
         anchors.fill: parent
-        color: Qt.alpha(Theme.bg, 0.6)
+        color: Theme.floatingBg
 
         // Warm accent wash across the header.
         Rectangle {

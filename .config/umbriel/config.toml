@@ -403,7 +403,7 @@ blur_ignore_alpha = 0.05
 [[layer_rule]]
 match.namespace = "^nshell-osd$"
 blur = true
-blur_ignore_alpha = 0.05
+blur_ignore_alpha = 0.5
 
 [[layer_rule]]
 match.namespace = "^nshell-tooltip$"

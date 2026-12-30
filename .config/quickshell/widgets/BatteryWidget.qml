@@ -254,7 +254,7 @@ Item {
                     // Anchored to the horizontal center of the battery body, at its top edge
                     anchors.horizontalCenter: body.horizontalCenter
                     anchors.top: body.top
-                    anchors.topMargin: -4
+                    anchors.topMargin: -3
 
                     // Canvas size large enough for the bolt + border, scaled to body 18x11
                     width: 18

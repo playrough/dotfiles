@@ -1,6 +1,9 @@
 {
   "agents": {
-    "plan": { "color": "{{colors.primary.default.hex}}" },
+    "plan": {
+      "color": "{{colors.primary.default.hex}}",
+      "permissions": [{ "action": "shell", "resource": "*", "effect": "deny" }]
+    },
     "build": { "color": "{{colors.error.default.hex}}" }
   }
 }

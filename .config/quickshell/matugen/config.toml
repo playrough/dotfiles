@@ -9,6 +9,9 @@ caching = false
 # No [config.wallpaper] block: awww owns the wallpaper, matugen only generates
 # the palette. Omitting the block also avoids matugen's required `command` key.
 
+[config.custom_colors]
+white = { color = "#FFFFFF", blend = false }
+
 [templates.shell]
 input_path = "templates/shell.json"
 output_path = "../theme/colors.json"

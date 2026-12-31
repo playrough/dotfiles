@@ -31,10 +31,6 @@ ShellRoot {
         id: panelController
 
         property var barMap: ({})
-        property var prewarmQueue: []
-        property var prewarmPanel: null
-        property int prewarmTabIndex: 0
-        property string prewarmSavedTab: "performance"
 
         function registerBar(bar) {
             if (!bar || !bar.barScreen || !bar.barScreen.name)
@@ -161,133 +157,6 @@ ShellRoot {
             ];
         }
 
-        function primeClosedPanels() {
-            var target = focusedScreen();
-            if (!target)
-                return;
-            var panels = panelList();
-            for (var i = 0; i < panels.length; i++) {
-                var panel = panels[i];
-                if (!panel || panel.open || panel.reveal > 0.001)
-                    continue;
-                if (!panel.screen || panel.screen.name !== target.name)
-                    panel.screen = target;
-            }
-        }
-
-        function anyPanelOpen() {
-            var panels = panelList();
-            for (var i = 0; i < panels.length; i++) {
-                if (panels[i] && panels[i].open)
-                    return true;
-            }
-            return false;
-        }
-
-        function startPrewarm() {
-            if (prewarmPanel || prewarmQueue.length > 0)
-                return;
-            primeClosedPanels();
-            if (anyPanelOpen()) {
-                prewarmStartTimer.restart();
-                return;
-            }
-            var order = [
-                wallpaperPanel,
-                launcherPanel,
-                networkPanel,
-                bluetoothPanel,
-                dashboardPanel,
-                logoutPanel,
-                audioPanel,
-                notificationPanel,
-                batteryPanel,
-                brightnessPanel,
-                powerPanel
-            ];
-            var queue = [];
-            for (var i = 0; i < order.length; i++) {
-                var panel = order[i];
-                if (panel && !panel.open && !panel.prewarmed)
-                    queue.push(panel);
-            }
-            prewarmQueue = queue;
-            if (prewarmQueue.length > 0)
-                stepPrewarm();
-        }
-
-        function stepPrewarm() {
-            if (prewarmPanel)
-                return;
-            if (anyPanelOpen()) {
-                abortPrewarm(1400);
-                return;
-            }
-            var panel = null;
-            while (prewarmQueue.length > 0) {
-                var next = prewarmQueue.shift();
-                if (next && !next.open && !next.prewarmed) {
-                    panel = next;
-                    break;
-                }
-            }
-            if (!panel)
-                return;
-            prewarmPanel = panel;
-            if (panel.activeTab !== undefined) {
-                prewarmSavedTab = panel.activeTab;
-                prewarmTabIndex = 0;
-                panel.activeTab = "performance";
-            }
-            panel.prewarm = true;
-            prewarmStepTimer.interval = panel.activeTab !== undefined ? 80 : 60;
-            prewarmStepTimer.restart();
-        }
-
-        function advancePrewarm() {
-            if (!prewarmPanel)
-                return;
-            if (anyPanelOpen()) {
-                abortPrewarm(1400);
-                return;
-            }
-            if (prewarmPanel.activeTab !== undefined && prewarmTabIndex < 2) {
-                prewarmTabIndex += 1;
-                prewarmPanel.activeTab = prewarmTabIndex === 1 ? "calendar" : "media";
-                prewarmStepTimer.restart();
-                return;
-            }
-            finishPrewarm();
-            if (prewarmQueue.length > 0)
-                stepPrewarm();
-        }
-
-        function finishPrewarm() {
-            if (!prewarmPanel)
-                return;
-            var panel = prewarmPanel;
-            if (panel.activeTab !== undefined)
-                panel.activeTab = prewarmSavedTab;
-            panel.prewarm = false;
-            panel.prewarmed = true;
-            prewarmPanel = null;
-            prewarmStepTimer.stop();
-        }
-
-        function abortPrewarm(delay) {
-            var panel = prewarmPanel;
-            if (panel) {
-                if (panel.activeTab !== undefined)
-                    panel.activeTab = prewarmSavedTab;
-                panel.prewarm = false;
-            }
-            prewarmPanel = null;
-            prewarmQueue = [];
-            prewarmStepTimer.stop();
-            if (delay > 0)
-                prewarmStartTimer.restart();
-        }
-
         function closePanels(except) {
             if (except !== "notifications")
                 notificationPanel.close();
@@ -329,9 +198,6 @@ ShellRoot {
             var panel = panelFor(spec.group);
             if (!panel)
                 return false;
-
-            if (prewarmPanel || prewarmQueue.length > 0)
-                abortPrewarm(1400);
 
             var targetBar = null;
             var targetScreen = null;
@@ -417,25 +283,7 @@ ShellRoot {
                     panel.barWindow = fallback ? barForScreen(fallback.name) : null;
                 }
             }
-            primeClosedPanels();
         }
-    }
-
-    Component.onCompleted: panelController.primeClosedPanels()
-
-    Timer {
-        id: prewarmStartTimer
-        interval: 1600
-        repeat: false
-        running: true
-        onTriggered: panelController.startPrewarm()
-    }
-
-    Timer {
-        id: prewarmStepTimer
-        interval: 60
-        repeat: false
-        onTriggered: panelController.advancePrewarm()
     }
 
     Timer {
@@ -443,14 +291,6 @@ ShellRoot {
         running: true
         repeat: false
         onTriggered: shell.osdArmed = true
-    }
-
-    Connections {
-        target: Workspace
-
-        function onFocusedScreenNameChanged() {
-            panelController.primeClosedPanels();
-        }
     }
 
     Connections {

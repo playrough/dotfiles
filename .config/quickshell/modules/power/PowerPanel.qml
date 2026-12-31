@@ -19,8 +19,6 @@ PanelWindow {
     readonly property int panelWidth: 280
 
     property real reveal: win.open ? 1 : 0
-    property bool prewarm: false
-    property bool prewarmed: false
 
     function toggle(owner) {
         if (win.open) {
@@ -74,7 +72,7 @@ PanelWindow {
         return false;
     }
 
-    visible: win.open || win.reveal > 0.001 || win.prewarm
+    visible: win.open || win.reveal > 0.001
     color: "transparent"
     anchors {
         top: true
@@ -106,7 +104,6 @@ PanelWindow {
 
     MouseArea {
         anchors.fill: parent
-        enabled: win.open || win.reveal > 0.001
         onClicked: win.close()
     }
 
@@ -120,7 +117,7 @@ PanelWindow {
         color: Theme.panelBg
         border.width: 1
         border.color: Qt.alpha(Theme.accent, 0.35)
-        opacity: win.prewarm && !win.open ? 0.01 : win.reveal
+        opacity: win.reveal
         scale: Theme.panelScaleFrom + (1 - Theme.panelScaleFrom) * win.reveal
         transformOrigin: Item.Center
         focus: win.open

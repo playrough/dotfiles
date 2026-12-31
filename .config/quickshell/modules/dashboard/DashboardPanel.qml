@@ -37,8 +37,6 @@ PanelWindow {
     ]
 
     property real reveal: win.open ? 1 : 0
-    property bool prewarm: false
-    property bool prewarmed: false
 
     function openTab(tab, owner) {
         var target = (tab && tab.length > 0) ? tab : "performance";
@@ -113,7 +111,7 @@ PanelWindow {
         return false;
     }
 
-    visible: win.open || win.reveal > 0.001 || win.prewarm
+    visible: win.open || win.reveal > 0.001
     color: "transparent"
     anchors {
         top: true
@@ -140,7 +138,6 @@ PanelWindow {
 
     MouseArea {
         anchors.fill: parent
-        enabled: win.open || win.reveal > 0.001
         onClicked: win.close()
     }
 
@@ -154,7 +151,7 @@ PanelWindow {
         color: Theme.panelBg
         border.width: 1
         border.color: Qt.alpha(Theme.accent, 0.35)
-        opacity: win.prewarm && !win.open ? 0.01 : win.reveal
+        opacity: win.reveal
         scale: Theme.panelScaleFrom + (1 - Theme.panelScaleFrom) * win.reveal
         transformOrigin: Item.Center
         focus: win.open
@@ -308,19 +305,19 @@ PanelWindow {
                 PerformanceTab {
                     id: performanceTab
                     anchors.fill: parent
-                    visible: (win.open || win.prewarm) && win.activeTab === "performance"
+                    visible: win.open && win.activeTab === "performance"
                 }
 
                 CalendarTab {
                     id: calendarTab
                     anchors.fill: parent
-                    visible: (win.open || win.prewarm) && win.activeTab === "calendar"
+                    visible: win.open && win.activeTab === "calendar"
                 }
 
                 MediaTab {
                     id: mediaTab
                     anchors.fill: parent
-                    visible: (win.open || win.prewarm) && win.activeTab === "media"
+                    visible: win.open && win.activeTab === "media"
                 }
             }
         }

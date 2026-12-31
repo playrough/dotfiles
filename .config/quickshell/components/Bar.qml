@@ -80,7 +80,7 @@ PanelWindow {
     Rectangle {
         anchors.fill: parent
         radius: height / 2.8
-        color: Theme.barBg
+        color: Theme.panelBg
 
         border.width: 1
         border.color: Qt.alpha(Theme.accent, 0.20)

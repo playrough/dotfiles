@@ -187,7 +187,7 @@ Item {
             height: 196
             radius: 10
             anchors.verticalCenter: parent.verticalCenter
-            color: Qt.alpha(Theme.surface, .5)
+            color: Theme.controlBg
             border.width: 1
             border.color: root.playing ? Qt.alpha(Theme.accent, 0.5) : Qt.alpha(Theme.accent, 0.16)
             clip: true
@@ -413,7 +413,7 @@ Item {
                         width: 34
                         height: 34
                         radius: 8
-                        color: !shuffleButton.usable ? Qt.alpha(Theme.surface, .22) : (shuffleArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : (shuffleButton.on ? Qt.alpha(Theme.accent, 0.16) : Qt.alpha(Theme.surface, .22)))
+                        color: !shuffleButton.usable ? Theme.controlBgDisabled : (shuffleArea.containsMouse ? Theme.controlBgHover : (shuffleButton.on ? Qt.alpha(Theme.accent, 0.16) : Theme.controlBg))
                         border.width: 1
                         border.color: !shuffleButton.usable ? Qt.alpha(Theme.accent, 0.10) : (shuffleArea.containsMouse ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, shuffleButton.on ? 0.5 : 0.16))
 
@@ -451,7 +451,7 @@ Item {
                         width: 34
                         height: 34
                         radius: 8
-                        color: !prevButton.usable ? Qt.alpha(Theme.surface, .22) : (prevArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .22))
+                        color: !prevButton.usable ? Theme.controlBgDisabled : (prevArea.containsMouse ? Theme.controlBgHover : Theme.controlBg)
                         border.width: 1
                         border.color: !prevButton.usable ? Qt.alpha(Theme.accent, 0.10) : (prevArea.containsMouse ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, 0.16))
 
@@ -488,7 +488,7 @@ Item {
                         width: 42
                         height: 42
                         radius: 8
-                        color: !playButton.usable ? Qt.alpha(Theme.surface, .22) : (playArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.accent, 0.16))
+                        color: !playButton.usable ? Theme.controlBgDisabled : (playArea.containsMouse ? Theme.controlBgHover : Qt.alpha(Theme.accent, 0.16))
                         border.width: 1
                         border.color: !playButton.usable ? Qt.alpha(Theme.accent, 0.10) : (playArea.containsMouse ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, 0.45))
 
@@ -526,7 +526,7 @@ Item {
                         width: 34
                         height: 34
                         radius: 8
-                        color: !nextButton.usable ? Qt.alpha(Theme.surface, .22) : (nextArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .22))
+                        color: !nextButton.usable ? Theme.controlBgDisabled : (nextArea.containsMouse ? Theme.controlBgHover : Theme.controlBg)
                         border.width: 1
                         border.color: !nextButton.usable ? Qt.alpha(Theme.accent, 0.10) : (nextArea.containsMouse ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, 0.16))
 
@@ -566,7 +566,7 @@ Item {
                         width: 34
                         height: 34
                         radius: 8
-                        color: !loopButton.usable ? Qt.alpha(Theme.surface, .22) : (loopArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : (loopButton.on ? Qt.alpha(Theme.accent, 0.16) : Qt.alpha(Theme.surface, .22)))
+                        color: !loopButton.usable ? Theme.controlBgDisabled : (loopArea.containsMouse ? Theme.controlBgHover : (loopButton.on ? Qt.alpha(Theme.accent, 0.16) : Theme.controlBg))
                         border.width: 1
                         border.color: !loopButton.usable ? Qt.alpha(Theme.accent, 0.10) : (loopArea.containsMouse ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, loopButton.on ? 0.5 : 0.16))
 

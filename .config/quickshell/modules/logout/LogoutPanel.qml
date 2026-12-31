@@ -20,6 +20,8 @@ PanelWindow {
     readonly property real barBottom: win.barOffsetY + (win.barWindow ? win.barWindow.height : 36)
     readonly property int panelWidth: 360
     property real reveal: win.open ? 1 : 0
+    property bool prewarm: false
+    property bool prewarmed: false
 
     readonly property var actionTiles: [
         {
@@ -232,7 +234,7 @@ PanelWindow {
         win.confirmAction = kind;
     }
 
-    visible: win.open || win.reveal > 0.001
+    visible: win.open || win.reveal > 0.001 || win.prewarm
     color: "transparent"
     anchors {
         top: true
@@ -264,7 +266,7 @@ PanelWindow {
     Behavior on reveal {
         NumberAnimation {
             duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: Theme.easeOut
+            easing.type: win.open ? Theme.easeOut : Theme.easeClose
         }
     }
 
@@ -277,6 +279,7 @@ PanelWindow {
 
     MouseArea {
         anchors.fill: parent
+        enabled: win.open || win.reveal > 0.001
         onClicked: win.close()
     }
 
@@ -290,7 +293,7 @@ PanelWindow {
         color: Theme.panelBg
         border.width: 1
         border.color: Qt.alpha(Theme.accent, 0.35)
-        opacity: win.reveal
+        opacity: win.prewarm && !win.open ? 0.01 : win.reveal
         scale: Theme.panelScaleFrom + (1 - Theme.panelScaleFrom) * win.reveal
         transformOrigin: Item.Center
         focus: win.open
@@ -432,7 +435,7 @@ PanelWindow {
                     height: 24
                     width: battPill.implicitWidth + 18
                     radius: 6
-                    color: Qt.alpha(Theme.surfaceHigh, 0.42)
+                    color: Theme.controlBg
                     border.width: 1
                     border.color: Qt.alpha(Theme.accent, 0.16)
 
@@ -462,7 +465,7 @@ PanelWindow {
                     height: 24
                     width: powerPill.implicitWidth + 18
                     radius: 6
-                    color: Qt.alpha(Theme.surfaceHigh, 0.42)
+                    color: Theme.controlBg
                     border.width: 1
                     border.color: Qt.alpha(Theme.accent, 0.16)
 
@@ -523,7 +526,7 @@ PanelWindow {
                         opacity: tile.placeholder ? 0.55 : 1
                         scale: (tileMouse.pressed && !tile.placeholder) ? 0.98 : 1
 
-                        color: tile.confirming ? Qt.alpha(Theme.urgent, 0.16) : (tile.hovered ? Qt.alpha(Theme.accent, 0.14) : Qt.alpha(Theme.surfaceHigh, 0.38))
+                        color: tile.confirming ? Qt.alpha(Theme.urgent, 0.16) : (tile.hovered ? Qt.alpha(Theme.accent, 0.14) : Theme.controlBg)
                         border.width: 1
                         border.color: tile.confirming ? Qt.alpha(Theme.urgent, 0.78) : (tile.focused ? Qt.alpha(Theme.accent, 0.8) : (tile.hovered ? Qt.alpha(Theme.accent, 0.45) : Qt.alpha(Theme.accent, 0.15)))
 
@@ -559,7 +562,7 @@ PanelWindow {
                                 height: 30
                                 radius: 8
                                 anchors.verticalCenter: parent.verticalCenter
-                                color: tile.confirming ? Qt.alpha(Theme.urgent, 0.20) : (tile.hovered ? Qt.alpha(Theme.accent, 0.16) : Qt.alpha(Theme.surfaceBright, 0.50))
+                                color: tile.confirming ? Qt.alpha(Theme.urgent, 0.20) : (tile.hovered ? Qt.alpha(Theme.accent, 0.16) : Qt.alpha(Theme.surfaceBright, 0.28))
 
                                 IconText {
                                     anchors.centerIn: parent

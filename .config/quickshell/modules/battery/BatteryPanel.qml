@@ -76,6 +76,8 @@ PanelWindow {
     }
 
     property real reveal: win.open ? 1 : 0
+    property bool prewarm: false
+    property bool prewarmed: false
 
     function toggle(owner) {
         if (win.open) {
@@ -129,7 +131,7 @@ PanelWindow {
         return false;
     }
 
-    visible: win.open || win.reveal > 0.001
+    visible: win.open || win.reveal > 0.001 || win.prewarm
     color: "transparent"
     anchors {
         top: true
@@ -145,7 +147,7 @@ PanelWindow {
     Behavior on reveal {
         NumberAnimation {
             duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: Theme.easeOut
+            easing.type: win.open ? Theme.easeOut : Theme.easeClose
         }
     }
 
@@ -161,6 +163,7 @@ PanelWindow {
 
     MouseArea {
         anchors.fill: parent
+        enabled: win.open || win.reveal > 0.001
         onClicked: win.close()
     }
 
@@ -174,7 +177,7 @@ PanelWindow {
         color: Theme.panelBg
         border.width: 1
         border.color: Qt.alpha(Theme.accent, 0.35)
-        opacity: win.reveal
+        opacity: win.prewarm && !win.open ? 0.01 : win.reveal
         scale: Theme.panelScaleFrom + (1 - Theme.panelScaleFrom) * win.reveal
         transformOrigin: Item.Center
         focus: win.open

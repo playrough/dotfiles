@@ -187,7 +187,7 @@ Item {
             width: 420
             height: parent.height
             radius: 10
-            color: Qt.alpha(Theme.surface, .5)
+            color: Theme.controlBg
             border.width: 1
             border.color: Qt.alpha(Theme.accent, 0.14)
             clip: true
@@ -462,7 +462,7 @@ Item {
             width: root.width - calCard.width - row.spacing
             height: parent.height
             radius: 10
-            color: Qt.alpha(Theme.surface, .5)
+            color: Theme.controlBg
             border.width: 1
             border.color: Qt.alpha(Theme.accent, 0.14)
             clip: true

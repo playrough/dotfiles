@@ -688,7 +688,7 @@ FloatingWindow {
                     width: 270
                     height: 34
                     radius: 9
-                    color: Qt.alpha(Theme.surfaceHigh, searchInput.activeFocus ? 0.48 : 0.30)
+                    color: searchInput.activeFocus ? Theme.fieldBgFocus : Theme.fieldBg
                     border.width: 1
                     border.color: searchInput.activeFocus ? Qt.alpha(Theme.accent, 0.55) : Qt.alpha(Theme.accent, 0.16)
 
@@ -813,7 +813,7 @@ FloatingWindow {
                     Rectangle {
                         anchors.fill: parent
                         radius: 8
-                        color: closeMouse.containsMouse ? Qt.alpha(Theme.urgent, 0.14) : Qt.alpha(Theme.surfaceHigh, 0.26)
+                        color: closeMouse.containsMouse ? Qt.alpha(Theme.urgent, 0.14) : Theme.controlBgHover
                         border.width: 1
                         border.color: closeMouse.containsMouse ? Qt.alpha(Theme.urgent, 0.40) : Qt.alpha(Theme.accent, 0.14)
 
@@ -874,7 +874,7 @@ FloatingWindow {
                 anchors.bottomMargin: 10
                 width: 194
                 radius: 12
-                color: Qt.alpha(Theme.surface, 0.34)
+                color: Theme.controlBg
                 border.width: 1
                 border.color: Qt.alpha(Theme.accent, 0.12)
                 clip: true
@@ -914,7 +914,7 @@ FloatingWindow {
                             width: parent.width
                             height: 34
                             radius: 8
-                            color: active ? Qt.alpha(Theme.accent, 0.15) : (hovered ? Qt.alpha(Theme.surfaceHigh, 0.34) : "transparent")
+                            color: active ? Qt.alpha(Theme.accent, 0.15) : (hovered ? Theme.controlBgHover : "transparent")
                             border.width: active ? 1 : 0
                             border.color: Qt.alpha(Theme.accent, 0.36)
 
@@ -1042,7 +1042,7 @@ FloatingWindow {
                                 Layout.fillHeight: true
                                 Layout.preferredWidth: 360
                                 radius: 12
-                                color: Qt.alpha(Theme.surface, 0.38)
+                                color: Theme.controlBg
                                 border.width: 1
                                 border.color: Qt.alpha(Theme.accent, 0.14)
 
@@ -1200,7 +1200,7 @@ FloatingWindow {
                                                                     width: capLabel.implicitWidth + 10
                                                                     height: 20
                                                                     radius: 4
-                                                                    color: modifier ? Qt.alpha(Theme.accent, shortcutRow.rowHovered ? 0.24 : 0.14) : Qt.alpha(Theme.surfaceHigh, shortcutRow.rowHovered ? 0.72 : 0.50)
+                                                                    color: modifier ? Qt.alpha(Theme.accent, shortcutRow.rowHovered ? 0.24 : 0.14) : Qt.alpha(Theme.surfaceHigh, shortcutRow.rowHovered ? 0.42 : 0.30)
                                                                     border.width: 1
                                                                     border.color: modifier ? Qt.alpha(Theme.accent, 0.38) : Qt.alpha(Theme.accent, 0.13)
 

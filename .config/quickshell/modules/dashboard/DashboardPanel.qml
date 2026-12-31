@@ -37,6 +37,8 @@ PanelWindow {
     ]
 
     property real reveal: win.open ? 1 : 0
+    property bool prewarm: false
+    property bool prewarmed: false
 
     function openTab(tab, owner) {
         var target = (tab && tab.length > 0) ? tab : "performance";
@@ -111,7 +113,7 @@ PanelWindow {
         return false;
     }
 
-    visible: win.open || win.reveal > 0.001
+    visible: win.open || win.reveal > 0.001 || win.prewarm
     color: "transparent"
     anchors {
         top: true
@@ -127,7 +129,7 @@ PanelWindow {
     Behavior on reveal {
         NumberAnimation {
             duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: Theme.easeOut
+            easing.type: win.open ? Theme.easeOut : Theme.easeClose
         }
     }
 
@@ -138,6 +140,7 @@ PanelWindow {
 
     MouseArea {
         anchors.fill: parent
+        enabled: win.open || win.reveal > 0.001
         onClicked: win.close()
     }
 
@@ -151,7 +154,7 @@ PanelWindow {
         color: Theme.panelBg
         border.width: 1
         border.color: Qt.alpha(Theme.accent, 0.35)
-        opacity: win.reveal
+        opacity: win.prewarm && !win.open ? 0.01 : win.reveal
         scale: Theme.panelScaleFrom + (1 - Theme.panelScaleFrom) * win.reveal
         transformOrigin: Item.Center
         focus: win.open
@@ -215,7 +218,7 @@ PanelWindow {
                             width: tabContent.implicitWidth + 20
                             height: 24
                             radius: 6
-                            color: active ? Qt.alpha(Theme.accent, 0.16) : (tabMouse.containsMouse ? Qt.alpha(Theme.surfaceHigh, .22) : Qt.alpha(Theme.surface, .22))
+                            color: active ? Qt.alpha(Theme.accent, 0.16) : (tabMouse.containsMouse ? Theme.controlBgHover : Theme.controlBg)
                             border.width: 1
                             border.color: active ? Qt.alpha(Theme.accent, 0.5) : Qt.alpha(Theme.accent, 0.14)
 
@@ -305,19 +308,19 @@ PanelWindow {
                 PerformanceTab {
                     id: performanceTab
                     anchors.fill: parent
-                    visible: win.open && win.activeTab === "performance"
+                    visible: (win.open || win.prewarm) && win.activeTab === "performance"
                 }
 
                 CalendarTab {
                     id: calendarTab
                     anchors.fill: parent
-                    visible: win.open && win.activeTab === "calendar"
+                    visible: (win.open || win.prewarm) && win.activeTab === "calendar"
                 }
 
                 MediaTab {
                     id: mediaTab
                     anchors.fill: parent
-                    visible: win.open && win.activeTab === "media"
+                    visible: (win.open || win.prewarm) && win.activeTab === "media"
                 }
             }
         }

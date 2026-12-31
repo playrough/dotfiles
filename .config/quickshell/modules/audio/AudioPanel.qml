@@ -59,6 +59,8 @@ PanelWindow {
     }
 
     property real reveal: win.open ? 1 : 0
+    property bool prewarm: false
+    property bool prewarmed: false
 
     function toggle(owner) {
         if (win.open) {
@@ -286,7 +288,7 @@ PanelWindow {
         return Math.max(0, Math.min(1, (db - win.micNoiseFloorDb) / -win.micNoiseFloorDb));
     }
 
-    visible: win.open || win.reveal > 0.001
+    visible: win.open || win.reveal > 0.001 || win.prewarm
     color: "transparent"
     anchors {
         top: true
@@ -302,7 +304,7 @@ PanelWindow {
     Behavior on reveal {
         NumberAnimation {
             duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: Theme.easeOut
+            easing.type: win.open ? Theme.easeOut : Theme.easeClose
         }
     }
 
@@ -345,6 +347,7 @@ PanelWindow {
 
     MouseArea {
         anchors.fill: parent
+        enabled: win.open || win.reveal > 0.001
         onClicked: win.close()
     }
 
@@ -358,7 +361,7 @@ PanelWindow {
         color: Theme.panelBg
         border.width: 1
         border.color: Qt.alpha(Theme.accent, 0.35)
-        opacity: win.reveal
+        opacity: win.prewarm && !win.open ? 0.01 : win.reveal
         scale: Theme.panelScaleFrom + (1 - Theme.panelScaleFrom) * win.reveal
         transformOrigin: Item.Center
         focus: win.open
@@ -498,7 +501,7 @@ PanelWindow {
                 width: parent.width
                 height: 28
                 radius: 6
-                color: Audio.muted ? Qt.alpha(Theme.accent, 0.14) : ((muteArea.containsMouse || muteButton.focused) ? Qt.alpha(Theme.surfaceHigh, .22) : Qt.alpha(Theme.surface, .22))
+                color: Audio.muted ? Qt.alpha(Theme.accent, 0.14) : ((muteArea.containsMouse || muteButton.focused) ? Theme.controlBgHover : Theme.controlBg)
                 border.width: 1
                 border.color: muteButton.focused ? Qt.alpha(Theme.accent, 0.8) : ((muteArea.containsMouse || Audio.muted) ? Qt.alpha(Theme.accent, 0.45) : Qt.alpha(Theme.accent, 0.14))
 
@@ -991,7 +994,7 @@ PanelWindow {
                 height: 28
                 radius: 6
                 visible: Audio.source !== null
-                color: Audio.micMuted ? Qt.alpha(Theme.accent, 0.14) : ((micMuteArea.containsMouse || micMuteButton.focused) ? Qt.alpha(Theme.surfaceHigh, .22) : Qt.alpha(Theme.surface, .22))
+                color: Audio.micMuted ? Qt.alpha(Theme.accent, 0.14) : ((micMuteArea.containsMouse || micMuteButton.focused) ? Theme.controlBgHover : Theme.controlBg)
                 border.width: 1
                 border.color: micMuteButton.focused ? Qt.alpha(Theme.accent, 0.8) : ((micMuteArea.containsMouse || Audio.micMuted) ? Qt.alpha(Theme.accent, 0.45) : Qt.alpha(Theme.accent, 0.14))
 

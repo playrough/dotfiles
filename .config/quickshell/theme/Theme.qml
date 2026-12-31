@@ -24,6 +24,14 @@ Singleton {
     readonly property color panelBg: Qt.alpha(palette.background, 0.45)
     readonly property color floatingBg: Qt.alpha(palette.background, 0.6)
 
+    // Controls sit on the 0.45 panel glass; keep their fills light so they do
+    // not read as opaque black blocks against the translucent backdrop.
+    readonly property color controlBg: Qt.alpha(palette.surfaceContainer, 0.22)
+    readonly property color controlBgHover: Qt.alpha(palette.surfaceContainerHigh, 0.34)
+    readonly property color controlBgDisabled: Qt.alpha(palette.surfaceContainer, 0.16)
+    readonly property color fieldBg: Qt.alpha(palette.surfaceContainerHigh, 0.26)
+    readonly property color fieldBgFocus: Qt.alpha(palette.surfaceContainerHigh, 0.34)
+
     // Text.
     readonly property color text: palette.textPrimary
     readonly property color subtext: palette.textMuted
@@ -66,8 +74,9 @@ Singleton {
     readonly property int durReveal: 250
     readonly property int durPanel: 160
     readonly property int durPanelOpen: 220
-    readonly property int durPanelClose: 220
+    readonly property int durPanelClose: 140
     readonly property int easeOut: Easing.OutCubic
+    readonly property int easeClose: Easing.InCubic
     readonly property real panelScaleFrom: 0.96
     readonly property int panelSlide: 14
 

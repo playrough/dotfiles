@@ -21,6 +21,8 @@ PanelWindow {
 
     readonly property var focusOrder: ["slider", "down", "up"]
     property real reveal: win.open ? 1 : 0
+    property bool prewarm: false
+    property bool prewarmed: false
 
     function toggle(owner) {
         if (win.open) {
@@ -89,7 +91,7 @@ PanelWindow {
         return false;
     }
 
-    visible: win.open || win.reveal > 0.001
+    visible: win.open || win.reveal > 0.001 || win.prewarm
     color: "transparent"
     anchors {
         top: true
@@ -105,7 +107,7 @@ PanelWindow {
     Behavior on reveal {
         NumberAnimation {
             duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: Theme.easeOut
+            easing.type: win.open ? Theme.easeOut : Theme.easeClose
         }
     }
 
@@ -118,6 +120,7 @@ PanelWindow {
 
     MouseArea {
         anchors.fill: parent
+        enabled: win.open || win.reveal > 0.001
         onClicked: win.close()
     }
 
@@ -131,7 +134,7 @@ PanelWindow {
         color: Theme.panelBg
         border.width: 1
         border.color: Qt.alpha(Theme.accent, 0.35)
-        opacity: win.reveal
+        opacity: win.prewarm && !win.open ? 0.01 : win.reveal
         scale: Theme.panelScaleFrom + (1 - Theme.panelScaleFrom) * win.reveal
         transformOrigin: Item.Center
         focus: win.open
@@ -296,7 +299,7 @@ PanelWindow {
                     width: (parent.width - 8) / 2
                     height: 28
                     radius: 6
-                    color: (downArea.containsMouse || downButton.focused) && Brightness.available ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .22)
+                    color: (downArea.containsMouse || downButton.focused) && Brightness.available ? Theme.controlBgHover : Theme.controlBg
                     border.width: 1
                     border.color: (downButton.focused || downArea.containsMouse || Brightness.available) && Brightness.available ? Qt.alpha(Theme.accent, downButton.focused ? 0.8 : 0.35) : Qt.alpha(Theme.accent, 0.14)
                     opacity: Brightness.available ? 1 : 0.45
@@ -332,7 +335,7 @@ PanelWindow {
                     width: (parent.width - 8) / 2
                     height: 28
                     radius: 6
-                    color: (upArea.containsMouse || upButton.focused) && Brightness.available ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .22)
+                    color: (upArea.containsMouse || upButton.focused) && Brightness.available ? Theme.controlBgHover : Theme.controlBg
                     border.width: 1
                     border.color: (upButton.focused || upArea.containsMouse || Brightness.available) && Brightness.available ? Qt.alpha(Theme.accent, upButton.focused ? 0.8 : 0.35) : Qt.alpha(Theme.accent, 0.14)
                     opacity: Brightness.available ? 1 : 0.45

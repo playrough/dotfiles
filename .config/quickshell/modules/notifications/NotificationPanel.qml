@@ -33,6 +33,8 @@ PanelWindow {
     }
 
     property real reveal: win.open ? 1 : 0
+    property bool prewarm: false
+    property bool prewarmed: false
 
     function toggle(owner) {
         if (win.open) {
@@ -199,7 +201,7 @@ PanelWindow {
         }
     }
 
-    visible: win.open || win.reveal > 0.001
+    visible: win.open || win.reveal > 0.001 || win.prewarm
     color: "transparent"
     anchors {
         top: true
@@ -215,7 +217,7 @@ PanelWindow {
     Behavior on reveal {
         NumberAnimation {
             duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: Theme.easeOut
+            easing.type: win.open ? Theme.easeOut : Theme.easeClose
         }
     }
 
@@ -229,6 +231,7 @@ PanelWindow {
     // Click outside the card closes the panel.
     MouseArea {
         anchors.fill: parent
+        enabled: win.open || win.reveal > 0.001
         onClicked: win.close()
     }
 
@@ -242,7 +245,7 @@ PanelWindow {
         color: Theme.panelBg
         border.width: 1
         border.color: Qt.alpha(Theme.accent, 0.35)
-        opacity: win.reveal
+        opacity: win.prewarm && !win.open ? 0.01 : win.reveal
         scale: Theme.panelScaleFrom + (1 - Theme.panelScaleFrom) * win.reveal
         transformOrigin: Item.Center
         focus: win.open
@@ -409,7 +412,7 @@ PanelWindow {
                                 anchors.fill: parent
                                 anchors.margins: entry.border.width
                                 radius: entry.radius - entry.border.width
-                                color: entry.critical ? (entry.unread ? Qt.alpha(Theme.urgent, 0.10) : Qt.alpha(Theme.urgent, 0.05)) : (entry.selected ? Qt.alpha(Theme.accent, 0.12) : (entry.unread ? Qt.alpha(Theme.accent, 0.055) : Qt.alpha(Theme.surface, 0.5)))
+                                color: entry.critical ? (entry.unread ? Qt.alpha(Theme.urgent, 0.10) : Qt.alpha(Theme.urgent, 0.05)) : (entry.selected ? Qt.alpha(Theme.accent, 0.12) : (entry.unread ? Qt.alpha(Theme.accent, 0.055) : Theme.controlBg))
                                 opacity: entry.critical ? 1 : 1 - hoverLayer.opacity
                             }
 
@@ -418,7 +421,7 @@ PanelWindow {
                                 anchors.fill: parent
                                 anchors.margins: entry.border.width
                                 radius: entry.radius - entry.border.width
-                                color: entry.critical ? Qt.alpha(Theme.urgent, 0.10) : (entry.unread ? Qt.alpha(Theme.accent, 0.10) : Qt.alpha(Theme.surfaceHigh, 0.5))
+                                color: entry.critical ? Qt.alpha(Theme.urgent, 0.10) : (entry.unread ? Qt.alpha(Theme.accent, 0.10) : Theme.controlBgHover)
                                 opacity: entry.critical ? (entry.selected || entryHover.hovered ? 1 : 0) : (entryHover.hovered && !entry.selected ? 1 : 0)
 
                                 Behavior on opacity {

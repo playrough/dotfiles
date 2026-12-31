@@ -41,6 +41,8 @@ PanelWindow {
     property real closeHeight: 0
     property real closeListHeight: 0
     property real reveal: win.open ? 1 : 0
+    property bool prewarm: false
+    property bool prewarmed: false
 
     function findDevice(addr) {
         for (var i = 0; i < win.devices.length; i++) {
@@ -563,7 +565,7 @@ PanelWindow {
         }
     }
 
-    visible: win.open || win.reveal > 0.001
+    visible: win.open || win.reveal > 0.001 || win.prewarm
     color: "transparent"
     anchors {
         top: true
@@ -579,7 +581,7 @@ PanelWindow {
     Behavior on reveal {
         NumberAnimation {
             duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: Theme.easeOut
+            easing.type: win.open ? Theme.easeOut : Theme.easeClose
         }
     }
 
@@ -739,6 +741,7 @@ PanelWindow {
 
     MouseArea {
         anchors.fill: parent
+        enabled: win.open || win.reveal > 0.001
         onClicked: win.close()
     }
 
@@ -752,7 +755,7 @@ PanelWindow {
         color: Theme.panelBg
         border.width: 1
         border.color: Qt.alpha(Theme.accent, 0.35)
-        opacity: win.reveal
+        opacity: win.prewarm && !win.open ? 0.01 : win.reveal
         scale: Theme.panelScaleFrom + (1 - Theme.panelScaleFrom) * win.reveal
         transformOrigin: Item.Center
         focus: win.open
@@ -935,7 +938,7 @@ PanelWindow {
                     height: 20
                     radius: 10
                     readonly property bool focused: win.focusSection === "power"
-                    color: Bluetooth.enabled ? Qt.alpha(Theme.accent, 0.22) : Qt.alpha(Theme.surface, 0.22)
+                    color: Bluetooth.enabled ? Qt.alpha(Theme.accent, 0.22) : Theme.controlBgDisabled
                     border.width: 1
                     border.color: focused ? Qt.alpha(Theme.accent, 0.85) : (Bluetooth.enabled ? Qt.alpha(Theme.accent, 0.7) : Qt.alpha(Theme.accent, 0.15))
                     opacity: !Bluetooth.available || Bluetooth.blocked ? 0.45 : 1
@@ -1079,7 +1082,7 @@ PanelWindow {
                             height: header.height + (row.expanded ? drawer.height + 8 : 0)
                             radius: 8
                             clip: true
-                            color: row.connected ? Qt.alpha(Theme.accent, 0.10) : (row.selected ? Qt.alpha(Theme.accent, 0.12) : (row.hovered ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .5)))
+                            color: row.connected ? Qt.alpha(Theme.accent, 0.10) : (row.selected ? Qt.alpha(Theme.accent, 0.12) : (row.hovered ? Theme.controlBgHover : Theme.controlBg))
                             border.width: 1
                             border.color: row.selected ? Qt.alpha(Theme.accent, 0.8) : (row.connected ? Qt.alpha(Theme.accent, 0.5) : (row.hovered || row.expanded ? Qt.alpha(Theme.accent, 0.4) : Qt.alpha(Theme.accent, 0.14)))
 
@@ -1220,7 +1223,7 @@ PanelWindow {
                                     Rectangle {
                                         anchors.fill: parent
                                         radius: 6
-                                        color: chevronArea.containsMouse || row.expanded ? Qt.alpha(Theme.surfaceHigh, .22) : "transparent"
+                                        color: chevronArea.containsMouse || row.expanded ? Theme.controlBgHover : "transparent"
                                         border.width: 1
                                         border.color: chevronArea.containsMouse || row.expanded ? Qt.alpha(Theme.accent, 0.45) : "transparent"
 

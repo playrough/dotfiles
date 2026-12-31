@@ -548,7 +548,7 @@ FloatingWindow {
                             width: stateRow.implicitWidth + 16
                             height: 18
                             radius: 9
-                            color: win.playing ? Qt.alpha(Theme.accent, 0.14) : Qt.alpha(Theme.surfaceHigh, 0.30)
+                            color: win.playing ? Qt.alpha(Theme.accent, 0.14) : Theme.controlBg
                             border.width: 1
                             border.color: win.playing ? Qt.alpha(Theme.accent, 0.34) : Qt.alpha(Theme.accent, 0.14)
 
@@ -608,7 +608,7 @@ FloatingWindow {
                         width: playerLabel.implicitWidth + 16
                         height: 22
                         radius: 7
-                        color: Qt.alpha(Theme.surfaceHigh, 0.26)
+                        color: Theme.controlBg
                         border.width: 1
                         border.color: Qt.alpha(Theme.accent, 0.12)
 
@@ -634,7 +634,7 @@ FloatingWindow {
                         Rectangle {
                             anchors.fill: parent
                             radius: 8
-                            color: lyricToggleMouse.containsMouse ? Qt.alpha(Theme.accent, 0.18) : (win.lyricCardVisible ? Qt.alpha(Theme.accent, 0.16) : Qt.alpha(Theme.surfaceHigh, 0.26))
+                            color: lyricToggleMouse.containsMouse ? Qt.alpha(Theme.accent, 0.18) : (win.lyricCardVisible ? Qt.alpha(Theme.accent, 0.16) : Theme.controlBg)
                             border.width: 1
                             border.color: lyricToggleMouse.containsMouse ? Qt.alpha(Theme.accent, 0.55) : Qt.alpha(Theme.accent, win.lyricCardVisible ? 0.45 : 0.14)
 
@@ -685,7 +685,7 @@ FloatingWindow {
                         Rectangle {
                             anchors.fill: parent
                             radius: 8
-                            color: spectrumModeMouse.containsMouse ? Qt.alpha(Theme.accent, 0.18) : Qt.alpha(Theme.surfaceHigh, 0.26)
+                            color: spectrumModeMouse.containsMouse ? Qt.alpha(Theme.accent, 0.18) : Theme.controlBg
                             border.width: 1
                             border.color: spectrumModeMouse.containsMouse ? Qt.alpha(Theme.accent, 0.55) : Qt.alpha(Theme.accent, 0.14)
 
@@ -736,7 +736,7 @@ FloatingWindow {
                         Rectangle {
                             anchors.fill: parent
                             radius: 8
-                            color: closeMouse.containsMouse ? Qt.alpha(Theme.urgent, 0.14) : Qt.alpha(Theme.surfaceHigh, 0.26)
+                            color: closeMouse.containsMouse ? Qt.alpha(Theme.urgent, 0.14) : Theme.controlBg
                             border.width: 1
                             border.color: closeMouse.containsMouse ? Qt.alpha(Theme.urgent, 0.40) : Qt.alpha(Theme.accent, 0.14)
 
@@ -891,7 +891,7 @@ FloatingWindow {
                         width: win.coverSize
                         height: win.coverSize
                         radius: win.lyricCardVisible ? 14 : 18
-                        color: Qt.alpha(Theme.surface, 0.5)
+                        color: Theme.controlBg
                         border.width: 1
                         border.color: win.playing ? Qt.alpha(Theme.accent, win.lyricCardVisible ? 0.5 : 0.68) : Qt.alpha(Theme.accent, 0.16)
                         clip: true
@@ -1083,7 +1083,7 @@ FloatingWindow {
                                 width: win.transportSmallSize
                                 height: win.transportSmallSize
                                 radius: win.transportRadius
-                                color: !shuffleButton.usable ? Qt.alpha(Theme.surface, .22) : (shuffleArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : (shuffleButton.on ? Qt.alpha(Theme.accent, 0.16) : Qt.alpha(Theme.surface, .22)))
+                                color: !shuffleButton.usable ? Theme.controlBgDisabled : (shuffleArea.containsMouse ? Theme.controlBgHover : (shuffleButton.on ? Qt.alpha(Theme.accent, 0.16) : Theme.controlBg))
                                 border.width: 1
                                 border.color: !shuffleButton.usable ? Qt.alpha(Theme.accent, 0.10) : (shuffleArea.containsMouse ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, shuffleButton.on ? 0.5 : 0.16))
 
@@ -1119,7 +1119,7 @@ FloatingWindow {
                                 width: win.transportSmallSize
                                 height: win.transportSmallSize
                                 radius: win.transportRadius
-                                color: !prevButton.usable ? Qt.alpha(Theme.surface, .22) : (prevArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .22))
+                                color: !prevButton.usable ? Theme.controlBgDisabled : (prevArea.containsMouse ? Theme.controlBgHover : Theme.controlBg)
                                 border.width: 1
                                 border.color: !prevButton.usable ? Qt.alpha(Theme.accent, 0.10) : (prevArea.containsMouse ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, 0.16))
 
@@ -1154,7 +1154,7 @@ FloatingWindow {
                                 width: win.transportPlaySize
                                 height: win.transportPlaySize
                                 radius: win.transportRadius
-                                color: !playButton.usable ? Qt.alpha(Theme.surface, .22) : (playArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.accent, 0.16))
+                                color: !playButton.usable ? Theme.controlBgDisabled : (playArea.containsMouse ? Theme.controlBgHover : Qt.alpha(Theme.accent, 0.16))
                                 border.width: 1
                                 border.color: !playButton.usable ? Qt.alpha(Theme.accent, 0.10) : (playArea.containsMouse ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, 0.45))
 
@@ -1190,7 +1190,7 @@ FloatingWindow {
                                 width: win.transportSmallSize
                                 height: win.transportSmallSize
                                 radius: win.transportRadius
-                                color: !nextButton.usable ? Qt.alpha(Theme.surface, .22) : (nextArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .22))
+                                color: !nextButton.usable ? Theme.controlBgDisabled : (nextArea.containsMouse ? Theme.controlBgHover : Theme.controlBg)
                                 border.width: 1
                                 border.color: !nextButton.usable ? Qt.alpha(Theme.accent, 0.10) : (nextArea.containsMouse ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, 0.16))
 
@@ -1228,7 +1228,7 @@ FloatingWindow {
                                 width: win.transportSmallSize
                                 height: win.transportSmallSize
                                 radius: win.transportRadius
-                                color: !loopButton.usable ? Qt.alpha(Theme.surface, .22) : (loopArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : (loopButton.on ? Qt.alpha(Theme.accent, 0.16) : Qt.alpha(Theme.surface, .22)))
+                                color: !loopButton.usable ? Theme.controlBgDisabled : (loopArea.containsMouse ? Theme.controlBgHover : (loopButton.on ? Qt.alpha(Theme.accent, 0.16) : Theme.controlBg))
                                 border.width: 1
                                 border.color: !loopButton.usable ? Qt.alpha(Theme.accent, 0.10) : (loopArea.containsMouse ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, loopButton.on ? 0.5 : 0.16))
 
@@ -1271,7 +1271,7 @@ FloatingWindow {
                     anchors.top: parent.top
                     anchors.bottom: parent.bottom
                     radius: 14
-                    color: Qt.alpha(Theme.surface, 0.28)
+                    color: Theme.controlBg
                     border.width: 1
                     border.color: Qt.alpha(Theme.accent, 0.12)
                     clip: true
@@ -1614,7 +1614,7 @@ FloatingWindow {
                 anchors.bottomMargin: 8
                 height: 144
                 radius: 12
-                color: Qt.alpha(Theme.surface, 0.30)
+                color: Theme.controlBg
                 border.width: 1
                 border.color: Qt.alpha(Theme.accent, 0.12)
 

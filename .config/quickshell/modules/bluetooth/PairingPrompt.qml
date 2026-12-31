@@ -256,7 +256,7 @@ PanelWindow {
                 width: parent.width
                 height: 64
                 radius: 8
-                color: Qt.alpha(Theme.surface, .5)
+                color: Theme.controlBg
                 border.width: 1
                 border.color: Qt.alpha(Theme.accent, 0.35)
 
@@ -340,7 +340,7 @@ PanelWindow {
                 width: parent.width
                 height: 42
                 radius: 8
-                color: Qt.alpha(Theme.surface, .5)
+                color: Theme.controlBg
                 border.width: 1
                 border.color: inputField.activeFocus ? Qt.alpha(Theme.accent, 0.7) : Qt.alpha(Theme.accent, 0.25)
 
@@ -409,7 +409,7 @@ PanelWindow {
                     width: root.isDisplay ? parent.width : (parent.width - 8) / 2
                     height: parent.height
                     radius: 7
-                    color: rejectMouse.containsMouse ? Qt.alpha(Theme.urgent, 0.16) : Qt.alpha(Theme.surface, .22)
+                    color: rejectMouse.containsMouse ? Qt.alpha(Theme.urgent, 0.16) : Theme.controlBg
                     border.width: 1
                     border.color: rejectMouse.containsMouse ? Qt.alpha(Theme.urgent, 0.55) : Qt.alpha(Theme.accent, 0.2)
 

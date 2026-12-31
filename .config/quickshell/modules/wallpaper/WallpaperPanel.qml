@@ -157,6 +157,8 @@ PanelWindow {
     ]
 
     property real reveal: win.open ? 1 : 0
+    property bool prewarm: false
+    property bool prewarmed: false
 
     function toggle(owner) {
         if (win.open) {
@@ -649,14 +651,9 @@ PanelWindow {
             wallGrid.currentIndex = -1;
             openTimer.restart();
         } else {
+            // Keep the visual state frozen while the close animation runs;
+            // the open branch resets everything before the next show.
             openTimer.stop();
-            win.navigationMode = false;
-            win.schemeMenuOpen = false;
-            win.focusSection = "library";
-            win.currentButton = 0;
-            win.query = "";
-            if (searchInput.text.length > 0)
-                searchInput.text = "";
         }
     }
 
@@ -674,7 +671,7 @@ PanelWindow {
         }
     }
 
-    visible: win.open || win.reveal > 0.001
+    visible: win.open || win.reveal > 0.001 || win.prewarm
     color: "transparent"
     anchors {
         top: true
@@ -690,12 +687,13 @@ PanelWindow {
     Behavior on reveal {
         NumberAnimation {
             duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: Theme.easeOut
+            easing.type: win.open ? Theme.easeOut : Theme.easeClose
         }
     }
 
     MouseArea {
         anchors.fill: parent
+        enabled: win.open || win.reveal > 0.001
         onClicked: win.close()
     }
 
@@ -709,7 +707,7 @@ PanelWindow {
         color: Theme.panelBg
         border.width: 1
         border.color: Qt.alpha(Theme.accent, 0.35)
-        opacity: win.reveal
+        opacity: win.prewarm && !win.open ? 0.01 : win.reveal
         scale: Theme.panelScaleFrom + (1 - Theme.panelScaleFrom) * win.reveal
         transformOrigin: Item.Center
         focus: win.open
@@ -840,11 +838,13 @@ PanelWindow {
                         width: 190
                         height: 26
                         radius: 6
-                        color: Qt.alpha(Theme.surface, .4)
+                        color: Theme.controlBg
                         border.width: 1
                         border.color: searchInput.activeFocus ? Qt.alpha(Theme.accent, 0.55) : Qt.alpha(Theme.accent, 0.2)
 
                         Behavior on border.color {
+
+                            enabled: win.open
                             ColorAnimation {
                                 duration: Theme.durHover
                             }
@@ -946,6 +946,8 @@ PanelWindow {
                             color: closeMouse.containsMouse ? Theme.urgent : Theme.subtextSoft
 
                             Behavior on color {
+
+                                enabled: win.open
                                 ColorAnimation {
                                     duration: Theme.durHover
                                 }
@@ -975,12 +977,14 @@ PanelWindow {
                 width: parent.width
                 height: 184
                 radius: 10
-                color: Qt.alpha(Theme.surface, .5)
+                color: Theme.controlBg
                 border.width: 1
                 readonly property bool sectionFocused: win.navigationMode && win.focusSection === "current"
                 border.color: sectionFocused ? Qt.alpha(Theme.accent, 0.55) : Qt.alpha(Theme.accent, 0.2)
 
                 Behavior on border.color {
+
+                    enabled: win.open
                     ColorAnimation {
                         duration: Theme.durHover
                     }
@@ -1186,6 +1190,8 @@ PanelWindow {
                                     border.color: Qt.alpha(Theme.accent, 0.3)
 
                                     Behavior on color {
+
+                                        enabled: win.open
                                         ColorAnimation {
                                             duration: 420
                                             easing.type: Easing.OutCubic
@@ -1212,6 +1218,8 @@ PanelWindow {
                             opacity: win.selectedApplying ? 0.65 : 1
 
                             Behavior on color {
+
+                                enabled: win.open
                                 ColorAnimation {
                                     duration: Theme.durHover
                                 }
@@ -1271,11 +1279,13 @@ PanelWindow {
                             height: 32
                             radius: 7
                             readonly property bool focused: win.navigationMode && win.focusSection === "current" && win.currentButton === 1
-                            color: (randomMouse.containsMouse || focused) ? Qt.alpha(Theme.surfaceHigh, .22) : Qt.alpha(Theme.bg, .5)
+                            color: (randomMouse.containsMouse || focused) ? Theme.controlBgHover : Qt.alpha(Theme.bg, .5)
                             border.width: 1
                             border.color: (randomMouse.containsMouse || focused) ? Qt.alpha(Theme.accent, 0.6) : Qt.alpha(Theme.accent, 0.2)
 
                             Behavior on color {
+
+                                enabled: win.open
                                 ColorAnimation {
                                     duration: Theme.durHover
                                 }
@@ -1331,13 +1341,15 @@ PanelWindow {
                 width: parent.width
                 height: 112
                 radius: 10
-                color: Qt.alpha(Theme.surface, .5)
+                color: Theme.controlBg
                 border.width: 1
                 readonly property bool sectionFocused: win.navigationMode && win.focusSection === "source"
                 border.color: sectionFocused ? Qt.alpha(Theme.accent, 0.55) : Qt.alpha(Theme.accent, 0.2)
                 z: win.schemeMenuOpen ? 20 : 0
 
                 Behavior on border.color {
+
+                    enabled: win.open
                     ColorAnimation {
                         duration: Theme.durHover
                     }
@@ -1420,24 +1432,30 @@ PanelWindow {
                                 width: Math.min(128, Math.max(48, Math.floor((sourceRow.width - sourceRow.spacing * Math.max(0, win.selectedSourceColors.length - 1)) / Math.max(1, win.selectedSourceColors.length))))
                                 height: 38
                                 radius: 8
-                                color: sourceSwatch.selected ? Qt.alpha(Theme.accent, 0.16) : (sourceSwatch.hovered ? Qt.alpha(Theme.surfaceHigh, .22) : Qt.alpha(Theme.bg, .5))
+                                color: sourceSwatch.selected ? Qt.alpha(Theme.accent, 0.16) : (sourceSwatch.hovered ? Theme.controlBgHover : Qt.alpha(Theme.bg, .5))
                                 border.width: sourceSwatch.selected ? 2 : 1
                                 border.color: sourceSwatch.selected ? Theme.accent : (sourceSwatch.hovered ? Qt.alpha(Theme.accent, 0.5) : Qt.alpha(Theme.accent, 0.18))
                                 scale: sourceSwatch.hovered ? 1.03 : 1.0
 
                                 Behavior on color {
+
+                                    enabled: win.open
                                     ColorAnimation {
                                         duration: Theme.durHover
                                     }
                                 }
 
                                 Behavior on border.color {
+
+                                    enabled: win.open
                                     ColorAnimation {
                                         duration: Theme.durHover
                                     }
                                 }
 
                                 Behavior on scale {
+
+                                    enabled: win.open
                                     NumberAnimation {
                                         duration: Theme.durHover
                                         easing.type: Easing.OutCubic
@@ -1585,17 +1603,21 @@ PanelWindow {
                             height: 24
                             radius: 6
                             readonly property bool focused: win.navigationMode && win.focusSection === "scheme"
-                            color: win.schemeMenuOpen || schemeMouse.containsMouse || focused ? Qt.alpha(Theme.surfaceHigh, .22) : Qt.alpha(Theme.bg, .5)
+                            color: win.schemeMenuOpen || schemeMouse.containsMouse || focused ? Theme.controlBgHover : Qt.alpha(Theme.bg, .5)
                             border.width: 1
                             border.color: focused || win.schemeMenuOpen ? Qt.alpha(Theme.accent, 0.55) : (schemeMouse.containsMouse ? Qt.alpha(Theme.accent, 0.35) : Qt.alpha(Theme.accent, 0.2))
 
                             Behavior on color {
+
+                                enabled: win.open
                                 ColorAnimation {
                                     duration: Theme.durHover
                                 }
                             }
 
                             Behavior on border.color {
+
+                                enabled: win.open
                                 ColorAnimation {
                                     duration: Theme.durHover
                                 }
@@ -1675,7 +1697,7 @@ PanelWindow {
                                         width: (schemeGrid.width - schemeGrid.spacing) / 2
                                         height: 24
                                         radius: 5
-                                        color: schemeItem.selected ? Qt.alpha(Theme.accent, 0.16) : (schemeItem.hovered ? Qt.alpha(Theme.surfaceHigh, .22) : "transparent")
+                                        color: schemeItem.selected ? Qt.alpha(Theme.accent, 0.16) : (schemeItem.hovered ? Theme.controlBgHover : "transparent")
                                         border.width: schemeItem.selected || schemeItem.focused ? 1 : 0
                                         border.color: schemeItem.focused ? Qt.alpha(Theme.accent, 0.85) : (schemeItem.selected ? Qt.alpha(Theme.accent, 0.45) : "transparent")
 
@@ -1726,6 +1748,8 @@ PanelWindow {
                 // border.color: sectionFocused ? Qt.alpha(Theme.accent, 0.55) : Qt.alpha(Theme.accent, 0.2)
 
                 Behavior on border.color {
+
+                    enabled: win.open
                     ColorAnimation {
                         duration: Theme.durHover
                     }
@@ -1817,7 +1841,7 @@ PanelWindow {
                         property bool wheelScrolling: false
 
                         Behavior on contentY {
-                            enabled: wallGrid.wheelScrolling && !wallGrid.dragging && !wallGrid.flicking
+                            enabled: win.open && wallGrid.wheelScrolling && !wallGrid.dragging && !wallGrid.flicking
                             NumberAnimation {
                                 id: wallScrollAnim
                                 duration: 280
@@ -1907,6 +1931,8 @@ PanelWindow {
                                 transformOrigin: Item.Center
 
                                 Behavior on scale {
+
+                                    enabled: win.open
                                     NumberAnimation {
                                         duration: Theme.durHover
                                         easing.type: Easing.OutCubic
@@ -1989,6 +2015,8 @@ PanelWindow {
                                 border.color: wallCell.selected ? Theme.accent : (wallCell.hovered ? Qt.alpha(Theme.accent, 0.55) : Qt.alpha(Theme.accent, 0.14))
 
                                 Behavior on border.color {
+
+                                    enabled: win.open
                                     ColorAnimation {
                                         duration: Theme.durHover
                                     }

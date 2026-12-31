@@ -118,6 +118,8 @@ PanelWindow {
     readonly property string footerHint: "ESC close · TAB category · CTRL+J/K move · ENTER launch"
 
     property real reveal: win.open ? 1 : 0
+    property bool prewarm: false
+    property bool prewarmed: false
 
     function categoryLabel(id) {
         for (var i = 0; i < Launcher.groups.length; ++i) {
@@ -361,7 +363,7 @@ PanelWindow {
         onTriggered: win.statusMessage = ""
     }
 
-    visible: win.open || win.reveal > 0.001
+    visible: win.open || win.reveal > 0.001 || win.prewarm
     color: "transparent"
     anchors {
         top: true
@@ -377,12 +379,13 @@ PanelWindow {
     Behavior on reveal {
         NumberAnimation {
             duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: Theme.easeOut
+            easing.type: win.open ? Theme.easeOut : Theme.easeClose
         }
     }
 
     MouseArea {
         anchors.fill: parent
+        enabled: win.open || win.reveal > 0.001
         onClicked: if (win.open)
             win.close()
     }
@@ -399,7 +402,7 @@ PanelWindow {
         border.color: Qt.alpha(Theme.accent, 0.28)
         clip: true
 
-        opacity: win.reveal
+        opacity: win.prewarm && !win.open ? 0.01 : win.reveal
         scale: Theme.panelScaleFrom + (1 - Theme.panelScaleFrom) * win.reveal
         transformOrigin: Item.Center
         transform: Translate {
@@ -434,7 +437,7 @@ PanelWindow {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 46
                 radius: 11
-                color: Qt.alpha(Theme.surfaceHigh, 0.45)
+                color: Theme.fieldBg
                 border.width: 1
                 border.color: (searchField.activeFocus || win.query.length > 0) ? Qt.alpha(Theme.accent, 0.55) : Qt.alpha(Theme.accent, 0.18)
 
@@ -570,7 +573,7 @@ PanelWindow {
                             height: chipRow.height
                             width: chipLabel.implicitWidth + 22
                             radius: height / 2
-                            color: chip.active ? Qt.alpha(Theme.accent, 0.16) : (chipMouse.containsMouse ? Qt.alpha(Theme.surfaceHigh, 0.65) : Qt.alpha(Theme.surface, 0.45))
+                            color: chip.active ? Qt.alpha(Theme.accent, 0.16) : (chipMouse.containsMouse ? Theme.controlBgHover : Theme.controlBg)
                             border.width: 1
                             border.color: chip.active ? Qt.alpha(Theme.accent, 0.5) : Qt.alpha(Theme.accent, 0.14)
 
@@ -745,7 +748,7 @@ PanelWindow {
                             anchors.leftMargin: 4
                             anchors.rightMargin: 4
                             radius: 8
-                            color: row.selected ? Qt.alpha(Theme.accent, 0.14) : (rowMouse.containsMouse ? Qt.alpha(Theme.surfaceHigh, 0.45) : "transparent")
+                            color: row.selected ? Qt.alpha(Theme.accent, 0.14) : (rowMouse.containsMouse ? Theme.controlBgHover : "transparent")
                             border.width: 1
                             border.color: row.selected ? Qt.alpha(Theme.accent, 0.38) : "transparent"
 

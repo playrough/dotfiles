@@ -137,6 +137,8 @@ PanelWindow {
     property real closeHeight: 0
     property real closeListHeight: 0
     property real reveal: win.open ? 1 : 0
+    property bool prewarm: false
+    property bool prewarmed: false
 
     function toggle(owner) {
         if (win.open) {
@@ -635,7 +637,7 @@ PanelWindow {
         }
     }
 
-    visible: win.open || win.reveal > 0.001
+    visible: win.open || win.reveal > 0.001 || win.prewarm
     color: "transparent"
     anchors {
         top: true
@@ -651,7 +653,7 @@ PanelWindow {
     Behavior on reveal {
         NumberAnimation {
             duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: Theme.easeOut
+            easing.type: win.open ? Theme.easeOut : Theme.easeClose
         }
     }
 
@@ -705,6 +707,7 @@ PanelWindow {
 
     MouseArea {
         anchors.fill: parent
+        enabled: win.open || win.reveal > 0.001
         onClicked: win.close()
     }
 
@@ -718,7 +721,7 @@ PanelWindow {
         color: Theme.panelBg
         border.width: 1
         border.color: Qt.alpha(Theme.accent, 0.35)
-        opacity: win.reveal
+        opacity: win.prewarm && !win.open ? 0.01 : win.reveal
         scale: Theme.panelScaleFrom + (1 - Theme.panelScaleFrom) * win.reveal
         transformOrigin: Item.Center
         focus: win.open
@@ -970,7 +973,7 @@ PanelWindow {
                     width: 40
                     height: 20
                     radius: 10
-                    color: Network.wifiEnabled ? Qt.alpha(Theme.accent, 0.22) : Qt.alpha(Theme.surface, 0.22)
+                    color: Network.wifiEnabled ? Qt.alpha(Theme.accent, 0.22) : Theme.controlBgDisabled
                     border.width: 1
                     border.color: Network.wifiEnabled ? Qt.alpha(Theme.accent, 0.7) : Qt.alpha(Theme.accent, 0.15)
                     opacity: Network.wifiHardwareEnabled ? 1 : 0.45
@@ -1041,7 +1044,7 @@ PanelWindow {
                         width: (parent.width - 4) / 2
                         height: parent.height
                         radius: 6
-                        color: !win.savedOnly ? Qt.alpha(Theme.accent, 0.16) : (availableTabArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .22))
+                        color: !win.savedOnly ? Qt.alpha(Theme.accent, 0.16) : (availableTabArea.containsMouse ? Theme.controlBgHover : Theme.controlBg)
                         border.width: 1
                         border.color: !win.savedOnly ? Qt.alpha(Theme.accent, 0.5) : Qt.alpha(Theme.accent, 0.14)
 
@@ -1072,7 +1075,7 @@ PanelWindow {
                         width: (parent.width - 4) / 2
                         height: parent.height
                         radius: 6
-                        color: win.savedOnly ? Qt.alpha(Theme.accent, 0.16) : (savedTabArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .22))
+                        color: win.savedOnly ? Qt.alpha(Theme.accent, 0.16) : (savedTabArea.containsMouse ? Theme.controlBgHover : Theme.controlBg)
                         border.width: 1
                         border.color: win.savedOnly ? Qt.alpha(Theme.accent, 0.5) : Qt.alpha(Theme.accent, 0.14)
 
@@ -1145,7 +1148,7 @@ PanelWindow {
                 visible: win.passwordSsid !== ""
                 clip: true
                 radius: 8
-                color: Qt.alpha(Theme.surface, 0.42)
+                color: Theme.controlBg
                 border.width: 1
                 border.color: win.passwordError !== "" ? Qt.alpha(Theme.urgent, 0.7) : Qt.alpha(Theme.accent, 0.35)
 
@@ -1228,7 +1231,7 @@ PanelWindow {
                             width: (parent.width - 6) / 2
                             height: parent.height
                             radius: 6
-                            color: connectPasswordArea.enabled && connectPasswordArea.containsMouse ? Qt.alpha(Theme.accent, 0.26) : (connectPasswordArea.enabled ? Qt.alpha(Theme.accent, 0.16) : Qt.alpha(Theme.surfaceHigh, .22))
+                            color: connectPasswordArea.enabled && connectPasswordArea.containsMouse ? Qt.alpha(Theme.accent, 0.26) : (connectPasswordArea.enabled ? Qt.alpha(Theme.accent, 0.16) : Theme.controlBgDisabled)
                             border.width: 1
                             border.color: Qt.alpha(Theme.accent, connectPasswordArea.enabled ? 0.45 : 0.12)
                             opacity: connectPasswordArea.enabled ? 1 : 0.55
@@ -1256,7 +1259,7 @@ PanelWindow {
                             width: (parent.width - 6) / 2
                             height: parent.height
                             radius: 6
-                            color: cancelPasswordArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .22) : Qt.alpha(Theme.surface, .22)
+                            color: cancelPasswordArea.containsMouse ? Theme.controlBgHover : Theme.controlBg
                             border.width: 1
                             border.color: Qt.alpha(Theme.accent, 0.2)
 
@@ -1340,7 +1343,7 @@ PanelWindow {
                             height: header.height + (row.expanded ? drawer.height + 8 : 0)
                             radius: 8
                             clip: true
-                            color: row.connected ? Qt.alpha(Theme.accent, 0.10) : (row.selected ? Qt.alpha(Theme.accent, 0.12) : (row.hovered ? Qt.alpha(Theme.surfaceHigh, .5) : Qt.alpha(Theme.surface, .4)))
+                            color: row.connected ? Qt.alpha(Theme.accent, 0.10) : (row.selected ? Qt.alpha(Theme.accent, 0.12) : (row.hovered ? Theme.controlBgHover : Theme.controlBg))
                             border.width: 1
                             border.color: row.selected ? Qt.alpha(Theme.accent, 0.8) : (row.connected ? Qt.alpha(Theme.accent, 0.5) : (row.hovered || row.expanded ? Qt.alpha(Theme.accent, 0.4) : Qt.alpha(Theme.accent, 0.14)))
 
@@ -1473,7 +1476,7 @@ PanelWindow {
                                     Rectangle {
                                         anchors.fill: parent
                                         radius: 6
-                                        color: chevronArea.containsMouse || row.expanded ? Qt.alpha(Theme.surfaceHigh, .22) : "transparent"
+                                        color: chevronArea.containsMouse || row.expanded ? Theme.controlBgHover : "transparent"
                                         border.width: 1
                                         border.color: chevronArea.containsMouse || row.expanded ? Qt.alpha(Theme.accent, 0.45) : "transparent"
 
@@ -1618,7 +1621,7 @@ PanelWindow {
                                             Rectangle {
                                                 anchors.fill: parent
                                                 radius: 6
-                                                color: passwordToggleArea.containsMouse ? Qt.alpha(Theme.surfaceHigh, .22) : "transparent"
+                                                color: passwordToggleArea.containsMouse ? Theme.controlBgHover : "transparent"
                                                 border.width: 1
                                                 border.color: passwordToggleArea.containsMouse ? Qt.alpha(Theme.accent, 0.45) : "transparent"
 

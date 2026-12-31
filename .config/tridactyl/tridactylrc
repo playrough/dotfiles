@@ -1,4 +1,4 @@
-colourscheme noctalia
+colourscheme matugen
 set profiledir /home/noir/.config/librewolf/librewolf/345v276g.default-default
 
 set editorcmd kitty --single-instance sh -c "nvim %f"

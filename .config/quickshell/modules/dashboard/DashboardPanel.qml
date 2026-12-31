@@ -38,6 +38,8 @@ PanelWindow {
 
     property real reveal: win.open ? 1 : 0
 
+    property bool closeInstant: false
+
     function openTab(tab, owner) {
         var target = (tab && tab.length > 0) ? tab : "performance";
 
@@ -54,9 +56,16 @@ PanelWindow {
         win.openTab("performance", owner);
     }
 
-    function close() {
-        if (win.open)
+    function close(instant) {
+        if (!win.open)
+            return;
+        if (instant === true) {
+            win.closeInstant = true;
             win.open = false;
+            win.closeInstant = false;
+        } else {
+            win.open = false;
+        }
     }
 
     function cycleTab(delta) {
@@ -111,7 +120,7 @@ PanelWindow {
         return false;
     }
 
-    visible: win.open || win.reveal > 0.001
+    visible: win.open || win.reveal > Theme.panelRevealCutoff
     color: "transparent"
     anchors {
         top: true
@@ -125,9 +134,11 @@ PanelWindow {
     WlrLayershell.namespace: "nshell-dashboard-panel"
 
     Behavior on reveal {
+        enabled: !win.closeInstant
+
         NumberAnimation {
             duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: win.open ? Theme.easeOut : Theme.easeClose
+            easing.type: win.open ? Theme.easePanelOpen : Theme.easePanelClose
         }
     }
 

@@ -34,12 +34,12 @@ PanelWindow {
 
     Behavior on reveal {
         NumberAnimation {
-            duration: Tooltip.shown && onScreen ? 160 : 120
-            easing.type: Tooltip.shown && onScreen ? Easing.OutCubic : Easing.InCubic
+            duration: Tooltip.shown && onScreen ? 160 : 100
+            easing.type: Tooltip.shown && onScreen ? Theme.easePanelOpen : Theme.easePanelClose
         }
     }
 
-    visible: reveal > 0.001
+    visible: reveal > Theme.panelRevealCutoff
 
     Rectangle {
         anchors.fill: tip

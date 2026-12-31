@@ -158,6 +158,8 @@ PanelWindow {
 
     property real reveal: win.open ? 1 : 0
 
+    property bool closeInstant: false
+
     function toggle(owner) {
         if (win.open) {
             win.close();
@@ -166,9 +168,16 @@ PanelWindow {
         win.open = true;
     }
 
-    function close() {
-        if (win.open)
+    function close(instant) {
+        if (!win.open)
+            return;
+        if (instant === true) {
+            win.closeInstant = true;
             win.open = false;
+            win.closeInstant = false;
+        } else {
+            win.open = false;
+        }
     }
 
     function enterInsertMode(clear) {
@@ -669,7 +678,7 @@ PanelWindow {
         }
     }
 
-    visible: win.open || win.reveal > 0.001
+    visible: win.open || win.reveal > Theme.panelRevealCutoff
     color: "transparent"
     anchors {
         top: true
@@ -683,9 +692,11 @@ PanelWindow {
     WlrLayershell.namespace: "nshell-wallpaper-panel"
 
     Behavior on reveal {
+        enabled: !win.closeInstant
+
         NumberAnimation {
             duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: win.open ? Theme.easeOut : Theme.easeClose
+            easing.type: win.open ? Theme.easePanelOpen : Theme.easePanelClose
         }
     }
 

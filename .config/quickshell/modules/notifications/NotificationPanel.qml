@@ -34,6 +34,8 @@ PanelWindow {
 
     property real reveal: win.open ? 1 : 0
 
+    property bool closeInstant: false
+
     function toggle(owner) {
         if (win.open) {
             win.open = false;
@@ -46,9 +48,17 @@ PanelWindow {
         win.open = true;
     }
 
-    function close() {
+    function close(instant) {
         win.disarmClear();
-        win.open = false;
+        if (!win.open)
+            return;
+        if (instant === true) {
+            win.closeInstant = true;
+            win.open = false;
+            win.closeInstant = false;
+        } else {
+            win.open = false;
+        }
     }
 
     function disarmClear() {
@@ -199,7 +209,7 @@ PanelWindow {
         }
     }
 
-    visible: win.open || win.reveal > 0.001
+    visible: win.open || win.reveal > Theme.panelRevealCutoff
     color: "transparent"
     anchors {
         top: true
@@ -213,9 +223,11 @@ PanelWindow {
     WlrLayershell.namespace: "nshell-notification-panel"
 
     Behavior on reveal {
+        enabled: !win.closeInstant
+
         NumberAnimation {
             duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: win.open ? Theme.easeOut : Theme.easeClose
+            easing.type: win.open ? Theme.easePanelOpen : Theme.easePanelClose
         }
     }
 

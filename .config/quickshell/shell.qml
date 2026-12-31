@@ -157,29 +157,29 @@ ShellRoot {
             ];
         }
 
-        function closePanels(except) {
+        function closePanels(except, instant) {
             if (except !== "notifications")
-                notificationPanel.close();
+                notificationPanel.close(instant === true);
             if (except !== "network")
-                networkPanel.close();
+                networkPanel.close(instant === true);
             if (except !== "bluetooth")
-                bluetoothPanel.close();
+                bluetoothPanel.close(instant === true);
             if (except !== "audio")
-                audioPanel.close();
+                audioPanel.close(instant === true);
             if (except !== "power")
-                powerPanel.close();
+                powerPanel.close(instant === true);
             if (except !== "battery")
-                batteryPanel.close();
+                batteryPanel.close(instant === true);
             if (except !== "brightness")
-                brightnessPanel.close();
+                brightnessPanel.close(instant === true);
             if (except !== "dashboard")
-                dashboardPanel.close();
+                dashboardPanel.close(instant === true);
             if (except !== "launcher")
-                launcherPanel.close();
+                launcherPanel.close(instant === true);
             if (except !== "wallpaper")
-                wallpaperPanel.close();
+                wallpaperPanel.close(instant === true);
             if (except !== "logout")
-                logoutPanel.close();
+                logoutPanel.close(instant === true);
         }
 
         function closePanel(name) {
@@ -220,10 +220,10 @@ ShellRoot {
                 return true;
             }
 
-            closePanels(spec.group);
+            closePanels(spec.group, true);
 
             if (panel.open && screenChanged)
-                panel.close();
+                panel.close(true);
 
             if (targetScreen)
                 panel.screen = targetScreen;
@@ -416,7 +416,7 @@ ShellRoot {
 
         function onLockedChanged() {
             if (Lock.locked)
-                panelController.closePanels("");
+                panelController.closePanels("", true);
         }
     }
 

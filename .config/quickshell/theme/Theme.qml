@@ -73,10 +73,12 @@ Singleton {
     readonly property int durPill: 200
     readonly property int durReveal: 250
     readonly property int durPanel: 160
-    readonly property int durPanelOpen: 220
-    readonly property int durPanelClose: 140
+    readonly property int durPanelOpen: 170
+    readonly property int durPanelClose: 110
     readonly property int easeOut: Easing.OutCubic
-    readonly property int easeClose: Easing.InCubic
+    readonly property int easePanelOpen: Easing.OutCubic
+    readonly property int easePanelClose: Easing.OutCubic
+    readonly property real panelRevealCutoff: 0.04
     readonly property real panelScaleFrom: 0.96
     readonly property int panelSlide: 14
 

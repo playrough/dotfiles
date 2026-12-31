@@ -119,6 +119,8 @@ PanelWindow {
 
     property real reveal: win.open ? 1 : 0
 
+    property bool closeInstant: false
+
     function categoryLabel(id) {
         for (var i = 0; i < Launcher.groups.length; ++i) {
             if (Launcher.groups[i].id === id)
@@ -268,9 +270,16 @@ PanelWindow {
         win.open = true;
     }
 
-    function close() {
-        if (win.open)
+    function close(instant) {
+        if (!win.open)
+            return;
+        if (instant === true) {
+            win.closeInstant = true;
             win.open = false;
+            win.closeInstant = false;
+        } else {
+            win.open = false;
+        }
     }
 
     function handleKey(event) {
@@ -361,7 +370,7 @@ PanelWindow {
         onTriggered: win.statusMessage = ""
     }
 
-    visible: win.open || win.reveal > 0.001
+    visible: win.open || win.reveal > Theme.panelRevealCutoff
     color: "transparent"
     anchors {
         top: true
@@ -375,9 +384,11 @@ PanelWindow {
     WlrLayershell.namespace: "nshell-launcher-panel"
 
     Behavior on reveal {
+        enabled: !win.closeInstant
+
         NumberAnimation {
             duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: win.open ? Theme.easeOut : Theme.easeClose
+            easing.type: win.open ? Theme.easePanelOpen : Theme.easePanelClose
         }
     }
 

@@ -41,6 +41,7 @@ PanelWindow {
     property real closeHeight: 0
     property real closeListHeight: 0
     property real reveal: win.open ? 1 : 0
+    property bool closeInstant: false
 
     function findDevice(addr) {
         for (var i = 0; i < win.devices.length; i++) {
@@ -498,13 +499,19 @@ PanelWindow {
         win.open = true;
     }
 
-    function close() {
+    function close(instant) {
         if (!win.open)
             return;
         win.closeHeight = card.height;
         win.closeListHeight = flick.height;
         win.closing = true;
-        win.open = false;
+        if (instant === true) {
+            win.closeInstant = true;
+            win.open = false;
+            win.closeInstant = false;
+        } else {
+            win.open = false;
+        }
     }
 
     onOpenChanged: {
@@ -563,7 +570,7 @@ PanelWindow {
         }
     }
 
-    visible: win.open || win.reveal > 0.001
+    visible: win.open || win.reveal > Theme.panelRevealCutoff
     color: "transparent"
     anchors {
         top: true
@@ -577,9 +584,11 @@ PanelWindow {
     WlrLayershell.namespace: "nshell-bluetooth-panel"
 
     Behavior on reveal {
+        enabled: !win.closeInstant
+
         NumberAnimation {
             duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: win.open ? Theme.easeOut : Theme.easeClose
+            easing.type: win.open ? Theme.easePanelOpen : Theme.easePanelClose
         }
     }
 

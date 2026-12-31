@@ -9,7 +9,7 @@ PanelWindow {
 
     property real reveal: Osd.shown ? 1 : 0
 
-    visible: reveal > 0.001
+    visible: reveal > Theme.panelRevealCutoff
     color: "transparent"
     anchors.bottom: true
     margins.bottom: 24
@@ -24,8 +24,8 @@ PanelWindow {
 
     Behavior on reveal {
         NumberAnimation {
-            duration: Osd.shown ? 150 : 140
-            easing.type: Osd.shown ? Easing.OutCubic : Easing.InCubic
+            duration: Osd.shown ? 150 : 100
+            easing.type: Osd.shown ? Theme.easePanelOpen : Theme.easePanelClose
         }
     }
 

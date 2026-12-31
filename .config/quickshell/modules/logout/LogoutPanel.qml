@@ -20,6 +20,7 @@ PanelWindow {
     readonly property real barBottom: win.barOffsetY + (win.barWindow ? win.barWindow.height : 36)
     readonly property int panelWidth: 360
     property real reveal: win.open ? 1 : 0
+    property bool closeInstant: false
 
     readonly property var actionTiles: [
         {
@@ -138,10 +139,17 @@ PanelWindow {
         win.handleAction(win.actionKindAt(win.focusIndex));
     }
 
-    function close() {
+    function close(instant) {
         win.cancelConfirm();
-        if (win.open)
+        if (!win.open)
+            return;
+        if (instant === true) {
+            win.closeInstant = true;
             win.open = false;
+            win.closeInstant = false;
+        } else {
+            win.open = false;
+        }
     }
 
     function handleKey(event) {
@@ -232,7 +240,7 @@ PanelWindow {
         win.confirmAction = kind;
     }
 
-    visible: win.open || win.reveal > 0.001
+    visible: win.open || win.reveal > Theme.panelRevealCutoff
     color: "transparent"
     anchors {
         top: true
@@ -262,9 +270,11 @@ PanelWindow {
     }
 
     Behavior on reveal {
+        enabled: !win.closeInstant
+
         NumberAnimation {
             duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: win.open ? Theme.easeOut : Theme.easeClose
+            easing.type: win.open ? Theme.easePanelOpen : Theme.easePanelClose
         }
     }
 

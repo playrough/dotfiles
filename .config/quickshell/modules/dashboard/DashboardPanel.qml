@@ -254,7 +254,7 @@ PanelWindow {
                                     text: modelData.label
                                     color: parent.parent.active ? Theme.accent : Theme.subtextSoft
                                     font.family: Theme.mono
-                                    font.pixelSize: 10
+                                    font.pixelSize: 12
                                     font.letterSpacing: 1
                                     renderType: Text.NativeRendering
                                 }

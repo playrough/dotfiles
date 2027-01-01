@@ -1,5 +1,5 @@
 colourscheme matugen
-set profiledir /home/noir/.config/librewolf/librewolf/345v276g.default-default
+set profiledir auto
 
 set editorcmd kitty --single-instance sh -c "nvim %f"
 set newtab about:blank

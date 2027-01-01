@@ -1,6 +1,6 @@
 {
-  "name": "Noctalia",
-  "author": "Noctalia",
+  "name": "matugen",
+  "author": "matugen",
   "version": 1,
   "theme": {
     "background": "{{ colors.surface.default.hex }}",

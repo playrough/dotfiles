@@ -18,7 +18,7 @@
     "break",
     {
       "type": "title",
-      "format": "zxcv@arc01"
+      "format": "{user-name}@{host-name}"
     },
     "break",
     {

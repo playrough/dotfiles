@@ -8,6 +8,8 @@ mpd/state
 mpd/pid
 mpd/playlists/
 fcitx/dbus/
+fcitx5/conf/cached_layouts
+quickshell/.qmlls.ini
 opencode/service.json
 **/*.bak
 

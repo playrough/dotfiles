@@ -1021,7 +1021,7 @@ FloatingWindow {
                         anchors.bottomMargin: win.lyricCardVisible ? (win.compactHeight ? 4 : 8) : 10
                         height: 36
 
-                        QuickSlider {
+                        Slider {
                             id: seekSlider
                             anchors.left: parent.left
                             anchors.right: parent.right

@@ -272,7 +272,7 @@ PanelWindow {
                 height: 18
                 enabled: Brightness.available
 
-                QuickSlider {
+                Slider {
                     anchors.fill: parent
                     variant: "brightness"
                     value: Math.max(0, Math.min(100, Brightness.percent)) / 100

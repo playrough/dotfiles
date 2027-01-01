@@ -355,7 +355,7 @@ Item {
                 height: 34
                 visible: root.active
 
-                QuickSlider {
+                Slider {
                     id: seekSlider
 
                     anchors.left: parent.left

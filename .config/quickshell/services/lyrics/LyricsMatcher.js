@@ -1,7 +1,7 @@
 .pragma library
 
 // Lightweight metadata matcher for the nshell lyrics lookup.
-// Ported/trimmed from QuickShellUA's LyricsMatcher for LRCLIB candidates:
+// Ported/trimmed lyrics matcher for LRCLIB candidates:
 // cleans YouTube-ish titles, rejects remix/live/acoustic mismatches and
 // uses title + artist (+ duration/album when available) to rank results.
 

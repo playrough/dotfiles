@@ -1,7 +1,7 @@
 import QtQuick
 import qs.theme
 
-// Draggable slider using QuickShellUA's knob visuals and motion.
+// Draggable slider with compact knob visuals and smooth motion.
 // The translucent accent track stays native to nshell panels.
 Item {
     id: root

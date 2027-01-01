@@ -481,7 +481,7 @@ PanelWindow {
                     }
                 }
 
-                QuickSlider {
+                Slider {
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.bottom: parent.bottom
@@ -781,7 +781,7 @@ PanelWindow {
                                 }
                             }
 
-                            QuickSlider {
+                            Slider {
                                 anchors.left: parent.left
                                 anchors.right: parent.right
                                 anchors.leftMargin: 2
@@ -973,7 +973,7 @@ PanelWindow {
                     renderType: Text.NativeRendering
                 }
 
-                QuickSlider {
+                Slider {
                     anchors.left: parent.left
                     anchors.right: parent.right
                     anchors.bottom: parent.bottom

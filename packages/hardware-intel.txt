@@ -1,0 +1,7 @@
+# Optional Intel platform packages (microcode, GPU drivers and tools).
+# Installed only when selected (default: yes on Intel CPUs).
+intel-gpu-tools
+intel-media-driver
+intel-ucode
+mesa
+vulkan-intel

@@ -1,7 +1,11 @@
 # Runtime data and secrets
 mozilla/
+dconf/
+pulse/
+ibus/
 quickshell/state/
 zsh/plugins/
+systemd/user/*.wants/
 mpd/log
 mpd/database
 mpd/state

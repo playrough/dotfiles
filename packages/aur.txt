@@ -1,0 +1,13 @@
+# AUR packages. Installed with paru (bootstrapped by install.sh via paru-bin).
+fcitx5-lotus-bin
+firefox-tridactyl-native
+localsend-bin
+maplemono-ttf
+python-pywalfox
+quickshell-git
+spacecadetpinball-git
+ttf-rubik-vf
+umbriel-git
+unimatrix-git
+xdg-desktop-portal-umbriel-git
+xdg-ninja-git

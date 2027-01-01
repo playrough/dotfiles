@@ -577,6 +577,7 @@ PanelWindow {
                 }
                 if (key === Qt.Key_S) {
                     win.jumpToSection("scheme");
+                    win.schemeMenuOpen = true;
                     return true;
                 }
                 if (key === Qt.Key_W) {

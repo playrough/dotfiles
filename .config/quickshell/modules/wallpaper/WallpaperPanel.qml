@@ -156,7 +156,7 @@ PanelWindow {
         }
     ]
 
-    property real reveal: win.open ? 1 : 0
+    property real reveal: 0
 
     property bool closeInstant: false
 
@@ -644,6 +644,7 @@ PanelWindow {
     }
 
     onOpenChanged: {
+        revealAnim.run(win.open, win.closeInstant);
         if (win.open) {
             win.query = "";
             win.navigationMode = false;
@@ -691,13 +692,9 @@ PanelWindow {
     WlrLayershell.keyboardFocus: win.open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
     WlrLayershell.namespace: "nshell-wallpaper-panel"
 
-    Behavior on reveal {
-        enabled: !win.closeInstant
-
-        NumberAnimation {
-            duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: win.open ? Theme.easePanelOpen : Theme.easePanelClose
-        }
+    PanelReveal {
+        id: revealAnim
+        panel: win
     }
 
     MouseArea {

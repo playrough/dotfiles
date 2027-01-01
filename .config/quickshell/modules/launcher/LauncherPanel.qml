@@ -115,7 +115,7 @@ PanelWindow {
 
     readonly property string footerHint: "ESC close · TAB category · CTRL+J/K move · ENTER launch"
 
-    property real reveal: win.open ? 1 : 0
+    property real reveal: 0
 
     property bool closeInstant: false
 
@@ -326,6 +326,7 @@ PanelWindow {
     }
 
     onOpenChanged: {
+        revealAnim.run(win.open, win.closeInstant);
         if (win.open) {
             win.statusMessage = "";
             win.query = "";
@@ -381,13 +382,9 @@ PanelWindow {
     WlrLayershell.keyboardFocus: win.open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
     WlrLayershell.namespace: "nshell-launcher-panel"
 
-    Behavior on reveal {
-        enabled: !win.closeInstant
-
-        NumberAnimation {
-            duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: win.open ? Theme.easePanelOpen : Theme.easePanelClose
-        }
+    PanelReveal {
+        id: revealAnim
+        panel: win
     }
 
     MouseArea {

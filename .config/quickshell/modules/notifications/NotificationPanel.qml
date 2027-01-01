@@ -32,7 +32,7 @@ PanelWindow {
         return win.history[win.selectedIndex];
     }
 
-    property real reveal: win.open ? 1 : 0
+    property real reveal: 0
 
     property bool closeInstant: false
 
@@ -186,6 +186,7 @@ PanelWindow {
     }
 
     onOpenChanged: {
+        revealAnim.run(win.open, win.closeInstant);
         win.disarmClear();
         if (win.open) {
             win.selectedIndex = win.history.length > 0 ? 0 : -1;
@@ -222,13 +223,9 @@ PanelWindow {
     WlrLayershell.keyboardFocus: win.open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
     WlrLayershell.namespace: "nshell-notification-panel"
 
-    Behavior on reveal {
-        enabled: !win.closeInstant
-
-        NumberAnimation {
-            duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: win.open ? Theme.easePanelOpen : Theme.easePanelClose
-        }
+    PanelReveal {
+        id: revealAnim
+        panel: win
     }
 
     Timer {

@@ -20,7 +20,7 @@ PanelWindow {
     property string focusTarget: "slider"
 
     readonly property var focusOrder: ["slider", "down", "up"]
-    property real reveal: win.open ? 1 : 0
+    property real reveal: 0
     property bool closeInstant: false
 
     function toggle(owner) {
@@ -110,16 +110,13 @@ PanelWindow {
     WlrLayershell.keyboardFocus: win.open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
     WlrLayershell.namespace: "nshell-brightness-panel"
 
-    Behavior on reveal {
-        enabled: !win.closeInstant
-
-        NumberAnimation {
-            duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: win.open ? Theme.easePanelOpen : Theme.easePanelClose
-        }
+    PanelReveal {
+        id: revealAnim
+        panel: win
     }
 
     onOpenChanged: {
+        revealAnim.run(win.open, win.closeInstant);
         if (win.open) {
             win.focusTarget = "slider";
             card.forceActiveFocus();

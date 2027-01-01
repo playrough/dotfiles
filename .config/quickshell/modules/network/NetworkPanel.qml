@@ -136,7 +136,7 @@ PanelWindow {
     property bool closing: false
     property real closeHeight: 0
     property real closeListHeight: 0
-    property real reveal: win.open ? 1 : 0
+    property real reveal: 0
     property bool closeInstant: false
 
     function toggle(owner) {
@@ -549,6 +549,7 @@ PanelWindow {
     }
 
     onOpenChanged: {
+        revealAnim.run(win.open, win.closeInstant);
         if (win.open) {
             win.closing = false;
             closeCleanupTimer.stop();
@@ -655,13 +656,9 @@ PanelWindow {
     WlrLayershell.keyboardFocus: win.open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
     WlrLayershell.namespace: "nshell-network-panel"
 
-    Behavior on reveal {
-        enabled: !win.closeInstant
-
-        NumberAnimation {
-            duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: win.open ? Theme.easePanelOpen : Theme.easePanelClose
-        }
+    PanelReveal {
+        id: revealAnim
+        panel: win
     }
 
     Timer {

@@ -18,7 +18,7 @@ PanelWindow {
     readonly property real barBottom: win.barOffsetY + (win.barWindow ? win.barWindow.height : 36)
     readonly property int panelWidth: 280
 
-    property real reveal: win.open ? 1 : 0
+    property real reveal: 0
 
     property bool closeInstant: false
 
@@ -94,16 +94,13 @@ PanelWindow {
     WlrLayershell.keyboardFocus: win.open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
     WlrLayershell.namespace: "nshell-power-panel"
 
-    Behavior on reveal {
-        enabled: !win.closeInstant
-
-        NumberAnimation {
-            duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: win.open ? Theme.easePanelOpen : Theme.easePanelClose
-        }
+    PanelReveal {
+        id: revealAnim
+        panel: win
     }
 
     onOpenChanged: {
+        revealAnim.run(win.open, win.closeInstant);
         if (win.open) {
             modeList.syncCurrent();
             modeList.keyboardActive = true;

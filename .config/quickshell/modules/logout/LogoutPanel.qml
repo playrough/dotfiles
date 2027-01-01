@@ -19,7 +19,7 @@ PanelWindow {
     readonly property real barOffsetY: win.barWindow ? win.barWindow.margins.top : 12
     readonly property real barBottom: win.barOffsetY + (win.barWindow ? win.barWindow.height : 36)
     readonly property int panelWidth: 360
-    property real reveal: win.open ? 1 : 0
+    property real reveal: 0
     property bool closeInstant: false
 
     readonly property var actionTiles: [
@@ -254,6 +254,7 @@ PanelWindow {
     WlrLayershell.namespace: "nshell-logout-panel"
 
     onOpenChanged: {
+        revealAnim.run(win.open, win.closeInstant);
         if (win.open) {
             win.focusIndex = 0;
             card.forceActiveFocus();
@@ -269,13 +270,9 @@ PanelWindow {
             confirmTimer.stop();
     }
 
-    Behavior on reveal {
-        enabled: !win.closeInstant
-
-        NumberAnimation {
-            duration: win.open ? Theme.durPanelOpen : Theme.durPanelClose
-            easing.type: win.open ? Theme.easePanelOpen : Theme.easePanelClose
-        }
+    PanelReveal {
+        id: revealAnim
+        panel: win
     }
 
     Timer {

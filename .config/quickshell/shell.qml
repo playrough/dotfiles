@@ -88,31 +88,70 @@ ShellRoot {
         function resolvePanel(name) {
             var key = String(name || "").trim().toLowerCase();
             if (key === "notifications")
-                return { group: "notifications", tab: "" };
+                return {
+                    group: "notifications",
+                    tab: ""
+                };
             if (key === "network")
-                return { group: "network", tab: "" };
+                return {
+                    group: "network",
+                    tab: ""
+                };
             if (key === "bluetooth")
-                return { group: "bluetooth", tab: "" };
+                return {
+                    group: "bluetooth",
+                    tab: ""
+                };
             if (key === "volume" || key === "audio")
-                return { group: "audio", tab: "" };
+                return {
+                    group: "audio",
+                    tab: ""
+                };
             if (key === "brightness")
-                return { group: "brightness", tab: "" };
+                return {
+                    group: "brightness",
+                    tab: ""
+                };
             if (key === "power")
-                return { group: "power", tab: "" };
+                return {
+                    group: "power",
+                    tab: ""
+                };
             if (key === "battery")
-                return { group: "battery", tab: "" };
+                return {
+                    group: "battery",
+                    tab: ""
+                };
             if (key === "dashboard" || key === "performance" || key === "cpu" || key === "memory")
-                return { group: "dashboard", tab: "performance" };
+                return {
+                    group: "dashboard",
+                    tab: "performance"
+                };
             if (key === "calendar" || key === "clock")
-                return { group: "dashboard", tab: "calendar" };
+                return {
+                    group: "dashboard",
+                    tab: "calendar"
+                };
             if (key === "media")
-                return { group: "dashboard", tab: "media" };
+                return {
+                    group: "dashboard",
+                    tab: "media"
+                };
             if (key === "launcher" || key === "apps")
-                return { group: "launcher", tab: "" };
+                return {
+                    group: "launcher",
+                    tab: ""
+                };
             if (key === "wallpaper" || key === "background")
-                return { group: "wallpaper", tab: "" };
+                return {
+                    group: "wallpaper",
+                    tab: ""
+                };
             if (key === "logout" || key === "session")
-                return { group: "logout", tab: "" };
+                return {
+                    group: "logout",
+                    tab: ""
+                };
             return null;
         }
 
@@ -143,19 +182,7 @@ ShellRoot {
         }
 
         function panelList() {
-            return [
-                notificationPanel,
-                networkPanel,
-                bluetoothPanel,
-                audioPanel,
-                powerPanel,
-                batteryPanel,
-                brightnessPanel,
-                dashboardPanel,
-                launcherPanel,
-                wallpaperPanel,
-                logoutPanel
-            ];
+            return [notificationPanel, networkPanel, bluetoothPanel, audioPanel, powerPanel, batteryPanel, brightnessPanel, dashboardPanel, launcherPanel, wallpaperPanel, logoutPanel];
         }
 
         function closePanels(except, instant) {

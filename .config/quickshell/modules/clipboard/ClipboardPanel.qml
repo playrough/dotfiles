@@ -48,6 +48,13 @@ PanelWindow {
         return Clipboard.filteredEmojis(win.query, win.emojiCategory);
     }
 
+    readonly property var selectedClipItem: {
+        var rev = Clipboard.rev;
+        if (win.selectedClip < 0 || win.selectedClip >= win.clipItems.length)
+            return null;
+        return win.clipItems[win.selectedClip];
+    }
+
     readonly property var selectedEmojiItem: {
         var rev = Clipboard.emojiRev;
         if (win.selectedEmoji < 0 || win.selectedEmoji >= win.emojiItems.length)
@@ -111,6 +118,8 @@ PanelWindow {
     readonly property real cardWidth: Math.min(780, Math.max(280, win.width - 64))
     readonly property real cardHeight: Math.min(620, Math.max(300, win.height - 120))
     readonly property int emojiColumns: Math.max(8, Math.floor((win.cardWidth - 28 - 7) / 54))
+    readonly property bool showClipPreview: win.activeTab === "clipboard" && win.cardWidth >= 640 && win.clipItems.length > 0
+    readonly property real previewWidth: Math.min(320, Math.max(248, Math.round(win.cardWidth * 0.4)))
 
     function switchTab(id) {
         if (win.activeTab !== id)
@@ -964,7 +973,10 @@ PanelWindow {
                 // Clipboard history list
                 ListView {
                     id: clipList
-                    anchors.fill: parent
+                    anchors.left: parent.left
+                    anchors.top: parent.top
+                    anchors.bottom: parent.bottom
+                    anchors.right: win.showClipPreview ? clipPreview.left : parent.right
                     anchors.rightMargin: 7
                     visible: win.activeTab === "clipboard"
                     model: win.clipItems
@@ -1159,6 +1171,262 @@ PanelWindow {
                     y: (clipList.height - height) * Math.max(0, Math.min(1, clipList.contentY / Math.max(1, clipList.contentHeight - clipList.height)))
                 }
 
+                // Preview pane for the selected clipboard item.
+                Rectangle {
+                    id: clipPreview
+                    readonly property var previewItem: win.selectedClipItem
+                    readonly property bool isImage: clipPreview.previewItem !== null && clipPreview.previewItem.kind === "image"
+                    readonly property bool isText: clipPreview.previewItem !== null && clipPreview.previewItem.kind === "text"
+                    readonly property string imageSource: clipPreview.isImage && clipPreview.previewItem ? Clipboard.fileUrl(clipPreview.previewItem.imagePath) : ""
+
+                    visible: win.showClipPreview
+                    anchors.right: parent.right
+                    anchors.top: parent.top
+                    anchors.bottom: parent.bottom
+                    width: win.previewWidth
+                    radius: 12
+                    color: Theme.fieldBg
+                    border.width: 1
+                    border.color: Qt.alpha(Theme.accent, 0.16)
+                    clip: true
+
+                    ColumnLayout {
+                        anchors.fill: parent
+                        anchors.margins: 12
+                        spacing: 8
+
+                        RowLayout {
+                            Layout.fillWidth: true
+                            spacing: 6
+
+                            Item {
+                                Layout.preferredWidth: 18
+                                Layout.preferredHeight: 18
+
+                                IconText {
+                                    anchors.centerIn: parent
+                                    text: clipPreview.isImage ? "image" : "subject"
+                                    font.pixelSize: 13
+                                    fill: 0
+                                    color: Theme.accent
+                                }
+                            }
+
+                            Text {
+                                Layout.fillWidth: true
+                                text: "PREVIEW"
+                                color: Qt.alpha(Theme.subtext, 0.85)
+                                font.family: Theme.mono
+                                font.pixelSize: 9
+                                font.bold: true
+                                font.letterSpacing: 0.8
+                                renderType: Text.NativeRendering
+                            }
+
+                            Text {
+                                visible: clipPreview.previewItem !== null
+                                text: clipPreview.isImage ? "IMAGE" : "TEXT"
+                                color: Qt.alpha(Theme.subtext, 0.55)
+                                font.family: Theme.mono
+                                font.pixelSize: 9
+                                font.letterSpacing: 0.6
+                                renderType: Text.NativeRendering
+                            }
+                        }
+
+                        Item {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+
+                            // Image preview stage
+                            Rectangle {
+                                id: imageStage
+                                anchors.fill: parent
+                                visible: clipPreview.isImage
+                                radius: 10
+                                color: Qt.alpha(Theme.bg, 0.55)
+                                border.width: 1
+                                border.color: Qt.alpha(Theme.accent, 0.12)
+                                clip: true
+
+                                Image {
+                                    id: previewImage
+                                    anchors.fill: parent
+                                    anchors.margins: 8
+                                    visible: clipPreview.isImage && previewImage.status === Image.Ready
+                                    source: clipPreview.imageSource
+                                    sourceSize.width: Math.max(1, Math.round((imageStage.width - 16) * 2))
+                                    sourceSize.height: Math.max(1, Math.round((imageStage.height - 16) * 2))
+                                    fillMode: Image.PreserveAspectFit
+                                    asynchronous: true
+                                    cache: true
+                                    smooth: true
+                                }
+
+                                Column {
+                                    anchors.centerIn: parent
+                                    width: Math.max(40, parent.width - 32)
+                                    spacing: 7
+                                    visible: clipPreview.isImage && clipPreview.imageSource.length > 0 && previewImage.status !== Image.Ready && previewImage.status !== Image.Error
+
+                                    Item {
+                                        anchors.horizontalCenter: parent.horizontalCenter
+                                        width: 28
+                                        height: 28
+
+                                        IconText {
+                                            anchors.centerIn: parent
+                                            text: "hourglass_top"
+                                            font.pixelSize: 25
+                                            fill: 0
+                                            color: Qt.alpha(Theme.subtext, 0.55)
+                                        }
+                                    }
+
+                                    Text {
+                                        anchors.horizontalCenter: parent.horizontalCenter
+                                        text: "Loading preview…"
+                                        color: Qt.alpha(Theme.subtext, 0.8)
+                                        font.family: Theme.mono
+                                        font.pixelSize: 10
+                                        renderType: Text.NativeRendering
+                                    }
+                                }
+
+                                Column {
+                                    anchors.centerIn: parent
+                                    width: Math.max(40, parent.width - 32)
+                                    spacing: 7
+                                    visible: clipPreview.isImage && (clipPreview.imageSource.length === 0 || previewImage.status === Image.Error)
+
+                                    Item {
+                                        anchors.horizontalCenter: parent.horizontalCenter
+                                        width: 30
+                                        height: 30
+
+                                        IconText {
+                                            anchors.centerIn: parent
+                                            text: "broken_image"
+                                            font.pixelSize: 27
+                                            fill: 0
+                                            color: Qt.alpha(Theme.urgent, 0.8)
+                                        }
+                                    }
+
+                                    Text {
+                                        anchors.horizontalCenter: parent.horizontalCenter
+                                        text: clipPreview.imageSource.length === 0 ? "Image file unavailable" : "Unable to preview image"
+                                        color: Theme.textSoft
+                                        font.family: Theme.mono
+                                        font.pixelSize: 11
+                                        font.weight: Font.Medium
+                                        renderType: Text.NativeRendering
+                                    }
+
+                                    Text {
+                                        width: parent.width
+                                        horizontalAlignment: Text.AlignHCenter
+                                        text: clipPreview.imageSource.length === 0 ? "No saved file path for this entry." : "The file may be missing or corrupted."
+                                        color: Qt.alpha(Theme.subtext, 0.7)
+                                        font.family: Theme.mono
+                                        font.pixelSize: 9
+                                        wrapMode: Text.WordWrap
+                                        renderType: Text.NativeRendering
+                                    }
+                                }
+                            }
+
+                            // Text preview stage
+                            Rectangle {
+                                id: textStage
+                                anchors.fill: parent
+                                visible: clipPreview.isText
+                                radius: 10
+                                color: Qt.alpha(Theme.bg, 0.35)
+                                border.width: 1
+                                border.color: Qt.alpha(Theme.accent, 0.12)
+                                clip: true
+
+                                Flickable {
+                                    id: textFlick
+                                    anchors.fill: parent
+                                    anchors.margins: 11
+                                    clip: true
+                                    contentWidth: width
+                                    contentHeight: textBody.implicitHeight + 4
+                                    interactive: contentHeight > height
+                                    boundsBehavior: Flickable.StopAtBounds
+                                    flickableDirection: Flickable.VerticalFlick
+
+                                    Text {
+                                        id: textBody
+                                        width: textFlick.width - 6
+                                        text: clipPreview.isText && clipPreview.previewItem ? clipPreview.previewItem.text : ""
+                                        color: Theme.textSoft
+                                        font.family: Theme.mono
+                                        font.pixelSize: 12
+                                        lineHeight: 1.35
+                                        wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+                                        textFormat: Text.PlainText
+                                        renderType: Text.NativeRendering
+                                    }
+                                }
+
+                                Rectangle {
+                                    visible: textFlick.contentHeight > textFlick.height + 1
+                                    width: 3
+                                    radius: 1.5
+                                    color: Qt.alpha(Theme.accent, 0.45)
+                                    height: Math.max(20, textFlick.height * textFlick.height / Math.max(1, textFlick.contentHeight))
+                                    x: textStage.width - 6
+                                    y: 11 + (textFlick.height - height) * Math.max(0, Math.min(1, textFlick.contentY / Math.max(1, textFlick.contentHeight - textFlick.height)))
+                                }
+                            }
+
+                            Column {
+                                anchors.centerIn: parent
+                                width: Math.max(40, parent.width - 32)
+                                spacing: 7
+                                visible: clipPreview.previewItem === null
+
+                                Item {
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    width: 28
+                                    height: 28
+
+                                    IconText {
+                                        anchors.centerIn: parent
+                                        text: "ads_click"
+                                        font.pixelSize: 25
+                                        fill: 0
+                                        color: Qt.alpha(Theme.subtext, 0.55)
+                                    }
+                                }
+
+                                Text {
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    text: "Select an item to preview"
+                                    color: Qt.alpha(Theme.subtext, 0.8)
+                                    font.family: Theme.mono
+                                    font.pixelSize: 10
+                                    renderType: Text.NativeRendering
+                                }
+                            }
+                        }
+
+                        Text {
+                            Layout.fillWidth: true
+                            visible: clipPreview.previewItem !== null
+                            text: clipPreview.previewItem !== null ? Clipboard.itemMeta(clipPreview.previewItem) : ""
+                            color: Qt.alpha(Theme.subtext, 0.7)
+                            font.family: Theme.mono
+                            font.pixelSize: 9
+                            elide: Text.ElideRight
+                            renderType: Text.NativeRendering
+                        }
+                    }
+                }
+
                 // Clipboard empty state
                 Column {
                     anchors.centerIn: parent
@@ -1243,8 +1511,7 @@ PanelWindow {
                             radius: 10
                             color: emojiCell.selected ? Qt.alpha(Theme.accent, 0.18) : (emojiMouse.containsMouse ? Theme.controlBgHover : "transparent")
                             border.width: 1
-                            border.color: emojiCell.selected ? Qt.alpha(Theme.accent, 0.5) : "transparent"
-                            scale: emojiCell.selected ? 1.06 : 1
+                            border.color: emojiCell.selected ? Qt.alpha(Theme.accent, 0.5) : (emojiMouse.containsMouse ? Qt.alpha(Theme.accent, 0.22) : "transparent")
 
                             Behavior on color {
                                 ColorAnimation {
@@ -1254,12 +1521,6 @@ PanelWindow {
                             Behavior on border.color {
                                 ColorAnimation {
                                     duration: Theme.durHover
-                                }
-                            }
-                            Behavior on scale {
-                                NumberAnimation {
-                                    duration: Theme.durHover
-                                    easing.type: Theme.easeOut
                                 }
                             }
 

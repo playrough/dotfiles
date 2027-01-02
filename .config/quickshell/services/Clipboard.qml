@@ -152,6 +152,7 @@ Singleton {
             text: "",
             imagePath: path,
             mime: mime,
+            bytes: Math.max(0, Number(data.bytes) || 0),
             time: Number(data.time) || Date.now(),
             preview: "Image",
             chars: 0,
@@ -268,6 +269,7 @@ Singleton {
             text: event.text,
             imagePath: event.path,
             mime: event.mime,
+            bytes: event.bytes,
             time: Date.now()
         });
         if (!item)
@@ -382,18 +384,33 @@ Singleton {
         root.scheduleSave();
     }
 
+    function formatBytes(bytes) {
+        var n = Math.max(0, Number(bytes) || 0);
+        if (n <= 0)
+            return "";
+        if (n < 1024)
+            return n + " B";
+        if (n < 1024 * 1024)
+            return (n / 1024).toFixed(n < 10240 ? 1 : 0) + " KB";
+        return (n / (1024 * 1024)).toFixed(1) + " MB";
+    }
+
     function itemMeta(item) {
         if (!item)
             return "";
         var when = root.relativeTime(item.time);
         if (item.kind === "image") {
             var ext = String(item.mime || "image/png").split("/").pop().toUpperCase();
-            return "IMAGE · " + ext + " · " + when;
+            var meta = "IMAGE · " + ext;
+            var size = root.formatBytes(item.bytes);
+            if (size.length > 0)
+                meta += " · " + size;
+            return meta + " · " + when;
         }
-        var meta = "TEXT · " + item.chars + " chars";
+        var textMeta = "TEXT · " + item.chars + " chars";
         if (item.lines > 1)
-            meta += " · " + item.lines + " lines";
-        return meta + " · " + when;
+            textMeta += " · " + item.lines + " lines";
+        return textMeta + " · " + when;
     }
 
     function relativeTime(ts) {

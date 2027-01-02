@@ -96,6 +96,7 @@ def main():
                             "key": saved_key,
                             "path": path,
                             "mime": image_mime,
+                            "bytes": len(data),
                         }
                     )
         else:

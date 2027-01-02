@@ -20,6 +20,7 @@ PanelWindow {
     property string selectedScheme: "scheme-tonal-spot"
     property bool schemeMenuOpen: false
     property bool sortMenuOpen: false
+    property bool pendingG: false
     property string focusSection: "library"
     property int currentButton: 0
     property int schemeFocusIndex: 0
@@ -187,6 +188,8 @@ PanelWindow {
         win.navigationMode = false;
         win.schemeMenuOpen = false;
         win.sortMenuOpen = false;
+        win.pendingG = false;
+        ggTimer.stop();
         searchInput.forceActiveFocus();
         if (clear === true) {
             searchInput.text = "";
@@ -385,6 +388,20 @@ PanelWindow {
 
         wallGrid.currentIndex = idx;
         win.selectedPath = list[idx].path;
+        wallGrid.positionViewAtIndex(idx, GridView.Contain);
+    }
+
+    function selectEdge(last) {
+        var n = win.results.length;
+        if (n === 0)
+            return;
+        var idx = last ? n - 1 : 0;
+        win.navigationMode = true;
+        win.focusSection = "library";
+        win.schemeMenuOpen = false;
+        win.sortMenuOpen = false;
+        wallGrid.currentIndex = idx;
+        win.selectedPath = win.results[idx].path;
         wallGrid.positionViewAtIndex(idx, GridView.Contain);
     }
 
@@ -627,6 +644,12 @@ PanelWindow {
         var key = event.key;
         var mods = event.modifiers;
         var shift = (mods & Qt.ShiftModifier) !== 0;
+        var plainG = key === Qt.Key_G && (mods & (Qt.ControlModifier | Qt.AltModifier | Qt.MetaModifier)) === 0;
+
+        if (win.pendingG && !plainG) {
+            win.pendingG = false;
+            ggTimer.stop();
+        }
 
         if (key === Qt.Key_Escape) {
             if (win.sortMenuOpen) {
@@ -718,6 +741,21 @@ PanelWindow {
                     Wallpaper.scan();
                     return true;
                 }
+                if (key === Qt.Key_G) {
+                    if (shift) {
+                        win.pendingG = false;
+                        ggTimer.stop();
+                        win.selectEdge(true);
+                    } else if (win.pendingG) {
+                        win.pendingG = false;
+                        ggTimer.stop();
+                        win.selectEdge(false);
+                    } else {
+                        win.pendingG = true;
+                        ggTimer.restart();
+                    }
+                    return true;
+                }
                 if (key === Qt.Key_H || key === Qt.Key_Left) {
                     win.moveFocused(-1, 0);
                     return true;
@@ -752,6 +790,8 @@ PanelWindow {
     }
 
     onOpenChanged: {
+        win.pendingG = false;
+        ggTimer.stop();
         revealAnim.run(win.open, win.closeInstant);
         if (win.open) {
             win.query = "";
@@ -773,6 +813,13 @@ PanelWindow {
             // the open branch resets everything before the next show.
             openTimer.stop();
         }
+    }
+
+    Timer {
+        id: ggTimer
+        interval: 500
+        repeat: false
+        onTriggered: win.pendingG = false
     }
 
     Timer {
@@ -2427,7 +2474,7 @@ PanelWindow {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                     horizontalAlignment: Text.AlignHCenter
-                    text: "esc close · tab section · hjkl browse · i / search · enter apply · w wallpapers · o source colors · s schemes · shift+s sort · c current"
+                    text: "esc close · tab section · hjkl browse · gg/G first/last · i / search · enter apply · w wallpapers · o source colors · s schemes · shift+s sort · c current"
                     color: Qt.alpha(Theme.subtext, 0.55)
                     font.family: Theme.mono
                     font.pixelSize: 9

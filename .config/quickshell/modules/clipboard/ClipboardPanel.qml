@@ -137,7 +137,8 @@ PanelWindow {
         var ratio = item && item.kind === "image" ? Number(win.imageRatios[item.key]) : 0;
         return ratio > 0 ? ratio : 1.6;
     }
-    readonly property real previewImageHeight: Math.max(120, Math.min(win.previewImageMaxHeight, win.previewIdealWidth / Math.max(0.1, win.selectedImageAspect)))
+    readonly property real previewImageHeight: Math.min(win.previewImageMaxHeight, win.previewIdealWidth / Math.max(0.1, win.selectedImageAspect))
+    readonly property bool previewingImage: win.showClipPreview && win.selectedClipItem !== null && win.selectedClipItem.kind === "image"
     readonly property real previewTextHeight: Math.max(80, Math.min(win.previewTextMaxHeight, previewTextMeasure.implicitHeight + 4))
     readonly property real previewContentHeight: {
         var item = win.selectedClipItem;
@@ -161,10 +162,31 @@ PanelWindow {
     }
     readonly property real panelContentHeight: {
         var height = win.activeTab === "clipboard" ? win.clipboardContentHeight : win.emojiContentHeight;
-        height = Math.max(win.minContentHeight, Math.min(win.maxContentHeight, height));
+        var minHeight = win.previewingImage ? 0 : win.minContentHeight;
+        height = Math.max(minHeight, Math.min(win.maxContentHeight, height));
         return Math.round(height);
     }
     readonly property real cardHeight: win.chromeHeight + win.panelContentHeight
+
+    function syncPreviewImageRatio() {
+        if (!clipPreview || !clipPreview.isImage || !clipPreview.previewItem || !previewImage)
+            return;
+        if (previewImage.status !== Image.Ready)
+            return;
+        if (String(previewImage.source) !== clipPreview.imageSource)
+            return;
+        if (previewImage.implicitWidth <= 0 || previewImage.implicitHeight <= 0)
+            return;
+        var key = clipPreview.previewItem.key;
+        var ratio = previewImage.implicitWidth / previewImage.implicitHeight;
+        if (!isFinite(ratio) || ratio <= 0)
+            return;
+        if (Math.abs(Number(win.imageRatios[key]) - ratio) < 0.0001)
+            return;
+        var next = Object.assign({}, win.imageRatios);
+        next[key] = ratio;
+        win.imageRatios = next;
+    }
 
     function switchTab(id) {
         if (win.activeTab !== id)
@@ -1256,6 +1278,8 @@ PanelWindow {
                     readonly property bool isText: clipPreview.previewItem !== null && clipPreview.previewItem.kind === "text"
                     readonly property string imageSource: clipPreview.isImage && clipPreview.previewItem ? Clipboard.fileUrl(clipPreview.previewItem.imagePath) : ""
 
+                    onPreviewItemChanged: Qt.callLater(win.syncPreviewImageRatio)
+
                     visible: win.showClipPreview
                     anchors.right: parent.right
                     anchors.top: parent.top
@@ -1339,19 +1363,10 @@ PanelWindow {
                                     cache: true
                                     smooth: true
 
-                                    onStatusChanged: {
-                                        if (status !== Image.Ready || !clipPreview.isImage || !clipPreview.previewItem)
-                                            return;
-                                        if (implicitWidth <= 0 || implicitHeight <= 0)
-                                            return;
-                                        var key = clipPreview.previewItem.key;
-                                        var ratio = implicitWidth / implicitHeight;
-                                        if (Math.abs(Number(win.imageRatios[key]) - ratio) < 0.0001)
-                                            return;
-                                        var next = Object.assign({}, win.imageRatios);
-                                        next[key] = ratio;
-                                        win.imageRatios = next;
-                                    }
+                                    onStatusChanged: Qt.callLater(win.syncPreviewImageRatio)
+                                    onImplicitWidthChanged: win.syncPreviewImageRatio()
+                                    onImplicitHeightChanged: win.syncPreviewImageRatio()
+                                    onSourceChanged: Qt.callLater(win.syncPreviewImageRatio)
                                 }
 
                                 Column {

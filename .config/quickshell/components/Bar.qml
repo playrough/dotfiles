@@ -75,6 +75,10 @@ PanelWindow {
         function openPanelCentered(name) {
             return bar.controller ? bar.controller.openPanelCentered(name) : false;
         }
+
+        function toggleCalendar() {
+            return bar.controller ? bar.controller.toggleCalendarWindow() : false;
+        }
     }
 
     Rectangle {

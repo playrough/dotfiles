@@ -26,6 +26,10 @@ FloatingWindow {
                     label: "Toggle dashboard"
                 },
                 {
+                    keys: ["Mod", "Alt", "C"],
+                    label: "Toggle floating calendar"
+                },
+                {
                     keys: ["Mod", "Shift", "M"],
                     label: "Toggle Now Playing visualizer"
                 },

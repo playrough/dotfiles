@@ -21,6 +21,7 @@ import "modules/logout"
 import "modules/lock"
 import "modules/cheatsheet"
 import "modules/mediaview"
+import "modules/calendar"
 
 ShellRoot {
     id: shell
@@ -261,6 +262,17 @@ ShellRoot {
             return setPanel(name, null, true, false, null);
         }
 
+        function openCalendarWindow() {
+            closePanels("", true);
+            return calendarWindow.openCalendar();
+        }
+
+        function toggleCalendarWindow() {
+            if (calendarWindow.shown)
+                return calendarWindow.closeCalendar();
+            return openCalendarWindow();
+        }
+
         function validateScreens() {
             var panels = panelList();
             var fallback = focusedScreen();
@@ -484,6 +496,10 @@ ShellRoot {
         id: mediaVisualizerWindow
     }
 
+    CalendarWindow {
+        id: calendarWindow
+    }
+
     Variants {
         model: Quickshell.screens
 
@@ -542,6 +558,18 @@ ShellRoot {
 
         function mediaVisualizerClose(): bool {
             return mediaVisualizerWindow.closeVisualizer();
+        }
+
+        function calendarToggle(): bool {
+            return panelController.toggleCalendarWindow();
+        }
+
+        function calendarOpen(): bool {
+            return panelController.openCalendarWindow();
+        }
+
+        function calendarClose(): bool {
+            return calendarWindow.closeCalendar();
         }
 
         function volumeSet(percent: int): void {

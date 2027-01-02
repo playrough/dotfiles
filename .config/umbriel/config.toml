@@ -118,6 +118,7 @@ tap = true
 
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 "Mod+Slash" = { action = "spawn qs ipc call nshell cheatsheetToggle", repeat = false }
+"Mod+Alt+C" = { action = "spawn qs ipc call nshell calendarToggle", repeat = false }
 "Mod+Shift+M" = { action = "spawn qs ipc call nshell mediaVisualizerToggle", repeat = false }
 
 "Mod+Return" = { action = "spawn kitty", repeat = false }
@@ -387,6 +388,16 @@ blur_ignore_alpha = 0.001
 match.title = "^Now Playing( Spectrum)?$"
 default_floating = true
 default_floating_size_px = { width = 1280, height = 760 }
+default_position = { x = 0, y = 0, anchor = "center" }
+blur = true
+blur_optimized = false
+blur_ignore_alpha = 0.001
+
+# nshell calendar window
+[[window_rule]]
+match.title = "^Calendar$"
+default_floating = true
+default_floating_size_px = { width = 820, height = 440 }
 default_position = { x = 0, y = 0, anchor = "center" }
 blur = true
 blur_optimized = false

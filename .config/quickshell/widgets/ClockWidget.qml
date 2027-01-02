@@ -34,7 +34,7 @@ BarWidget {
     contentSpacing: 10
     contentColor: Theme.accent
     tip: root.now.toLocaleDateString(Qt.locale(), Locale.LongFormat)
-    onActivated: root.bar.togglePanel("clock", root)
+    onActivated: if (root.bar) root.bar.toggleCalendar()
     onSecondaryActivated: root.clock24h = !root.clock24h
 
     SystemClock {

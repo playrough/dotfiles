@@ -22,6 +22,7 @@ import "modules/lock"
 import "modules/cheatsheet"
 import "modules/mediaview"
 import "modules/calendar"
+import "modules/clipboard"
 
 ShellRoot {
     id: shell
@@ -147,6 +148,16 @@ ShellRoot {
                     group: "wallpaper",
                     tab: ""
                 };
+            if (key === "clipboard" || key === "history")
+                return {
+                    group: "clipboard",
+                    tab: "clipboard"
+                };
+            if (key === "emoji" || key === "emojis")
+                return {
+                    group: "clipboard",
+                    tab: "emoji"
+                };
             if (key === "logout" || key === "session")
                 return {
                     group: "logout",
@@ -176,13 +187,15 @@ ShellRoot {
                 return launcherPanel;
             if (group === "wallpaper")
                 return wallpaperPanel;
+            if (group === "clipboard")
+                return clipboardPanel;
             if (group === "logout")
                 return logoutPanel;
             return null;
         }
 
         function panelList() {
-            return [notificationPanel, networkPanel, bluetoothPanel, audioPanel, powerPanel, batteryPanel, brightnessPanel, dashboardPanel, launcherPanel, wallpaperPanel, logoutPanel];
+            return [notificationPanel, networkPanel, bluetoothPanel, audioPanel, powerPanel, batteryPanel, brightnessPanel, dashboardPanel, launcherPanel, wallpaperPanel, clipboardPanel, logoutPanel];
         }
 
         function closePanels(except, instant) {
@@ -206,6 +219,8 @@ ShellRoot {
                 launcherPanel.close(instant === true);
             if (except !== "wallpaper")
                 wallpaperPanel.close(instant === true);
+            if (except !== "clipboard")
+                clipboardPanel.close(instant === true);
             if (except !== "logout")
                 logoutPanel.close(instant === true);
         }
@@ -242,7 +257,8 @@ ShellRoot {
             }
 
             var screenChanged = targetScreen && (!panel.screen || panel.screen.name !== targetScreen.name);
-            var sameTarget = panel.open && !screenChanged && (spec.group !== "dashboard" || panel.activeTab === spec.tab);
+            var tabbedPanel = spec.group === "dashboard" || spec.group === "clipboard";
+            var sameTarget = panel.open && !screenChanged && (!tabbedPanel || panel.activeTab === spec.tab);
             if (toggleMode && sameTarget) {
                 panel.close();
                 return true;
@@ -258,8 +274,9 @@ ShellRoot {
             panel.centered = centered === true;
             panel.barWindow = targetBar;
 
-            if (spec.group === "dashboard") {
-                panel.activeTab = spec.tab;
+            if (spec.group === "dashboard" || spec.group === "clipboard") {
+                if (spec.tab.length > 0)
+                    panel.activeTab = spec.tab;
                 panel.open = true;
                 return true;
             }
@@ -511,6 +528,10 @@ ShellRoot {
         id: wallpaperPanel
     }
 
+    ClipboardPanel {
+        id: clipboardPanel
+    }
+
     LogoutPanel {
         id: logoutPanel
     }
@@ -597,6 +618,30 @@ ShellRoot {
 
         function calendarClose(): bool {
             return calendarWindow.closeCalendar();
+        }
+
+        function clipboardToggle(): bool {
+            return panelController.togglePanelCentered("clipboard");
+        }
+
+        function clipboardOpen(): bool {
+            return panelController.openPanelCentered("clipboard");
+        }
+
+        function clipboardClose(): bool {
+            return panelController.closePanel("clipboard");
+        }
+
+        function emojiToggle(): bool {
+            return panelController.togglePanelCentered("emoji");
+        }
+
+        function emojiOpen(): bool {
+            return panelController.openPanelCentered("emoji");
+        }
+
+        function emojiClose(): bool {
+            return panelController.closePanel("emoji");
         }
 
         function volumeSet(percent: int): void {

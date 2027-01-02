@@ -30,6 +30,14 @@ FloatingWindow {
                     label: "Toggle floating calendar"
                 },
                 {
+                    keys: ["Mod", "Alt", "V"],
+                    label: "Toggle clipboard history"
+                },
+                {
+                    keys: ["Mod", "Alt", "E"],
+                    label: "Toggle emoji picker"
+                },
+                {
                     keys: ["Mod", "Shift", "M"],
                     label: "Toggle Now Playing visualizer"
                 },

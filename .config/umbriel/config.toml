@@ -119,6 +119,8 @@ tap = true
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 "Mod+Slash" = { action = "spawn qs ipc call nshell cheatsheetToggle", repeat = false }
 "Mod+Alt+C" = { action = "spawn qs ipc call nshell calendarToggle", repeat = false }
+"Mod+Alt+V" = { action = "spawn qs ipc call nshell clipboardToggle", repeat = false }
+"Mod+Alt+E" = { action = "spawn qs ipc call nshell emojiToggle", repeat = false }
 "Mod+Shift+M" = { action = "spawn qs ipc call nshell mediaVisualizerToggle", repeat = false }
 
 "Mod+Return" = { action = "spawn kitty", repeat = false }

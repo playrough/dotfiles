@@ -52,6 +52,7 @@ Singleton {
     readonly property string mono: "JetBrainsMono Nerd Font"
     readonly property string jp: "Noto Sans CJK JP"
     readonly property string material: "Material Symbols Rounded"
+    readonly property string emoji: "Noto Color Emoji"
 
     // Bar metrics.
     readonly property int barHeight: 42

@@ -140,20 +140,21 @@ PanelWindow {
     readonly property real previewImageHeight: Math.min(win.previewImageMaxHeight, win.previewIdealWidth / Math.max(0.1, win.selectedImageAspect))
     readonly property bool previewingImage: win.showClipPreview && win.selectedClipItem !== null && win.selectedClipItem.kind === "image"
     readonly property real previewTextHeight: Math.max(80, Math.min(win.previewTextMaxHeight, previewTextMeasure.implicitHeight + 4))
-    readonly property real previewContentHeight: {
+    readonly property real previewStageHeight: {
         var item = win.selectedClipItem;
         if (item && item.kind === "image")
-            return win.previewChromeHeight + win.previewStagePad + win.previewImageHeight;
+            return win.previewImageHeight + win.previewStagePad;
         if (item && item.kind === "text")
-            return win.previewChromeHeight + win.previewTextPad + win.previewTextHeight;
-        return win.previewChromeHeight + 180;
+            return win.previewTextHeight + win.previewTextPad;
+        return 180;
     }
+    readonly property real previewContentHeight: win.previewChromeHeight + win.previewStageHeight
     readonly property real clipboardContentHeight: {
         if (win.clipItems.length === 0)
             return 160;
-        var listHeight = win.clipItems.length * 64;
-        var previewHeight = win.showClipPreview ? win.previewContentHeight : 0;
-        return Math.max(listHeight, previewHeight);
+        if (win.showClipPreview)
+            return win.previewContentHeight;
+        return win.clipItems.length * 64;
     }
     readonly property real emojiContentHeight: {
         if (win.emojiItems.length === 0)
@@ -1337,7 +1338,8 @@ PanelWindow {
 
                         Item {
                             Layout.fillWidth: true
-                            Layout.fillHeight: true
+                            Layout.fillHeight: false
+                            Layout.preferredHeight: win.previewStageHeight
 
                             // Image preview stage
                             Rectangle {

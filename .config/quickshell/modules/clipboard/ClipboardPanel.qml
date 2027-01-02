@@ -24,6 +24,7 @@ PanelWindow {
 
     property real reveal: 0
     property bool closeInstant: false
+    property var imageRatios: ({})
 
     readonly property var tabs: [
         {
@@ -113,13 +114,57 @@ PanelWindow {
     readonly property string panelTitle: "CLIPBOARD"
     readonly property string headerIcon: win.activeTab === "clipboard" ? "content_paste" : "emoji_emotions"
     readonly property string searchPlaceholder: win.activeTab === "clipboard" ? "Search clipboard history…" : "Search emoji by name or keyword…"
-    readonly property string footerHint: win.activeTab === "clipboard" ? "ESC close · TAB emoji · ↑↓ / ^J^K move · ENTER copy · ^D delete" : "ESC close · TAB history · ↑↓ / ^J^K move · ^H^L row · ENTER copy"
+    readonly property string footerHint: win.activeTab === "clipboard" ? "ESC close · TAB emoji · ↑↓ / ^J^K move · ENTER copy · ^D delete · ^C clear all" : "ESC close · TAB history · ↑↓ / ^J^K move · ^H^L row · ENTER copy"
 
     readonly property real cardWidth: Math.min(780, Math.max(280, win.width - 64))
-    readonly property real cardHeight: Math.min(620, Math.max(300, win.height - 120))
+    readonly property real chromeHeight: 194
+    readonly property real maxCardHeight: Math.min(620, Math.max(300, win.height - 120))
+    readonly property real maxContentHeight: Math.max(120, win.maxCardHeight - win.chromeHeight)
+    readonly property real minContentHeight: Math.min(160, win.maxContentHeight)
     readonly property int emojiColumns: Math.max(8, Math.floor((win.cardWidth - 28 - 7) / 54))
     readonly property bool showClipPreview: win.activeTab === "clipboard" && win.cardWidth >= 640 && win.clipItems.length > 0
     readonly property real previewWidth: Math.min(320, Math.max(248, Math.round(win.cardWidth * 0.4)))
+    readonly property real previewChromeHeight: 70
+    readonly property real previewStagePad: 16
+    readonly property real previewTextPad: 22
+    readonly property real previewIdealWidth: Math.max(1, win.previewWidth - 40)
+    readonly property real previewTextWidth: Math.max(60, win.previewWidth - 52)
+    readonly property real previewImageMaxHeight: Math.max(120, Math.min(360, win.maxContentHeight - win.previewChromeHeight - win.previewStagePad))
+    readonly property real previewTextMaxHeight: Math.max(80, Math.min(320, win.maxContentHeight - win.previewChromeHeight - win.previewTextPad))
+
+    readonly property real selectedImageAspect: {
+        var item = win.selectedClipItem;
+        var ratio = item && item.kind === "image" ? Number(win.imageRatios[item.key]) : 0;
+        return ratio > 0 ? ratio : 1.6;
+    }
+    readonly property real previewImageHeight: Math.max(120, Math.min(win.previewImageMaxHeight, win.previewIdealWidth / Math.max(0.1, win.selectedImageAspect)))
+    readonly property real previewTextHeight: Math.max(80, Math.min(win.previewTextMaxHeight, previewTextMeasure.implicitHeight + 4))
+    readonly property real previewContentHeight: {
+        var item = win.selectedClipItem;
+        if (item && item.kind === "image")
+            return win.previewChromeHeight + win.previewStagePad + win.previewImageHeight;
+        if (item && item.kind === "text")
+            return win.previewChromeHeight + win.previewTextPad + win.previewTextHeight;
+        return win.previewChromeHeight + 180;
+    }
+    readonly property real clipboardContentHeight: {
+        if (win.clipItems.length === 0)
+            return 160;
+        var listHeight = win.clipItems.length * 64;
+        var previewHeight = win.showClipPreview ? win.previewContentHeight : 0;
+        return Math.max(listHeight, previewHeight);
+    }
+    readonly property real emojiContentHeight: {
+        if (win.emojiItems.length === 0)
+            return 160;
+        return Math.ceil(win.emojiItems.length / win.emojiColumns) * 50;
+    }
+    readonly property real panelContentHeight: {
+        var height = win.activeTab === "clipboard" ? win.clipboardContentHeight : win.emojiContentHeight;
+        height = Math.max(win.minContentHeight, Math.min(win.maxContentHeight, height));
+        return Math.round(height);
+    }
+    readonly property real cardHeight: win.chromeHeight + win.panelContentHeight
 
     function switchTab(id) {
         if (win.activeTab !== id)
@@ -327,6 +372,15 @@ PanelWindow {
         var mods = event.modifiers || 0;
         var ctrl = (mods & Qt.ControlModifier) !== 0;
 
+        if (ctrl && key === Qt.Key_C) {
+            if (win.activeTab === "clipboard") {
+                if (Clipboard.history.length > 0)
+                    win.clearClipboardHistory();
+                return true;
+            }
+            return false;
+        }
+
         if (key === Qt.Key_Escape) {
             win.close();
             return true;
@@ -498,6 +552,22 @@ PanelWindow {
             win.close()
     }
 
+    Text {
+        id: previewTextMeasure
+        visible: false
+        width: win.previewTextWidth
+        text: {
+            var item = win.selectedClipItem;
+            return item && item.kind === "text" ? item.text : "";
+        }
+        font.family: Theme.mono
+        font.pixelSize: 12
+        lineHeight: 1.35
+        wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+        textFormat: Text.PlainText
+        renderType: Text.NativeRendering
+    }
+
     Rectangle {
         id: card
         width: win.cardWidth
@@ -509,6 +579,13 @@ PanelWindow {
         border.color: Qt.alpha(Theme.accent, 0.3)
         clip: true
         focus: win.open
+
+        Behavior on height {
+            NumberAnimation {
+                duration: 220
+                easing.type: Theme.easeOut
+            }
+        }
 
         opacity: win.reveal
         scale: Theme.panelScaleFrom + (1 - Theme.panelScaleFrom) * win.reveal
@@ -1255,12 +1332,26 @@ PanelWindow {
                                     anchors.margins: 8
                                     visible: clipPreview.isImage && previewImage.status === Image.Ready
                                     source: clipPreview.imageSource
-                                    sourceSize.width: Math.max(1, Math.round((imageStage.width - 16) * 2))
-                                    sourceSize.height: Math.max(1, Math.round((imageStage.height - 16) * 2))
+                                    sourceSize.width: Math.max(1, Math.round(win.previewWidth * 2))
+                                    sourceSize.height: Math.max(1, Math.round(win.maxContentHeight * 2))
                                     fillMode: Image.PreserveAspectFit
                                     asynchronous: true
                                     cache: true
                                     smooth: true
+
+                                    onStatusChanged: {
+                                        if (status !== Image.Ready || !clipPreview.isImage || !clipPreview.previewItem)
+                                            return;
+                                        if (implicitWidth <= 0 || implicitHeight <= 0)
+                                            return;
+                                        var key = clipPreview.previewItem.key;
+                                        var ratio = implicitWidth / implicitHeight;
+                                        if (Math.abs(Number(win.imageRatios[key]) - ratio) < 0.0001)
+                                            return;
+                                        var next = Object.assign({}, win.imageRatios);
+                                        next[key] = ratio;
+                                        win.imageRatios = next;
+                                    }
                                 }
 
                                 Column {

@@ -19,9 +19,11 @@ PanelWindow {
     property var sourceChoiceByPath: ({})
     property string selectedScheme: "scheme-tonal-spot"
     property bool schemeMenuOpen: false
+    property bool sortMenuOpen: false
     property string focusSection: "library"
     property int currentButton: 0
     property int schemeFocusIndex: 0
+    property int sortFocusIndex: 0
 
     // Visual top-to-bottom order in the panel.
     readonly property var sectionOrder: ["current", "source", "scheme", "library"]
@@ -82,6 +84,7 @@ PanelWindow {
     readonly property var results: {
         var q = win.query;
         var rev = Wallpaper.rev;
+        var sort = Wallpaper.sortMode;
         return Wallpaper.filtered(q);
     }
     readonly property int resultCount: win.results.length
@@ -183,6 +186,7 @@ PanelWindow {
     function enterInsertMode(clear) {
         win.navigationMode = false;
         win.schemeMenuOpen = false;
+        win.sortMenuOpen = false;
         searchInput.forceActiveFocus();
         if (clear === true) {
             searchInput.text = "";
@@ -196,6 +200,7 @@ PanelWindow {
         win.navigationMode = true;
         win.focusSection = "library";
         win.schemeMenuOpen = false;
+        win.sortMenuOpen = false;
         card.forceActiveFocus();
     }
 
@@ -207,6 +212,10 @@ PanelWindow {
     }
 
     function handleEscape() {
+        if (win.sortMenuOpen) {
+            win.sortMenuOpen = false;
+            return;
+        }
         if (win.schemeMenuOpen) {
             win.schemeMenuOpen = false;
             return;
@@ -220,6 +229,58 @@ PanelWindow {
                 return i;
         }
         return 0;
+    }
+
+    function sortIndex(value) {
+        for (var i = 0; i < Wallpaper.sortChoices.length; i++) {
+            if (Wallpaper.sortChoices[i].value === value)
+                return i;
+        }
+        return 0;
+    }
+
+    function openSortMenu() {
+        win.navigationMode = true;
+        win.focusSection = "library";
+        win.schemeMenuOpen = false;
+        win.sortMenuOpen = true;
+        win.sortFocusIndex = win.sortIndex(Wallpaper.sortMode);
+        card.forceActiveFocus();
+    }
+
+    function toggleSortMenu() {
+        if (win.sortMenuOpen) {
+            win.sortMenuOpen = false;
+            return;
+        }
+        win.schemeMenuOpen = false;
+        win.sortMenuOpen = true;
+        win.sortFocusIndex = win.sortIndex(Wallpaper.sortMode);
+        card.forceActiveFocus();
+    }
+
+    function moveSortFocus(delta) {
+        var n = Wallpaper.sortChoices.length;
+        if (n === 0)
+            return;
+        var cur = win.sortFocusIndex;
+        if (cur < 0 || cur >= n)
+            cur = 0;
+        win.sortFocusIndex = (cur + delta + n) % n;
+    }
+
+    function chooseSort(value, keepFocus) {
+        if (!Wallpaper.isSortMode(value))
+            return;
+        Wallpaper.setSortMode(value);
+        win.sortMenuOpen = false;
+        win.focusSection = "library";
+        if (keepFocus === true) {
+            win.navigationMode = true;
+            card.forceActiveFocus();
+        } else {
+            win.enterInsertMode();
+        }
     }
 
     function cycleSection(delta) {
@@ -236,6 +297,7 @@ PanelWindow {
             win.focusSection = win.sectionOrder[next];
         }
         win.schemeMenuOpen = false;
+        win.sortMenuOpen = false;
         if (win.focusSection === "scheme")
             win.schemeFocusIndex = win.schemeIndex(win.selectedScheme);
         card.forceActiveFocus();
@@ -247,6 +309,7 @@ PanelWindow {
         win.navigationMode = true;
         win.focusSection = section;
         win.schemeMenuOpen = false;
+        win.sortMenuOpen = false;
         if (section === "scheme")
             win.schemeFocusIndex = win.schemeIndex(win.selectedScheme);
         card.forceActiveFocus();
@@ -382,6 +445,7 @@ PanelWindow {
             return;
         win.selectedSourceIndex = index;
         win.schemeMenuOpen = false;
+        win.sortMenuOpen = false;
         if (win.selectedPath.length > 0) {
             var next = {};
             for (var key in win.sourceChoiceByPath)
@@ -412,6 +476,7 @@ PanelWindow {
         var changed = win.selectedScheme !== value;
         win.selectedScheme = value;
         win.schemeMenuOpen = false;
+        win.sortMenuOpen = false;
         if (changed && win.selectedPath.length > 0)
             win.applySelected();
         if (keepFocus === true) {
@@ -425,6 +490,7 @@ PanelWindow {
 
     function applySelected() {
         win.schemeMenuOpen = false;
+        win.sortMenuOpen = false;
         if (win.selectedPath.length === 0)
             return;
         var idx = win.selectedSourceIndex;
@@ -437,6 +503,7 @@ PanelWindow {
         if (!path)
             return;
         win.schemeMenuOpen = false;
+        win.sortMenuOpen = false;
         win.selectedPath = path;
         if (index >= 0)
             wallGrid.currentIndex = index;
@@ -456,6 +523,7 @@ PanelWindow {
 
     function applyRandom(keepFocus) {
         win.schemeMenuOpen = false;
+        win.sortMenuOpen = false;
         var pool = win.results.length > 0 ? win.results : Wallpaper.wallpapers;
         var picked = Wallpaper.randomPath(pool);
         if (picked.length === 0)
@@ -508,7 +576,14 @@ PanelWindow {
             return;
         }
         if (win.focusSection === "library") {
-            win.applySelected();
+            if (win.sortMenuOpen) {
+                var sortIdx = win.sortFocusIndex;
+                if (sortIdx < 0 || sortIdx >= Wallpaper.sortChoices.length)
+                    sortIdx = 0;
+                win.chooseSort(Wallpaper.sortChoices[sortIdx].value, true);
+            } else {
+                win.applySelected();
+            }
             return;
         }
         if (win.focusSection === "current") {
@@ -532,7 +607,13 @@ PanelWindow {
             return;
         }
         if (win.focusSection === "library") {
-            win.moveSelection(dx, dy);
+            if (win.sortMenuOpen) {
+                var sortDelta = dy !== 0 ? dy : (dx > 0 ? 1 : (dx < 0 ? -1 : 0));
+                if (sortDelta !== 0)
+                    win.moveSortFocus(sortDelta);
+            } else {
+                win.moveSelection(dx, dy);
+            }
             return;
         }
         if (win.focusSection === "current") {
@@ -548,6 +629,10 @@ PanelWindow {
         var shift = (mods & Qt.ShiftModifier) !== 0;
 
         if (key === Qt.Key_Escape) {
+            if (win.sortMenuOpen) {
+                win.sortMenuOpen = false;
+                return true;
+            }
             if (searchInput.activeFocus)
                 win.enterNavigationMode();
             else
@@ -558,6 +643,24 @@ PanelWindow {
         if (key === Qt.Key_Tab || key === Qt.Key_Backtab) {
             win.cycleSection((key === Qt.Key_Backtab || shift) ? -1 : 1);
             return true;
+        }
+
+        if (win.sortMenuOpen) {
+            if (key === Qt.Key_Return || key === Qt.Key_Enter) {
+                var activeSort = win.sortFocusIndex;
+                if (activeSort < 0 || activeSort >= Wallpaper.sortChoices.length)
+                    activeSort = 0;
+                win.chooseSort(Wallpaper.sortChoices[activeSort].value, true);
+                return true;
+            }
+            if (key === Qt.Key_J || key === Qt.Key_Down) {
+                win.moveSortFocus(1);
+                return true;
+            }
+            if (key === Qt.Key_K || key === Qt.Key_Up) {
+                win.moveSortFocus(-1);
+                return true;
+            }
         }
 
         if (key === Qt.Key_Return || key === Qt.Key_Enter) {
@@ -576,8 +679,12 @@ PanelWindow {
                     return true;
                 }
                 if (key === Qt.Key_S) {
-                    win.jumpToSection("scheme");
-                    win.schemeMenuOpen = true;
+                    if (shift) {
+                        win.openSortMenu();
+                    } else {
+                        win.jumpToSection("scheme");
+                        win.schemeMenuOpen = true;
+                    }
                     return true;
                 }
                 if (key === Qt.Key_W) {
@@ -650,10 +757,12 @@ PanelWindow {
             win.query = "";
             win.navigationMode = false;
             win.schemeMenuOpen = false;
+            win.sortMenuOpen = false;
             win.focusSection = "library";
             win.currentButton = 0;
             win.selectedScheme = Wallpaper.currentScheme;
             win.schemeFocusIndex = win.schemeIndex(win.selectedScheme);
+            win.sortFocusIndex = win.sortIndex(Wallpaper.sortMode);
             searchInput.text = "";
             win.selectedPath = Wallpaper.currentPath;
             win.syncSourceForSelection();
@@ -731,6 +840,7 @@ PanelWindow {
             anchors.fill: parent
             onClicked: {
                 win.schemeMenuOpen = false;
+                win.sortMenuOpen = false;
                 if (win.open)
                     win.enterInsertMode();
             }
@@ -1661,7 +1771,10 @@ PanelWindow {
                                 anchors.fill: parent
                                 hoverEnabled: true
                                 cursorShape: Qt.PointingHandCursor
-                                onClicked: win.schemeMenuOpen = !win.schemeMenuOpen
+                                onClicked: {
+                                    win.sortMenuOpen = false;
+                                    win.schemeMenuOpen = !win.schemeMenuOpen;
+                                }
                             }
                         }
 
@@ -1769,7 +1882,8 @@ PanelWindow {
                     anchors.top: parent.top
                     anchors.leftMargin: 2
                     anchors.rightMargin: 2
-                    height: 18
+                    height: 20
+                    z: win.sortMenuOpen ? 30 : 0
 
                     Row {
                         anchors.left: parent.left
@@ -1788,6 +1902,7 @@ PanelWindow {
 
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
+                            visible: win.panelWidth > 620
                             text: "click to select · double-click to apply"
                             color: Qt.alpha(Theme.subtext, 0.55)
                             font.family: Theme.mono
@@ -1796,14 +1911,174 @@ PanelWindow {
                         }
                     }
 
-                    Text {
+                    Row {
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
-                        text: win.resultCount === Wallpaper.wallpapers.length ? (Wallpaper.wallpapers.length + (Wallpaper.wallpapers.length === 1 ? " wallpaper" : " wallpapers")) : (win.resultCount + " of " + Wallpaper.wallpapers.length + " wallpapers")
-                        color: Qt.alpha(Theme.subtext, 0.7)
-                        font.family: Theme.mono
-                        font.pixelSize: 10
-                        renderType: Text.NativeRendering
+                        spacing: 10
+
+                        Rectangle {
+                            id: sortButton
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: sortButtonRow.implicitWidth + 16
+                            height: 20
+                            radius: 5
+                            color: win.sortMenuOpen || sortMouse.containsMouse ? Theme.controlBgHover : Qt.alpha(Theme.bg, .5)
+                            border.width: 1
+                            border.color: win.sortMenuOpen || sortMouse.containsMouse ? Qt.alpha(Theme.accent, 0.55) : Qt.alpha(Theme.accent, 0.2)
+
+                            Behavior on color {
+                                enabled: win.open
+                                ColorAnimation {
+                                    duration: Theme.durHover
+                                }
+                            }
+
+                            Behavior on border.color {
+                                enabled: win.open
+                                ColorAnimation {
+                                    duration: Theme.durHover
+                                }
+                            }
+
+                            Row {
+                                id: sortButtonRow
+                                anchors.centerIn: parent
+                                spacing: 4
+
+                                IconText {
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    text: "sort"
+                                    font.pixelSize: 12
+                                    color: win.sortMenuOpen || sortMouse.containsMouse ? Theme.accent : Theme.subtextSoft
+                                }
+
+                                Text {
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    text: "SORT: " + Wallpaper.sortLabel(Wallpaper.sortMode).toUpperCase()
+                                    color: win.sortMenuOpen || sortMouse.containsMouse ? Theme.accent : Theme.textSoft
+                                    font.family: Theme.mono
+                                    font.pixelSize: 9
+                                    font.letterSpacing: 0.5
+                                    renderType: Text.NativeRendering
+                                }
+
+                                IconText {
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    text: win.sortMenuOpen ? "expand_less" : "expand_more"
+                                    font.pixelSize: 12
+                                    color: Theme.accent
+                                }
+                            }
+
+                            MouseArea {
+                                id: sortMouse
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: win.toggleSortMenu()
+                            }
+
+                            Rectangle {
+                                id: sortMenu
+                                visible: win.sortMenuOpen
+                                readonly property int itemHeight: 24
+                                readonly property int itemGap: 3
+                                width: 176
+                                height: Wallpaper.sortChoices.length * itemHeight + Math.max(0, Wallpaper.sortChoices.length - 1) * itemGap + 12
+                                x: parent.width - width
+                                y: parent.height + 4
+                                radius: 8
+                                color: Qt.alpha(Theme.bg, .96)
+                                border.width: 1
+                                border.color: Qt.alpha(Theme.accent, 0.32)
+
+                                MouseArea {
+                                    anchors.fill: parent
+                                    acceptedButtons: Qt.LeftButton
+                                    onPressed: function (mouse) {
+                                        mouse.accepted = true;
+                                    }
+                                }
+
+                                Column {
+                                    anchors.left: parent.left
+                                    anchors.right: parent.right
+                                    anchors.top: parent.top
+                                    anchors.margins: 6
+                                    spacing: 3
+
+                                    Repeater {
+                                        model: Wallpaper.sortChoices
+
+                                        delegate: Rectangle {
+                                            id: sortItem
+                                            required property var modelData
+                                            required property int index
+                                            readonly property bool selected: Wallpaper.sortMode === sortItem.modelData.value
+                                            readonly property bool focused: win.sortMenuOpen && win.sortFocusIndex === sortItem.index
+                                            readonly property bool hovered: sortItemMouse.containsMouse || sortItem.focused
+
+                                            width: parent.width
+                                            height: 24
+                                            radius: 5
+                                            color: sortItem.selected ? Qt.alpha(Theme.accent, 0.16) : (sortItem.hovered ? Theme.controlBgHover : "transparent")
+                                            border.width: sortItem.selected || sortItem.focused ? 1 : 0
+                                            border.color: sortItem.focused ? Qt.alpha(Theme.accent, 0.85) : Qt.alpha(Theme.accent, 0.45)
+
+                                            Row {
+                                                anchors.left: parent.left
+                                                anchors.leftMargin: 8
+                                                anchors.right: parent.right
+                                                anchors.rightMargin: 8
+                                                anchors.verticalCenter: parent.verticalCenter
+                                                spacing: 6
+
+                                                Item {
+                                                    anchors.verticalCenter: parent.verticalCenter
+                                                    width: 12
+                                                    height: 12
+
+                                                    IconText {
+                                                        anchors.centerIn: parent
+                                                        visible: sortItem.selected
+                                                        text: "check"
+                                                        font.pixelSize: 12
+                                                        color: Theme.accent
+                                                    }
+                                                }
+
+                                                Text {
+                                                    anchors.verticalCenter: parent.verticalCenter
+                                                    text: sortItem.modelData.label
+                                                    color: sortItem.selected || sortItem.focused ? Theme.accent : Theme.textSoft
+                                                    font.family: Theme.mono
+                                                    font.pixelSize: 10
+                                                    elide: Text.ElideRight
+                                                    renderType: Text.NativeRendering
+                                                }
+                                            }
+
+                                            MouseArea {
+                                                id: sortItemMouse
+                                                anchors.fill: parent
+                                                hoverEnabled: true
+                                                cursorShape: Qt.PointingHandCursor
+                                                onClicked: win.chooseSort(sortItem.modelData.value, false)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: win.resultCount === Wallpaper.wallpapers.length ? (Wallpaper.wallpapers.length + (Wallpaper.wallpapers.length === 1 ? " wallpaper" : " wallpapers")) : (win.resultCount + " of " + Wallpaper.wallpapers.length + " wallpapers")
+                            color: Qt.alpha(Theme.subtext, 0.7)
+                            font.family: Theme.mono
+                            font.pixelSize: 10
+                            renderType: Text.NativeRendering
+                        }
                     }
                 }
 
@@ -2152,7 +2427,7 @@ PanelWindow {
                     anchors.left: parent.left
                     anchors.verticalCenter: parent.verticalCenter
                     horizontalAlignment: Text.AlignHCenter
-                    text: "esc close · tab section · hjkl browse · i / search · enter apply · w wallpapers · o source colors · s schemes · c current"
+                    text: "esc close · tab section · hjkl browse · i / search · enter apply · w wallpapers · o source colors · s schemes · shift+s sort · c current"
                     color: Qt.alpha(Theme.subtext, 0.55)
                     font.family: Theme.mono
                     font.pixelSize: 9

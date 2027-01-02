@@ -32,6 +32,34 @@ Singleton {
     property var errorLines: []
 
     readonly property string defaultScheme: "scheme-tonal-spot"
+    property string sortMode: "newest"
+    readonly property string defaultSort: "newest"
+    readonly property var sortChoices: [
+        {
+            value: "newest",
+            label: "Newest first"
+        },
+        {
+            value: "oldest",
+            label: "Oldest first"
+        },
+        {
+            value: "name-asc",
+            label: "Name A\u2013Z"
+        },
+        {
+            value: "name-desc",
+            label: "Name Z\u2013A"
+        },
+        {
+            value: "size-desc",
+            label: "Largest first"
+        },
+        {
+            value: "size-asc",
+            label: "Smallest first"
+        }
+    ]
     readonly property var schemeTypes: [
         "scheme-tonal-spot",
         "scheme-vibrant",
@@ -85,7 +113,7 @@ Singleton {
         '        rm -f "$tmp"',
         '      fi',
         '    fi',
-        '    if [ -f "$thumb" ]; then printf "%s\\t%s\\t%s\\n" "$s" "$f" "$thumb"; else printf "%s\\t%s\\t\\n" "$s" "$f"; fi',
+        '    if [ -f "$thumb" ]; then printf "%s\\t%s\\t%s\\t%s\\n" "$s" "$m" "$f" "$thumb"; else printf "%s\\t%s\\t%s\\t\\n" "$s" "$m" "$f"; fi',
         '  done',
         'done'
     ].join("\n")
@@ -190,6 +218,59 @@ Singleton {
 
     function isScheme(value) {
         return root.schemeTypes.indexOf(String(value || "")) >= 0;
+    }
+
+    function isSortMode(value) {
+        var mode = String(value || "");
+        for (var i = 0; i < root.sortChoices.length; i++) {
+            if (root.sortChoices[i].value === mode)
+                return true;
+        }
+        return false;
+    }
+
+    function sortLabel(value) {
+        var mode = String(value || "");
+        for (var i = 0; i < root.sortChoices.length; i++) {
+            if (root.sortChoices[i].value === mode)
+                return root.sortChoices[i].label;
+        }
+        return root.sortChoices[0].label;
+    }
+
+    function setSortMode(value) {
+        var mode = String(value || "");
+        if (!root.isSortMode(mode))
+            return false;
+        root.sortMode = mode;
+        return true;
+    }
+
+    function sortList(list) {
+        var mode = root.sortMode;
+        var out = list.slice();
+        out.sort(function (a, b) {
+            var d = 0;
+            if (mode === "newest" || mode === "oldest") {
+                d = (Number(a.mtime) || 0) - (Number(b.mtime) || 0);
+                if (mode === "newest")
+                    d = -d;
+            } else if (mode === "name-asc" || mode === "name-desc") {
+                d = a.file.toLowerCase().localeCompare(b.file.toLowerCase());
+                if (mode === "name-desc")
+                    d = -d;
+            } else if (mode === "size-desc" || mode === "size-asc") {
+                d = (Number(a.size) || 0) - (Number(b.size) || 0);
+                if (mode === "size-desc")
+                    d = -d;
+            }
+            if (d === 0)
+                d = a.file.toLowerCase().localeCompare(b.file.toLowerCase());
+            if (d === 0)
+                d = a.path < b.path ? -1 : (a.path > b.path ? 1 : 0);
+            return d;
+        });
+        return out;
     }
 
     function updateCurrentScheme(text) {
@@ -335,6 +416,7 @@ Singleton {
 
             var tab = line.indexOf("\t");
             var size = 0;
+            var mtime = 0;
             var path = line;
             var thumb = "";
             if (tab >= 0) {
@@ -342,8 +424,15 @@ Singleton {
                 var rest = line.slice(tab + 1);
                 var tab2 = rest.indexOf("\t");
                 if (tab2 >= 0) {
-                    path = rest.slice(0, tab2);
-                    thumb = rest.slice(tab2 + 1).trim();
+                    mtime = Number(rest.slice(0, tab2)) || 0;
+                    var rest2 = rest.slice(tab2 + 1);
+                    var tab3 = rest2.indexOf("\t");
+                    if (tab3 >= 0) {
+                        path = rest2.slice(0, tab3);
+                        thumb = rest2.slice(tab3 + 1).trim();
+                    } else {
+                        path = rest2;
+                    }
                 } else {
                     path = rest;
                 }
@@ -369,6 +458,7 @@ Singleton {
                 ext: ext,
                 size: size,
                 sizeLabel: root.formatSize(size),
+                mtime: mtime,
                 folder: folder,
                 thumb: thumb.length > 0 ? thumb : path,
                 search: root.fold(file + " " + name + " " + folder)
@@ -388,7 +478,7 @@ Singleton {
     function filtered(query) {
         var q = root.fold(String(query || "").trim());
         if (q.length === 0)
-            return root.wallpapers;
+            return root.sortList(root.wallpapers);
         var tokens = q.split(/\s+/);
         var out = [];
         for (var i = 0; i < root.wallpapers.length; i++) {
@@ -403,7 +493,7 @@ Singleton {
             if (ok)
                 out.push(item);
         }
-        return out;
+        return root.sortList(out);
     }
 
     function find(path) {
